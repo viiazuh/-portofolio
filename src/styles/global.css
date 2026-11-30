@@ -307,22 +307,24 @@ html.lenis body {
 }
 
 /* =============================================
-   KURAIMOS RETRO PLAYFUL AESTHETIC & BLACK PIXEL CAT THEME
+   CUSTOM RETRO PLAYFUL AESTHETIC & BLACK PIXEL CAT THEME
+   (Lavender Cream, Deep Indigo Ink, Violet & Mint Pop)
    ============================================= */
 
 :root {
-  --bg: #FBF6EC;
+  --bg: #F7F5FA;
   --bg-card: #FFFFFF;
-  --ink: #2B2A3D;
-  --ink-soft: #5F5D75;
-  --pop-mint: #D9F8EA;
-  --pop-peach: #FFE4DC;
-  --pop-yellow: #FFF0C2;
-  --pop-sky: #DBEAFE;
-  --pop-pink: #FCE7F3;
-  --pop-purple: #EDE9FE;
-  --accent-cat-eye: #FFD54F;
-  --accent-cat-nose: #FF8E7A;
+  --ink: #1E1B38;
+  --ink-soft: #5E5B7E;
+  --pop-mint: #DCFCE7;
+  --pop-peach: #FFE8EC;
+  --pop-yellow: #FEF3C7;
+  --pop-sky: #E0E7FF;
+  --pop-pink: #F5D0FE;
+  --pop-purple: #E9D5FF;
+  --pop-lavender: #DDD6FE;
+  --accent-cat-eye: #FBBF24;
+  --accent-cat-nose: #FB7185;
 }
 
 body {
@@ -360,6 +362,7 @@ body {
 .pop-sky { background-color: var(--pop-sky); }
 .pop-pink { background-color: var(--pop-pink); }
 .pop-purple { background-color: var(--pop-purple); }
+.pop-lavender { background-color: var(--pop-lavender); }
 
 /* Retro Pill Badge */
 .kura-badge {
