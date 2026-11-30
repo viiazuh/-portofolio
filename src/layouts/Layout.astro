@@ -51,67 +51,110 @@ const {
         <div class="bg-dots absolute inset-0 pointer-events-none"></div>
 
         <div class="loader-content flex flex-col items-center relative z-10 px-4">
-          <!-- Retro Pixel Cat Mascot in Loader -->
-          <div class="cat-float-anim relative mb-4 w-28 h-28 flex items-center justify-center">
+          <!-- Epic Manga Battle Cat (Sorcerer Cat Stance with Aura & Energy Orb) -->
+          <div class="relative mb-5 w-36 h-36 flex items-center justify-center">
+            
+            <!-- Rotating Battle Kanji / Aura Background -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="w-32 h-32 rounded-full border-2 border-dashed border-[#111116]/30 animate-spin-slow"></div>
+              <span class="absolute -top-3 -right-2 manga-sound-effect text-xs text-[#FF2E4D] font-black bg-[#FFE600] px-1.5 py-0.5 rounded border border-[#111116] shadow-[2px_2px_0px_#111116]">
+                領域展開!
+              </span>
+            </div>
+
+            <!-- SVG Manga Battle Cat Mascot (Gojo Blindfold/Sorcerer Inspired Cat) -->
             <svg
-              viewBox="0 0 80 80"
-              class="w-full h-full pixel-art overflow-visible"
+              viewBox="0 0 100 100"
+              class="w-full h-full overflow-visible drop-shadow-[4px_4px_0px_rgba(17,17,22,0.3)]"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
-              <!-- Cat Body -->
-              <rect x="22" y="44" width="36" height="24" rx="4" fill="#2B2A3D" />
-              <!-- Paw details -->
-              <rect x="26" y="64" width="6" height="8" rx="2" fill="#2B2A3D" />
-              <rect x="26" y="70" width="6" height="2" fill="#FFFFFF" />
-              <rect x="36" y="64" width="6" height="8" rx="2" fill="#2B2A3D" />
-              <rect x="36" y="70" width="6" height="2" fill="#FFFFFF" />
-              <!-- Cat Head -->
-              <rect x="18" y="24" width="44" height="26" rx="6" fill="#2B2A3D" />
-              <!-- Ears -->
-              <polygon points="20,24 30,24 20,10" fill="#2B2A3D" />
-              <polygon points="22,23 28,23 22,14" fill="#FF8E7A" />
-              <polygon points="50,24 60,24 60,10" fill="#2B2A3D" />
-              <polygon points="52,23 58,23 58,14" fill="#FF8E7A" />
-              <!-- Golden Eyes with Blink Animation -->
+              <!-- Swirling Sorcerer Aura Sparks -->
+              <circle cx="50" cy="50" r="44" stroke="#111116" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.4" />
+              <path d="M 12 50 Q 20 20 50 12 Q 80 20 88 50 Q 80 80 50 88 Q 20 80 12 50 Z" stroke="#FF2E4D" stroke-width="1.2" fill="none" opacity="0.35" />
+
+              <!-- Cat Tail with Battle Bandage -->
+              <path
+                d="M 28 68 Q 12 62 10 46 Q 8 36 16 30"
+                stroke="#111116"
+                stroke-width="5"
+                stroke-linecap="round"
+                fill="none"
+                class="cat-tail-anim"
+              />
+              <line x1="10" y1="48" x2="16" y2="46" stroke="#FFFFFF" stroke-width="2.5" />
+              <line x1="11" y1="42" x2="17" y2="40" stroke="#FFFFFF" stroke-width="2.5" />
+
+              <!-- Cat Body in Jujutsu Sorcerer Dark Robe / Uniform -->
+              <rect x="26" y="52" width="48" height="30" rx="8" fill="#111116" stroke="#111116" stroke-width="2" />
+              <path d="M 38 52 L 50 68 L 62 52" stroke="#FFFFFF" stroke-width="2" fill="none" />
+              <rect x="47" y="58" width="6" height="20" fill="#FF2E4D" />
+
+              <!-- Cat Battle Paws (Performing Hand Sign / Stance) -->
+              <rect x="22" y="66" width="10" height="12" rx="4" fill="#FFFFFF" stroke="#111116" stroke-width="2" />
+              <rect x="68" y="66" width="10" height="12" rx="4" fill="#FFFFFF" stroke="#111116" stroke-width="2" />
+              <line x1="25" y1="72" x2="25" y2="76" stroke="#111116" stroke-width="1.2" />
+              <line x1="28" y1="72" x2="28" y2="76" stroke="#111116" stroke-width="1.2" />
+              <line x1="71" y1="72" x2="71" y2="76" stroke="#111116" stroke-width="1.2" />
+              <line x1="74" y1="72" x2="74" y2="76" stroke="#111116" stroke-width="1.2" />
+
+              <!-- Floating Cursed Energy Orb between paws (Manga Hollow Orb) -->
+              <circle cx="50" cy="74" r="7" fill="#111116" stroke="#FFE600" stroke-width="2" />
+              <circle cx="50" cy="74" r="4" fill="#FF2E4D" />
+              <circle cx="49" cy="73" r="1.5" fill="#FFFFFF" />
+
+              <!-- Cat Head (Charcoal black ninja/sorcerer cat) -->
+              <rect x="22" y="22" width="56" height="34" rx="8" fill="#111116" stroke="#111116" stroke-width="2" />
+
+              <!-- Ninja Pointy Cat Ears -->
+              <polygon points="24,24 38,24 24,6" fill="#111116" stroke="#111116" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="27,22 34,22 26,11" fill="#FF2E4D" />
+              <polygon points="62,24 76,24 76,6" fill="#111116" stroke="#111116" stroke-width="2" stroke-linejoin="round" />
+              <polygon points="65,22 72,22 74,11" fill="#FF2E4D" />
+
+              <!-- Manga Hero Headband / Blindfold (Lifted slightly ala Gojo to reveal glowing Six-Eyes cat pupil) -->
+              <rect x="20" y="28" width="60" height="12" rx="3" fill="#1E1E28" stroke="#111116" stroke-width="2" />
+              <line x1="22" y1="34" x2="78" y2="34" stroke="#FF2E4D" stroke-width="1.5" />
+
+              <!-- Glowing Battle Eye (Intense Cyan/Gold Six-Eyes glowing through mask) -->
               <g class="cat-eye-blink">
-                <rect x="24" y="32" width="10" height="8" rx="2" fill="#FFD54F" stroke="#2B2A3D" stroke-width="1" />
-                <rect x="28" y="33" width="4" height="6" rx="1" fill="#2B2A3D" />
-                <rect x="25" y="33" width="2" height="2" fill="#FFFFFF" />
-                <rect x="46" y="32" width="10" height="8" rx="2" fill="#FFD54F" stroke="#2B2A3D" stroke-width="1" />
-                <rect x="48" y="33" width="4" height="6" rx="1" fill="#2B2A3D" />
-                <rect x="47" y="33" width="2" height="2" fill="#FFFFFF" />
+                <!-- Left Eye -->
+                <circle cx="36" cy="34" r="5" fill="#00F0FF" stroke="#111116" stroke-width="1" />
+                <circle cx="36" cy="34" r="2.5" fill="#FFFFFF" />
+                <circle cx="37" cy="33" r="1" fill="#111116" />
+
+                <!-- Right Eye (Winking or Focused Battle Stare) -->
+                <circle cx="64" cy="34" r="5" fill="#FFE600" stroke="#111116" stroke-width="1" />
+                <circle cx="64" cy="34" r="2.5" fill="#111116" />
+                <circle cx="63" cy="33" r="1" fill="#FFFFFF" />
               </g>
-              <!-- Nose & Whiskers -->
-              <polygon points="38,42 42,42 40,44" fill="#FF8E7A" />
-              <line x1="8" y1="38" x2="18" y2="40" stroke="#2B2A3D" stroke-width="1.8" stroke-linecap="round" />
-              <line x1="10" y1="44" x2="18" y2="43" stroke="#2B2A3D" stroke-width="1.8" stroke-linecap="round" />
-              <line x1="62" y1="40" x2="72" y2="38" stroke="#2B2A3D" stroke-width="1.8" stroke-linecap="round" />
-              <line x1="62" y1="43" x2="70" y2="44" stroke="#2B2A3D" stroke-width="1.8" stroke-linecap="round" />
-              <!-- Collar -->
-              <rect x="34" y="47" width="12" height="3" rx="1.5" fill="#FF8E7A" />
-              <circle cx="40" cy="48.5" r="1.5" fill="#FFD93D" />
+
+              <!-- Cute Anime Whiskers & Nose -->
+              <polygon points="48,46 52,46 50,48" fill="#FF2E4D" />
+              <line x1="8" y1="42" x2="20" y2="44" stroke="#111116" stroke-width="2" stroke-linecap="round" />
+              <line x1="10" y1="48" x2="20" y2="47" stroke="#111116" stroke-width="2" stroke-linecap="round" />
+              <line x1="80" y1="44" x2="92" y2="42" stroke="#111116" stroke-width="2" stroke-linecap="round" />
+              <line x1="80" y1="47" x2="90" y2="48" stroke="#111116" stroke-width="2" stroke-linecap="round" />
             </svg>
           </div>
 
-          <!-- Typography -->
+          <!-- Typography Manga Sound Tag -->
           <div class="mb-4 text-center">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-2 border-[#2B2A3D] bg-[#FFF0C2] text-[#2B2A3D] font-mono text-xs font-black shadow-[2px_2px_0px_#2B2A3D]">
-              <span>🐾</span>
-              <span>SABAR YA REK...</span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border-2 border-[#111116] bg-[#FFE600] text-[#111116] font-mono text-xs font-black shadow-[2.5px_2.5px_0px_#111116]">
+              <span>⚔️</span>
+              <span>MEMUAT DUNIA MANGA...</span>
             </span>
           </div>
 
-          <!-- Retro Progress Bar -->
-          <div class="loader-bar-wrap w-56 sm:w-64 h-3.5 bg-[#FFFFFF] border-2 border-[#2B2A3D] rounded-full p-0.5 shadow-[2px_2px_0px_#2B2A3D] relative overflow-hidden">
+          <!-- Manga Comic Action Progress Bar -->
+          <div class="loader-bar-wrap w-56 sm:w-64 h-3.5 bg-[#FFFFFF] border-2.5 border-[#111116] rounded-md p-0.5 shadow-[3px_3px_0px_#111116] relative overflow-hidden">
             <div
-              class="loader-bar h-full bg-gradient-to-r from-[#FF8E7A] via-[#FFD93D] to-[#5FD9BE] rounded-full w-0"
+              class="loader-bar h-full bg-[#111116] rounded-sm w-0 transition-all"
             ></div>
           </div>
 
-          <!-- Percentage -->
-          <div class="loader-percentage font-mono text-xs font-black text-[#2B2A3D] mt-3 tracking-wider flex items-center gap-1.5">
-            <span class="inline-block w-2 h-2 bg-[#FF8E7A] border border-[#2B2A3D] rounded-full animate-ping"></span>
+          <!-- Percentage (Manga chapter count) -->
+          <div class="loader-percentage font-mono text-xs font-black text-[#111116] mt-3 tracking-widest flex items-center gap-1.5">
             <span id="perc-text">0%</span>
           </div>
         </div>
