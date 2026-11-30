@@ -2,7 +2,6 @@
 // Layout.astro - Shared layout with Kuraimos Retro Playful & Pixel Cat Aesthetic
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import CatCarRunner from "../components/CatCarRunner.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -121,15 +120,12 @@ const {
 
     <Navbar />
     <main
-      class="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 pb-16"
+      class="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10"
       id="main-content"
     >
       <slot />
     </main>
     <Footer />
-
-    <!-- Interactive Bottom Cat Car Runner (Kuraimos-inspired) -->
-    <CatCarRunner />
 
     <!-- Core GSAP & Scroll Setup -->
     <script>

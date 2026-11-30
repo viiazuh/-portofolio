@@ -1,28 +1,28 @@
 ---
 // src/components/CatCarRunner.astro
 // Interactive cute pixel black cat driving a retro mini convertible car / skateboard
-// Drives along a dashed track at the bottom of the screen
+// Positioned directly above "Behind the Code" section, driving continuously from edge to edge!
 // Emits animated speed wind / puff puffs behind it
 // Jumps (wheelie/hop) and flips direction or honks when hovered / clicked!
 ---
 
-<div id="cat-car-track" class="fixed bottom-0 left-0 right-0 h-16 pointer-events-none z-40 overflow-hidden select-none">
-  <!-- Dashed retro road track line -->
-  <div class="absolute bottom-3 left-0 right-0 h-0.5 border-b-2 border-dashed border-[#2B2A3D]/25 pointer-events-none"></div>
+<div class="relative w-screen left-1/2 -translate-x-1/2 h-20 my-4 overflow-hidden pointer-events-none select-none">
+  <!-- Dashed retro road track line traversing full screen width -->
+  <div class="absolute bottom-4 left-0 right-0 h-0.5 border-b-2 border-dashed border-[#2B2A3D]/20 pointer-events-none"></div>
 
-  <!-- Interactive Cat Car Container -->
+  <!-- Interactive Cat Car Container traversing full viewport -->
   <div
     id="cat-car-vehicle"
-    class="absolute bottom-2 left-0 pointer-events-auto cursor-pointer transition-transform duration-300 will-change-transform"
-    style="transform: translateX(-100px) scaleX(1);"
-    title="Kucing jalan-jalan! Klik atau arahkan kursor untuk lompat/balik arah 🐾"
+    class="absolute bottom-3 left-0 pointer-events-auto cursor-pointer transition-transform duration-300 will-change-transform"
+    style="transform: translateX(-160px) scaleX(1);"
+    title="Kucing jalan-jalan! Klik atau arahkan kursor untuk lompat & putar balik 🐾"
   >
     <!-- Speech bubble on hover/click -->
     <div
       id="car-speech-bubble"
-      class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 pointer-events-none transition-all duration-200 transform scale-75 origin-bottom z-50"
+      class="absolute -top-9 left-1/2 -translate-x-1/2 opacity-0 pointer-events-none transition-all duration-200 transform scale-75 origin-bottom z-50"
     >
-      <div class="px-2 py-0.5 bg-[#2B2A3D] text-[#FFF0C2] rounded-md text-[10px] font-mono font-bold whitespace-nowrap shadow-md border border-[#FFD54F]/50 flex items-center gap-1">
+      <div class="px-2.5 py-1 bg-[#2B2A3D] text-[#FFF0C2] rounded-lg text-[10px] font-mono font-bold whitespace-nowrap shadow-md border border-[#FFD54F]/50 flex items-center gap-1">
         <span>💨</span>
         <span id="car-speech-text">vroom~!</span>
       </div>
@@ -240,14 +240,6 @@
     85% { transform: translateY(-6px) rotate(-2deg); }
     100% { transform: translateY(0px) rotate(0deg); }
   }
-
-  /* Flip direction smoothly */
-  .face-right {
-    transform: scaleX(1);
-  }
-  .face-left {
-    transform: scaleX(-1);
-  }
 </style>
 
 <script>
@@ -259,7 +251,7 @@
     const speechText = document.getElementById("car-speech-text");
     if (!vehicle || !spriteWrapper) return;
 
-    let posX = -120;
+    let posX = -160;
     let speed = 2.4; // Pixels per frame
     let direction = 1; // 1 = right, -1 = left
     let isJumping = false;
@@ -290,7 +282,7 @@
         osc.start();
         osc.stop(ctx.currentTime + duration);
       } catch (e) {
-        // Silently fail if audio not allowed
+        // Silently fail if audio context blocked
       }
     }
 
@@ -306,7 +298,7 @@
       }, 1500);
     }
 
-    // Reaction when hovered / touched: Jump + Flip or Honk
+    // Reaction when hovered / clicked: Jump + Flip direction + Retro honk
     function triggerReaction() {
       if (isJumping) return;
       isJumping = true;
@@ -340,19 +332,19 @@
       triggerReaction();
     });
 
-    // Main animation loop
+    // Main animation loop: goes from edge to edge of window screen
     function loop() {
       if (!isPaused) {
         posX += speed * direction;
         const screenWidth = window.innerWidth;
 
-        // Auto wrap / bounce at edges
-        if (direction === 1 && posX > screenWidth + 80) {
-          // Wrapped off right edge -> start again from left
-          posX = -130;
-        } else if (direction === -1 && posX < -150) {
-          // Wrapped off left edge -> start again from right
-          posX = screenWidth + 100;
+        // When reaching edge, hide and wrap to reappear from opposite side
+        if (direction === 1 && posX > screenWidth + 60) {
+          // Wrapped off right edge -> start again from far left off-screen
+          posX = -160;
+        } else if (direction === -1 && posX < -180) {
+          // Wrapped off left edge -> start again from far right off-screen
+          posX = screenWidth + 60;
         }
 
         // Apply position and direction
