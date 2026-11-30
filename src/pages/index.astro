@@ -1,7 +1,8 @@
 ---
-// index.astro — Kuraimos Retro Playful & Black Pixel Cat Aesthetic
+// index.astro — Manga Retro Shonen & Black Battle Cat Aesthetic
 import Layout from '../layouts/Layout.astro';
 import PixelCat from '../components/PixelCat.astro';
+import BattleCatOrbit from '../components/BattleCatOrbit.astro';
 import CatCarRunner from '../components/CatCarRunner.astro';
 
 const experiences = [
@@ -226,12 +227,10 @@ const certs = [
           </div>
         </div>
 
-        <!-- Right Column: The Manga Character ID Card & Black Pixel Cat Mascot -->
+        <!-- Right Column: The Manga Character ID Card & Orbiting Battle Cat -->
         <div class="lg:col-span-5 flex flex-col items-center justify-center relative gs-hero-right">
-          <!-- Floating 8-Bit Black Pixel Cat with Balloon & Manga Aura -->
-          <div class="absolute -top-16 -right-3 sm:-right-8 z-30 pointer-events-auto">
-            <PixelCat size="md" withBalloon={true} />
-          </div>
+          <!-- Epic Manga Battle Cat Orbiting around Photo -->
+          <BattleCatOrbit />
 
           <!-- Manga Sound Effect Label near Card -->
           <div class="absolute -top-6 -left-4 z-20 pointer-events-none">
