@@ -80,13 +80,24 @@ const skills = [
 // Featured Projects Data
 const projects = [
   {
-    title: "Sistem Informasi Dusun",
-    description: "Digitalisasi pengumuman warga & dokumentasi desa berbasis cloud dengan Dashboard Admin real-time yang aman dan intuitif.",
-    stack: ["React", "Firebase", "Cloudinary", "Dashboard"],
+    title: "Sistem Informasi Dusun VII",
+    description: "Digitalisasi pengumuman warga, administrasi, dan dokumentasi desa Dusun VII Sei Rotan berbasis cloud dengan dashboard interaktif.",
+    stack: ["React", "Firebase", "Tailwind CSS", "Vercel"],
     link: "https://github.com/viiazuh/Web-Kadus-VII-Sei-Rotan",
+    liveUrl: "https://dusun7-sei-rotan.vercel.app/",
     category: "Full-Stack Web",
     highlight: "Live Cloud",
     pop: "pop-mint",
+  },
+  {
+    title: "Web Portal Fitur & STB Server",
+    description: "Portal utilitas dan micro-services online pribadi di atas Linux STB Server (TikTok Downloader, Media Converter, STB Watcher WIB).",
+    stack: ["Astro", "Linux STB", "Cloudflare Tunnel", "Node.js"],
+    link: "https://github.com/viiazuh",
+    liveUrl: "/fitur",
+    category: "Self-Hosted Platform",
+    highlight: "Live Production",
+    pop: "pop-yellow",
   },
   {
     title: "ML Prediction Deployment",
@@ -95,7 +106,7 @@ const projects = [
     link: "https://github.com/viiazuh/diabetes-app_UTsDevops",
     category: "ML & DevOps",
     highlight: "Dockerized",
-    pop: "pop-yellow",
+    pop: "pop-peach",
   },
   {
     title: "Mobile E-Wallet",
@@ -104,7 +115,7 @@ const projects = [
     link: "https://github.com/viiazuh/infoin_ewallet",
     category: "Mobile App",
     highlight: "Smooth UX",
-    pop: "pop-peach",
+    pop: "pop-sky",
   },
   {
     title: "25 Kisah Nabi Android",
@@ -113,25 +124,104 @@ const projects = [
     link: "https://github.com/viiazuh/25-prophets",
     category: "Android Native",
     highlight: "Offline Ready",
-    pop: "pop-sky",
-  },
-  {
-    title: "PASA: Password Security",
-    description: "Proyek kolaboratif Machine Learning untuk mendeteksi kerentanan kata sandi dan analisis keamanan otomatis.",
-    stack: ["React", "Python", "ML Security"],
-    link: "https://github.com/kentangbiru/PASA",
-    category: "AI / Cyber Security",
-    highlight: "Team Project",
     pop: "pop-pink",
   },
   {
     title: "Scan Penyakit Padi",
-    description: "Proyek kolaboratif Machine Learning untuk mendeteksi penyakit tanaman padi secara otomatis dengan Streamlit.",
+    description: "Proyek kolaboratif Machine Learning untuk mendeteksi penyakit tanaman padi secara otomatis dengan Streamlit dan Vision model.",
     stack: ["Streamlit", "Python", "Computer Vision"],
     link: "https://github.com/viiazuh/scanpadi",
     category: "AI & ML",
     highlight: "Vision Model",
     pop: "pop-purple",
+  },
+];
+
+// Tech Stack Categories (Bento Structure ala Reference Image)
+const techBentoCategories = [
+  {
+    num: "01",
+    title: "Software Engineering",
+    description: "End-to-end product development, from the first screen to the database behind it.",
+    iconType: "code",
+    gridSpan: "md:col-span-1 lg:col-span-3",
+    tags: [
+      "Full-Stack Development",
+      "Frontend Development",
+      "Backend Engineering",
+      "REST API Development",
+      "Software Architecture",
+      "Database Management",
+      "Mobile Application Development",
+      "System Integration",
+    ],
+  },
+  {
+    num: "02",
+    title: "Cloud & Infrastructure",
+    description: "Running production services on infrastructure I deploy and operate myself.",
+    iconType: "cloud",
+    gridSpan: "md:col-span-1 lg:col-span-3",
+    tags: [
+      "Cloud Computing",
+      "DevOps",
+      "Linux Server Administration",
+      "Docker & Containerization",
+      "CI/CD Automation",
+      "Self-Hosted Infrastructure",
+      "Cloudflare",
+      "Application Deployment",
+    ],
+  },
+  {
+    num: "03",
+    title: "Mobile & Cross-Platform",
+    description: "High-performance smartphone applications with clean architecture and reactive UI.",
+    iconType: "mobile",
+    gridSpan: "md:col-span-1 lg:col-span-2",
+    tags: [
+      "Flutter & Dart",
+      "Kotlin Android Native",
+      "Android Jetpack",
+      "State Management",
+      "Cross-Platform Apps",
+      "Offline Data Caching",
+      "Mobile UI Design",
+      "API Integration",
+    ],
+  },
+  {
+    num: "04",
+    title: "Artificial Intelligence",
+    description: "Applied machine learning, with a focus on computer vision and practical inference.",
+    iconType: "ai",
+    gridSpan: "md:col-span-1 lg:col-span-2",
+    tags: [
+      "Machine Learning",
+      "Computer Vision",
+      "TensorFlow Lite",
+      "Scikit-Learn",
+      "Python Ecosystem",
+      "Object Detection",
+      "Data Science",
+      "Applied AI",
+    ],
+  },
+  {
+    num: "05",
+    title: "Product Development",
+    description: "Turning community and business needs into maintainable software products people actually use.",
+    iconType: "product",
+    gridSpan: "md:col-span-1 lg:col-span-2",
+    tags: [
+      "Digital Product Development",
+      "Sistem Informasi Dusun",
+      "STB Micro-Services",
+      "Workflow Automation",
+      "Business Management Systems",
+      "Interactive Web Portals",
+      "Custom Software Solutions",
+    ],
   },
 ];
 
@@ -189,7 +279,6 @@ const certs = [
             </a>
             <a href="/VioAzuhri.pdf" download="CV_Azuzu_FullStack.pdf" class="kura-btn-secondary">
               <span>Download CV</span>
-              <span>📜</span>
             </a>
             <a href="/fitur" class="kura-btn-secondary bg-[#FFE600] hover:bg-[#fff066]">
               <span>Portal Fitur</span>
@@ -388,34 +477,31 @@ const certs = [
     <!-- 4. COMPACT SHOWCASE HUB (Projects, Certificates, Tech Stack in 1 Clean Tabbed Panel) -->
     <section id="portfolio-hub" class="relative pt-4 max-w-7xl mx-auto w-full">
       
-      <!-- Top Manga Pill Segment Switcher (ala image screenshot) -->
+      <!-- Top Manga Pill Segment Switcher (Clean Typography, No Cluttered Icons) -->
       <div class="flex items-center justify-center mb-8">
-        <div class="inline-flex items-center p-1.5 rounded-2xl bg-[#111116] border-3 border-[#111116] shadow-[5px_5px_0px_#111116] gap-1 sm:gap-2">
+        <div class="inline-flex items-center p-1.5 rounded-2xl bg-[#FFFFFF] border-3 border-[#111116] shadow-[4px_4px_0px_#111116] gap-1 sm:gap-2">
           
           <button
             type="button"
             data-tab-target="tab-projects"
-            class="hub-tab-btn active inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer text-[#111116] bg-[#FFE600] shadow-[2px_2px_0px_#FF2E4D]"
+            class="hub-tab-btn active inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer text-[#111116] bg-[#FFE600] border-2 border-[#111116] shadow-[2px_2px_0px_#111116]"
           >
-            <span class="text-sm font-mono">&lt;/&gt;</span>
             <span>Projects</span>
           </button>
 
           <button
             type="button"
             data-tab-target="tab-certificates"
-            class="hub-tab-btn inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10"
+            class="hub-tab-btn inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer text-[#111116]/70 hover:text-[#111116] hover:bg-[#F4F3EF] border-2 border-transparent"
           >
-            <span>📜</span>
             <span>Certificates</span>
           </button>
 
           <button
             type="button"
             data-tab-target="tab-techstack"
-            class="hub-tab-btn inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10"
+            class="hub-tab-btn inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer text-[#111116]/70 hover:text-[#111116] hover:bg-[#F4F3EF] border-2 border-transparent"
           >
-            <span>⚙️</span>
             <span>Tech Stack</span>
           </button>
 
@@ -428,7 +514,7 @@ const certs = [
       <div id="tab-projects" class="hub-tab-panel block transition-all duration-300">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((p) => (
-            <article class="kura-card bg-white overflow-hidden flex flex-col justify-between project-card">
+            <article class="kura-card bg-white overflow-hidden flex flex-col justify-between project-card hover:-translate-y-1 hover:shadow-[6px_6px_0px_#111116] transition-all">
               <div>
                 <div class="window-bar">
                   <span class="window-dots"><i></i><i></i><i></i></span>
@@ -453,15 +539,29 @@ const certs = [
               </div>
 
               <div class="p-6 pt-0">
-                <a
-                  href={p.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="kura-btn-secondary inline-flex items-center justify-between w-full text-xs"
-                >
-                  <span>Lihat Repository</span>
-                  <span>→</span>
-                </a>
+                <div class="flex items-center gap-2 w-full">
+                  {p.liveUrl && (
+                    <a
+                      href={p.liveUrl}
+                      target={p.liveUrl.startsWith('http') ? "_blank" : "_self"}
+                      rel="noopener noreferrer"
+                      class="kura-btn flex-1 text-center justify-center text-xs py-2.5"
+                    >
+                      <span>Kunjungi Web</span>
+                      <span>↗</span>
+                    </a>
+                  )}
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class={`kura-btn-secondary ${p.liveUrl ? 'px-4 py-2.5' : 'w-full justify-between'} inline-flex items-center text-xs`}
+                    title="Buka Repository di GitHub"
+                  >
+                    <span>{p.liveUrl ? 'GitHub' : 'Lihat Repository'}</span>
+                    <span>→</span>
+                  </a>
+                </div>
               </div>
             </article>
           ))}
@@ -519,37 +619,71 @@ const certs = [
       </div>
 
       <!-- ============================================== -->
-      <!-- TAB 3: TECH STACK CONTENT (Manga Dark Cards with Devicon Brand SVGs) -->
+      <!-- TAB 3: TECH STACK CONTENT (Bento Reference Style) -->
       <!-- ============================================== -->
       <div id="tab-techstack" class="hub-tab-panel hidden transition-all duration-300">
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {[
-            { name: "Python", category: "Language", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-            { name: "Kotlin", category: "Mobile Native", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" },
-            { name: "Flutter", category: "Cross-Platform", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" },
-            { name: "Dart", category: "Language", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" },
-            { name: "React", category: "Frontend", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-            { name: "Vue.js", category: "Frontend", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" },
-            { name: "JavaScript", category: "Web Core", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-            { name: "Docker", category: "DevOps & Cloud", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
-            { name: "Linux", category: "STB Server", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },
-            { name: "MySQL", category: "Database", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
-            { name: "Firebase", category: "Cloud DB", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" },
-            { name: "Flask", category: "Backend API", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" },
-            { name: "TensorFlow", category: "AI & ML", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" },
-            { name: "Pandas", category: "Data Science", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" },
-            { name: "Cloudflare", category: "Tunnel & CDN", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg" },
-            { name: "GitHub", category: "CI/CD & Git", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
-            { name: "HTML5", category: "Web Structure", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
-            { name: "CSS3", category: "Styling & UI", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
-          ].map((item) => (
-            <div class="p-4 rounded-2xl bg-[#111116] border-2.5 border-[#111116] shadow-[4px_4px_0px_#FFE600] flex flex-col items-center text-center justify-center gap-2 hover:-translate-y-1 hover:shadow-[6px_6px_0px_#FF2E4D] transition-all group">
-              <div class="w-12 h-12 flex items-center justify-center p-2 rounded-xl bg-white/10 group-hover:scale-110 transition-transform">
-                <img src={item.iconUrl} alt={item.name} class="w-full h-full object-contain filter drop-shadow-sm" loading="lazy" />
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+          {techBentoCategories.map((cat) => (
+            <article class={`kura-card bg-white p-6 sm:p-8 flex flex-col justify-between hover:-translate-y-1 hover:shadow-[6px_6px_0px_#111116] transition-all ${cat.gridSpan}`}>
+              <div>
+                <!-- Top Row: Minimalist Icon Box & Number -->
+                <div class="flex items-center justify-between mb-5">
+                  <div class="w-10 h-10 rounded-xl border-2 border-[#111116] bg-[#FFE600] shadow-[2px_2px_0px_#111116] flex items-center justify-center">
+                    {cat.iconType === 'code' && (
+                      <span class="font-mono font-black text-xs text-[#111116]">&lt;/&gt;</span>
+                    )}
+                    {cat.iconType === 'cloud' && (
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="text-[#111116]">
+                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                      </svg>
+                    )}
+                    {cat.iconType === 'mobile' && (
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="text-[#111116]">
+                        <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+                        <path d="M12 18h.01"/>
+                      </svg>
+                    )}
+                    {cat.iconType === 'ai' && (
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="text-[#111116]">
+                        <rect width="16" height="16" x="4" y="4" rx="2"/>
+                        <rect width="6" height="6" x="9" y="9"/>
+                        <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/>
+                      </svg>
+                    )}
+                    {cat.iconType === 'product' && (
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="text-[#111116]">
+                        <path d="m7.5 4.27 9 5.15"/>
+                        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                        <path d="m3.3 7 8.7 5 8.7-5"/>
+                        <path d="M12 22V12"/>
+                      </svg>
+                    )}
+                  </div>
+                  <span class="font-mono font-black text-sm text-[#111116]/40 tracking-wider">
+                    {cat.num}
+                  </span>
+                </div>
+
+                <!-- Category Heading -->
+                <h3 class="text-xl sm:text-2xl font-black text-[#111116] mb-2 tracking-tight">
+                  {cat.title}
+                </h3>
+
+                <!-- Description -->
+                <p class="text-xs sm:text-sm text-[#4A4A5A] leading-relaxed mb-6 font-medium">
+                  {cat.description}
+                </p>
               </div>
-              <h4 class="font-black text-xs sm:text-sm text-white font-mono">{item.name}</h4>
-              <span class="text-[9px] font-mono font-bold text-[#FFE600] uppercase tracking-wider">{item.category}</span>
-            </div>
+
+              <!-- Pill Skill Tags -->
+              <div class="flex flex-wrap gap-2 pt-4 border-t border-[#111116]/10">
+                {cat.tags.map((tag) => (
+                  <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#F4F3EF] border border-[#111116]/20 text-[#111116] hover:bg-[#FFE600] hover:border-[#111116] transition-all cursor-default">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </article>
           ))}
         </div>
       </div>
@@ -711,13 +845,13 @@ const certs = [
 
         // Reset all buttons style to inactive
         tabButtons.forEach((b) => {
-          b.classList.remove('active', 'text-[#111116]', 'bg-[#FFE600]', 'shadow-[2px_2px_0px_#FF2E4D]');
-          b.classList.add('text-white/70', 'hover:text-white', 'hover:bg-white/10');
+          b.classList.remove('active', 'bg-[#FFE600]', 'border-[#111116]', 'shadow-[2px_2px_0px_#111116]');
+          b.classList.add('text-[#111116]/70', 'hover:text-[#111116]', 'hover:bg-[#F4F3EF]', 'border-transparent');
         });
 
         // Set clicked button to active
-        btn.classList.add('active', 'text-[#111116]', 'bg-[#FFE600]', 'shadow-[2px_2px_0px_#FF2E4D]');
-        btn.classList.remove('text-white/70', 'hover:text-white', 'hover:bg-white/10');
+        btn.classList.add('active', 'bg-[#FFE600]', 'border-[#111116]', 'shadow-[2px_2px_0px_#111116]');
+        btn.classList.remove('text-[#111116]/70', 'hover:bg-[#F4F3EF]', 'border-transparent');
 
         // Toggle Panels
         tabPanels.forEach((panel) => {

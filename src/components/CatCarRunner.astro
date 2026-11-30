@@ -164,7 +164,7 @@
   <div
     id="fighting-cats-brawl"
     class="absolute bottom-2 pointer-events-auto cursor-pointer transition-transform duration-300 will-change-transform z-20"
-    style="transform: translateX(800px) scaleX(-1);"
+    style="transform: translateX(-400px) scaleX(1);"
     title="2 Kucing berantem cakar-cakaran! Klik untuk jurus benturan ⚔️💥"
   >
     <!-- Manga Battle Sound FX Bubble -->
@@ -385,14 +385,12 @@
 
     if (!carVehicle || !brawlVehicle) return;
 
-    let carX = -160;
-    let carSpeed = 2.4;
-    let carDir = 1; // 1 = right, -1 = left
+    let carX = -200;
+    let carSpeed = 2.5;
     let isCarJumping = false;
 
-    let brawlX = window.innerWidth + 120;
-    let brawlSpeed = 1.9;
-    let brawlDir = -1; // -1 = left, 1 = right
+    let brawlX = -450;
+    let brawlSpeed = 2.1;
     let isBrawlJumping = false;
 
     let isPaused = false;
@@ -426,7 +424,7 @@
       }
     }
 
-    // Car Reaction on Hover/Click
+    // Car Reaction on Hover/Click: Jump without reversing direction
     function triggerCarReaction() {
       if (isCarJumping || !carSprite) return;
       isCarJumping = true;
@@ -444,7 +442,6 @@
       }
 
       carSprite.classList.add("actor-jump");
-      carDir = -carDir;
 
       setTimeout(() => {
         carSprite.classList.remove("actor-jump");
@@ -452,7 +449,7 @@
       }, 550);
     }
 
-    // Brawl Reaction on Hover/Click
+    // Brawl Reaction on Hover/Click: Jump & clash without reversing direction
     function triggerBrawlReaction() {
       if (isBrawlJumping || !brawlSprite) return;
       isBrawlJumping = true;
@@ -470,7 +467,6 @@
       }
 
       brawlSprite.classList.add("actor-jump");
-      brawlDir = -brawlDir;
 
       setTimeout(() => {
         brawlSprite.classList.remove("actor-jump");
@@ -484,28 +480,24 @@
     brawlVehicle.addEventListener("mouseenter", triggerBrawlReaction);
     brawlVehicle.addEventListener("click", triggerBrawlReaction);
 
-    // Continuous Animation Loop
+    // Continuous Animation Loop: Travel from left edge to right edge, disappear completely, then respawn from left
     function loop() {
       if (!isPaused) {
         const screenWidth = window.innerWidth;
 
-        // 1. Update Car Position
-        carX += carSpeed * carDir;
-        if (carDir === 1 && carX > screenWidth + 80) {
-          carX = -160;
-        } else if (carDir === -1 && carX < -180) {
-          carX = screenWidth + 80;
+        // 1. Update Car Position (Left -> Right -> Disappear -> Respawn at Left)
+        carX += carSpeed;
+        if (carX > screenWidth + 200) {
+          carX = -220;
         }
-        carVehicle.style.transform = `translateX(${carX}px) scaleX(${carDir})`;
+        carVehicle.style.transform = `translateX(${carX}px) scaleX(1)`;
 
-        // 2. Update Brawl Position
-        brawlX += brawlSpeed * brawlDir;
-        if (brawlDir === 1 && brawlX > screenWidth + 80) {
-          brawlX = -160;
-        } else if (brawlDir === -1 && brawlX < -180) {
-          brawlX = screenWidth + 80;
+        // 2. Update Brawl Position (Left -> Right -> Disappear -> Respawn at Left)
+        brawlX += brawlSpeed;
+        if (brawlX > screenWidth + 200) {
+          brawlX = -360;
         }
-        brawlVehicle.style.transform = `translateX(${brawlX}px) scaleX(${brawlDir})`;
+        brawlVehicle.style.transform = `translateX(${brawlX}px) scaleX(1)`;
       }
 
       animFrameId = requestAnimationFrame(loop);
