@@ -169,70 +169,84 @@ const certs = [
             Hello, I'm
           </p>
 
-          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#2B2A3D] tracking-tight leading-none mb-3">
-            VIO AZUHRI<span class="text-[#FF8E7A]">.</span>
+          <!-- Manga Chapter Tag -->
+          <div class="inline-flex items-center gap-2 mb-4">
+            <span class="px-2.5 py-0.5 rounded bg-[#111116] text-[#FFE600] font-mono text-[11px] font-black tracking-widest border border-[#111116]">CHAPTER 01</span>
+            <span class="manga-sound-effect text-xs text-[#FF2E4D] font-black tracking-wider">ドンッ! (DON!)</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#111116] tracking-tight leading-none mb-3">
+            VIO AZUHRI<span class="text-[#FF2E4D]">!</span>
           </h1>
 
           <div class="flex items-center gap-2 mb-5 flex-wrap">
-            <h2 class="text-xl sm:text-2xl font-black text-[#2B2A3D] tracking-tight">
+            <h2 class="text-xl sm:text-2xl font-black text-[#111116] tracking-tight">
               Cross-Platform Developer
             </h2>
-            <span class="text-xs px-2.5 py-1 rounded-lg border-2 border-[#2B2A3D] bg-[#FFE4DC] font-mono font-black text-[#2B2A3D] shadow-[1.5px_1.5px_0px_#2B2A3D]">
+            <span class="text-xs px-2.5 py-1 rounded-md border-2.5 border-[#111116] bg-[#FFE600] font-mono font-black text-[#111116] shadow-[2px_2px_0px_#111116]">
               S.Kom.
             </span>
           </div>
 
-          <p class="text-sm sm:text-base text-[#5F5D75] leading-relaxed mb-6 max-w-xl">
-            Software Engineer asal Medan, Indonesia. Membangun aplikasi web dan mobile (Flutter, Kotlin, React) yang tangguh, efisien, serta ramah pengguna.
+          <p class="text-sm sm:text-base text-[#4A4A5A] leading-relaxed mb-6 max-w-xl font-medium">
+            Software Engineer asal Medan, Indonesia. Menghidupkan ide menjadi produk digital nyata dengan arsitektur tangguh dan performa responsif.
           </p>
 
-          <!-- Action buttons -->
+          <!-- Action buttons with Manga Sound Action -->
           <div class="flex flex-wrap items-center gap-3 mb-8">
             <a href="#projects" class="kura-btn">
-              <span>VIEW PROJECTS</span>
-              <span class="text-xs">→</span>
+              <span>EXPLORE WORKS</span>
+              <span class="text-xs font-mono font-bold">»</span>
             </a>
             <a href="/VioAzuhri.pdf" download="CV_Azuzu_FullStack.pdf" class="kura-btn-secondary">
               <span>Download CV</span>
-              <span>📄</span>
+              <span>📜</span>
             </a>
-            <a href="/fitur" class="kura-btn-secondary bg-[#D9F8EA] hover:bg-[#c6f4df]">
-              <span>Coba Web Fitur</span>
+            <a href="/fitur" class="kura-btn-secondary bg-[#FFE600] hover:bg-[#fff066]">
+              <span>Portal Fitur</span>
               <span>⚡</span>
             </a>
           </div>
 
-          <!-- Kuraimos-style Code Window (vioazuhri.ts) -->
+          <!-- Manga-style Code Window (vioazuhri.ts) -->
           <div class="kura-card max-w-xl overflow-hidden">
             <div class="window-bar">
               <span class="window-dots"><i></i><i></i><i></i></span>
-              <span class="window-title">vioazuhri.ts</span>
-              <span class="window-badge">TS</span>
+              <span class="window-title">CHAPTER_SCRIPT.TS</span>
+              <span class="window-badge">CODE</span>
             </div>
-            <pre class="p-4 bg-[#FAF5EB] font-mono text-xs text-[#2B2A3D] leading-relaxed overflow-x-auto"><code><span class="text-[#8C8A9E]">// hello world from Medan 🐾</span>
-<span class="text-[#D97706]">const</span> engineer = &#123;
-  name: <span class="text-[#059669]">"Vio Azuhri, S.Kom."</span>,
-  title: <span class="text-[#059669]">"Cross-Platform Developer"</span>,
-  location: <span class="text-[#2563EB]">"Medan, Indonesia"</span>,
-  stack: [<span class="text-[#D97706]">"React"</span>, <span class="text-[#D97706]">"Flutter"</span>, <span class="text-[#D97706]">"Kotlin"</span>, <span class="text-[#D97706]">"Docker"</span>, <span class="text-[#D97706]">"Python"</span>],
-  mascot: <span class="text-[#D97706]">"Black Pixel Cat 🐱"</span>,
-  status: <span class="text-[#059669]">"Open for collaboration"</span>,
+            <pre class="p-4 bg-[#FFFFFF] font-mono text-xs text-[#111116] leading-relaxed overflow-x-auto border-t-2 border-[#111116]/10"><code><span class="text-[#8C8A9E]">// mission: build extraordinary software 🐾</span>
+<span class="text-[#FF2E4D]">const</span> protagonist = &#123;
+  name: <span class="text-[#111116] font-bold">"Vio Azuhri, S.Kom."</span>,
+  class: <span class="text-[#111116] font-bold">"Full-Stack &amp; Mobile Engineer"</span>,
+  base: <span class="text-[#111116] font-bold">"Medan, Indonesia"</span>,
+  weapons: [<span class="text-[#FF2E4D]">"Kotlin"</span>, <span class="text-[#FF2E4D]">"Flutter"</span>, <span class="text-[#FF2E4D]">"React"</span>, <span class="text-[#FF2E4D]">"Docker"</span>, <span class="text-[#FF2E4D]">"Python"</span>],
+  familiar: <span class="text-[#111116] font-bold">"Black Pixel Cat (ゴゴゴ)"</span>,
+  status: <span class="text-[#FF2E4D] font-black">"READY FOR QUEST"</span>,
 &#125;;</code></pre>
           </div>
         </div>
 
-        <!-- Right Column: The Iconic Kuraimos ID Card & Black Pixel Cat Mascot -->
+        <!-- Right Column: The Manga Character ID Card & Black Pixel Cat Mascot -->
         <div class="lg:col-span-5 flex flex-col items-center justify-center relative gs-hero-right">
-          <!-- Floating 8-Bit Black Pixel Cat with Balloon -->
+          <!-- Floating 8-Bit Black Pixel Cat with Balloon & Manga Aura -->
           <div class="absolute -top-16 -right-3 sm:-right-8 z-30 pointer-events-auto">
             <PixelCat size="md" withBalloon={true} />
           </div>
 
-          <!-- ID Card Badge (Photo from public/profil.jpeg) -->
-          <figure class="id-card w-full max-w-[340px] sm:max-w-[360px] text-[#2B2A3D]">
+          <!-- Manga Sound Effect Label near Card -->
+          <div class="absolute -top-6 -left-4 z-20 pointer-events-none">
+            <span class="manga-sound-effect text-sm font-black text-[#111116] bg-[#FFE600] px-2 py-0.5 rounded border-2 border-[#111116] shadow-[2px_2px_0px_#111116]">
+              ズキューン!
+            </span>
+          </div>
+
+          <!-- ID Card Badge (Manga Character Profile) -->
+          <figure class="id-card w-full max-w-[340px] sm:max-w-[360px] text-[#111116]">
             <span class="id-hole" aria-hidden="true"></span>
             
-            <div class="id-photo-frame mb-4">
+            <div class="id-photo-frame mb-4 relative">
+              <!-- Screentone stripe overlay watermark -->
               <img
                 src="/profil.jpeg"
                 alt="Portrait of Vio Azuhri, S.Kom."
@@ -245,15 +259,15 @@ const certs = [
 
             <figcaption class="space-y-1">
               <div class="flex items-center justify-between">
-                <strong class="text-lg font-black text-[#2B2A3D] block">Vio Azuhri, S.Kom.</strong>
-                <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded-full border-2 border-[#2B2A3D] bg-[#D9F8EA]">VERIFIED</span>
+                <strong class="text-lg font-black text-[#111116] block uppercase tracking-tight">Vio Azuhri, S.Kom.</strong>
+                <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded border-2 border-[#111116] bg-[#FFE600] text-[#111116]">HERO</span>
               </div>
-              <p class="text-xs font-bold text-[#5F5D75]">Cross-Platform Software Engineer</p>
-              <p class="text-xs font-mono font-extrabold text-[#2B2A3D] pt-0.5">@viiazuh · Medan, ID 📍</p>
+              <p class="text-xs font-bold text-[#4A4A5A]">Cross-Platform Software Engineer</p>
+              <p class="text-xs font-mono font-extrabold text-[#111116] pt-0.5">@viiazuh · Medan, ID 📍</p>
             </figcaption>
 
-            <!-- ID Card Bio / Role Highlight -->
-            <div class="mt-4 pt-3 border-t-2 border-[#2B2A3D]/20 text-xs font-bold text-[#5F5D75] space-y-1.5">
+            <!-- ID Card Bio -->
+            <div class="mt-4 pt-3 border-t-2.5 border-dashed border-[#111116]/30 text-xs font-bold text-[#4A4A5A] space-y-1.5">
               <p class="leading-relaxed">
                 Fokus merancang arsitektur mobile & web modern yang efisien, skalabel, serta ramah pengguna.
               </p>
@@ -267,117 +281,119 @@ const certs = [
     <!-- Cat Car Driving Across Screen (Above Behind the Code) -->
     <CatCarRunner />
 
-    <!-- 2. ABOUT BENTO SECTION (ala Kuraimos Bento Grid) -->
+    <!-- 2. ABOUT BENTO SECTION (Manga Comic Panels) -->
     <section id="about" class="relative pt-4">
       <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
         <div class="kura-badge mb-3">
-          <span>🐾</span>
-          <span>About Me</span>
+          <span>VOLUME 01</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-black text-[#2B2A3D] tracking-tight">
-          Behind the Code
+        <h2 class="text-3xl sm:text-4xl font-black text-[#111116] tracking-tight uppercase">
+          Behind the Code // プロフィール
         </h2>
-        <p class="text-sm text-[#5F5D75] mt-2">
+        <p class="text-sm text-[#4A4A5A] mt-2 font-medium">
           Membangun solusi digital yang teruji di produksi dengan presisi dan dedikasi.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-        <!-- Bento Card 1: Intro -->
-        <article class="kura-card pop-mint p-6 md:p-8 md:col-span-2 flex flex-col justify-between">
+        <!-- Bento Card 1: Intro (Panel 1) -->
+        <article class="kura-card p-6 md:p-8 md:col-span-2 flex flex-col justify-between">
           <div class="space-y-3">
-            <span class="kura-badge bg-white">👋 Siapa Saya</span>
-            <h3 class="text-2xl font-black text-[#2B2A3D]">
+            <span class="kura-badge">PANEL 01 · ORIGIN</span>
+            <h3 class="text-2xl font-black text-[#111116]">
               Informatics Engineering Graduate &amp; Product Builder
             </h3>
-            <p class="text-sm text-[#2B2A3D]/80 leading-relaxed">
+            <p class="text-sm text-[#4A4A5A] leading-relaxed font-medium">
               Saya adalah lulusan Teknik Informatika dengan keahlian utama pada pengembangan aplikasi cross-platform, arsitektur web modern, dan otomatisasi infrastruktur server. Saya menikmati mengubah masalah rumit menjadi aplikasi yang ringkas dan mudah digunakan.
             </p>
           </div>
           <div class="pt-6 flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-white rounded-lg border-2 border-[#2B2A3D] text-xs font-bold text-[#2B2A3D]">Clean Code</span>
-            <span class="px-3 py-1 bg-white rounded-lg border-2 border-[#2B2A3D] text-xs font-bold text-[#2B2A3D]">Problem Solving</span>
-            <span class="px-3 py-1 bg-white rounded-lg border-2 border-[#2B2A3D] text-xs font-bold text-[#2B2A3D]">Self-Hosting</span>
+            <span class="px-3 py-1 bg-[#F4F3EF] rounded-md border-2 border-[#111116] text-xs font-mono font-bold text-[#111116]">#CleanCode</span>
+            <span class="px-3 py-1 bg-[#F4F3EF] rounded-md border-2 border-[#111116] text-xs font-mono font-bold text-[#111116]">#ProblemSolving</span>
+            <span class="px-3 py-1 bg-[#F4F3EF] rounded-md border-2 border-[#111116] text-xs font-mono font-bold text-[#111116]">#SelfHosting</span>
           </div>
         </article>
 
-        <!-- Bento Card 2: Education -->
-        <article class="kura-card pop-yellow p-6 md:p-8 flex flex-col justify-between">
+        <!-- Bento Card 2: Education (Panel 2) -->
+        <article class="kura-card p-6 md:p-8 flex flex-col justify-between bg-[#FFFDEB]">
           <div class="space-y-3">
-            <span class="kura-badge bg-white">🎓 Pendidikan</span>
-            <h3 class="text-xl font-black text-[#2B2A3D]">
+            <span class="kura-badge bg-[#FFE600]">PANEL 02 · DEGREE</span>
+            <h3 class="text-xl font-black text-[#111116]">
               Sarjana Komputer (S.Kom.)
             </h3>
-            <p class="text-xs text-[#2B2A3D]/80 leading-relaxed">
+            <p class="text-xs text-[#4A4A5A] leading-relaxed font-medium">
               Fokus mendalam pada Rekayasa Perangkat Lunak, Jaringan Komputer, dan Model Machine Learning untuk tugas akhir.
             </p>
           </div>
-          <div class="pt-4 text-xs font-mono font-bold text-[#2B2A3D]">
+          <div class="pt-4 text-xs font-mono font-black text-[#111116]">
             📍 Medan, Sumatera Utara
           </div>
         </article>
 
-        <!-- Bento Card 3: Self-Hosted Infrastructure -->
-        <article class="kura-card pop-peach p-6 md:p-8 flex flex-col justify-between">
+        <!-- Bento Card 3: Self-Hosted Infrastructure (Panel 3) -->
+        <article class="kura-card p-6 md:p-8 flex flex-col justify-between bg-[#F8FAF8]">
           <div class="space-y-3">
-            <span class="kura-badge bg-white">🖥️ STB Server</span>
-            <h3 class="text-xl font-black text-[#2B2A3D]">
-              Self-Hosted Tools
+            <span class="kura-badge bg-[#FFFFFF]">PANEL 03 · LAB</span>
+            <h3 class="text-xl font-black text-[#111116]">
+              Self-Hosted Tools (STB)
             </h3>
-            <p class="text-xs text-[#2B2A3D]/80 leading-relaxed">
+            <p class="text-xs text-[#4A4A5A] leading-relaxed font-medium">
               Menjalankan server STB pribadi via Cloudflare Tunnel untuk utilitas online gratis seperti TikTok Downloader &amp; Media Converter.
             </p>
           </div>
-          <a href="/fitur" class="inline-flex items-center gap-1 text-xs font-black text-[#2B2A3D] hover:underline pt-2">
-            <span>Buka Halaman Fitur</span>
-            <span>→</span>
+          <a href="/fitur" class="inline-flex items-center gap-1 text-xs font-black text-[#111116] hover:text-[#FF2E4D] pt-2 font-mono">
+            <span>BUKA PORTAL FITUR</span>
+            <span>»</span>
           </a>
         </article>
 
-        <!-- Bento Card 4: Philosophy -->
-        <article class="kura-card pop-sky p-6 md:p-8 md:col-span-2 flex flex-col justify-between">
+        <!-- Bento Card 4: Philosophy (Panel 4) -->
+        <article class="kura-card p-6 md:p-8 md:col-span-2 flex flex-col justify-between bg-[#F6F4FA]">
           <div class="space-y-3">
-            <span class="kura-badge bg-white">💡 Filosofi</span>
-            <h3 class="text-xl font-black text-[#2B2A3D]">
+            <span class="kura-badge bg-[#FFE600]">PANEL 04 · CREED</span>
+            <h3 class="text-xl font-black text-[#111116]">
               "Simplicity is prerequisite for reliability"
             </h3>
-            <p class="text-sm text-[#2B2A3D]/80 leading-relaxed">
+            <p class="text-sm text-[#4A4A5A] leading-relaxed font-medium">
               Mulai dari merancang antarmuka hingga mengonfigurasi Docker container di server, saya selalu memastikan sistem mudah dirawat, andal ketika digunakan pengguna, dan tidak berlebihan.
             </p>
           </div>
-          <div class="pt-4 text-xs font-mono font-bold text-[#2B2A3D]">
+          <div class="pt-4 text-xs font-mono font-black text-[#111116]">
             Vio Azuhri · Software Engineering
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 3. EXPERIENCE SECTION (Bento Timeline) -->
+    <!-- 3. EXPERIENCE SECTION (Manga Arc Timeline) -->
     <section id="experience" class="relative pt-4">
       <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
-        <h2 class="text-3xl sm:text-4xl font-black text-[#2B2A3D] tracking-tight">
-          Work Experience
+        <div class="kura-badge mb-3">
+          <span>VOLUME 02</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#111116] tracking-tight uppercase">
+          Work Arc // 経験
         </h2>
-        <p class="text-sm text-[#5F5D75] mt-2">
+        <p class="text-sm text-[#4A4A5A] mt-2 font-medium">
           Jejak pengalaman kerja nyata di industri dan institusi lokal.
         </p>
       </div>
 
       <div class="max-w-4xl mx-auto space-y-5">
-        {experiences.map((item, index) => (
-          <article class={`kura-card ${item.pop} p-6 sm:p-7 experience-card`}>
+        {experiences.map((item) => (
+          <article class="kura-card p-6 sm:p-7 experience-card bg-[#FFFFFF]">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
               <div>
-                <h3 class="text-xl font-black text-[#2B2A3D]">{item.role}</h3>
-                <p class="text-xs font-mono font-black uppercase tracking-wider text-[#5F5D75] mt-0.5">
+                <h3 class="text-xl font-black text-[#111116]">{item.role}</h3>
+                <p class="text-xs font-mono font-black uppercase tracking-wider text-[#4A4A5A] mt-0.5">
                   {item.company}
                 </p>
               </div>
-              <span class="inline-flex items-center px-3 py-1 rounded-full border-2 border-[#2B2A3D] bg-white font-mono text-[11px] font-black text-[#2B2A3D] shadow-[1.5px_1.5px_0px_#2B2A3D] w-fit">
+              <span class="inline-flex items-center px-3 py-1 rounded-md border-2 border-[#111116] bg-[#FFE600] font-mono text-[11px] font-black text-[#111116] shadow-[2px_2px_0px_#111116] w-fit">
                 {item.period}
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-[#2B2A3D]/80 leading-relaxed">
+            <p class="text-xs sm:text-sm text-[#4A4A5A] leading-relaxed font-medium">
               {item.description}
             </p>
           </article>
@@ -388,30 +404,33 @@ const certs = [
     <!-- 4. SERVICES & EXPERTISE SECTION -->
     <section id="services" class="relative pt-4">
       <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
-        <h2 class="text-3xl sm:text-4xl font-black text-[#2B2A3D] tracking-tight">
-          Services &amp; Stack
+        <div class="kura-badge mb-3">
+          <span>VOLUME 03</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#111116] tracking-tight uppercase">
+          Abilities // スキル
         </h2>
-        <p class="text-sm text-[#5F5D75] mt-2">
+        <p class="text-sm text-[#4A4A5A] mt-2 font-medium">
           Bidang kompetensi teknis yang siap saya implementasikan untuk kebutuhan produk Anda.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto gs-services-cards">
         {skills.map((skill) => (
-          <article class={`kura-card ${skill.pop} p-6 sm:p-8 flex flex-col justify-between service-card`}>
+          <article class="kura-card p-6 sm:p-8 flex flex-col justify-between service-card bg-[#FFFFFF]">
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span class="text-3xl">{skill.icon}</span>
-                <span class="kura-badge bg-white">{skill.badge}</span>
+                <span class="kura-badge bg-[#F4F3EF]">{skill.badge}</span>
               </div>
-              <h3 class="text-2xl font-black text-[#2B2A3D] mb-2">{skill.title}</h3>
-              <p class="text-xs sm:text-sm text-[#2B2A3D]/80 leading-relaxed mb-6">
+              <h3 class="text-2xl font-black text-[#111116] mb-2">{skill.title}</h3>
+              <p class="text-xs sm:text-sm text-[#4A4A5A] leading-relaxed mb-6 font-medium">
                 {skill.description}
               </p>
             </div>
-            <div class="flex flex-wrap gap-1.5 pt-4 border-t-2 border-[#2B2A3D]/15">
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t-2 border-[#111116]/15">
               {skill.techs.map((tech) => (
-                <span class="px-2.5 py-1 bg-white rounded-lg border-2 border-[#2B2A3D] text-[11px] font-extrabold text-[#2B2A3D] shadow-[1px_1px_0px_#2B2A3D]">
+                <span class="px-2.5 py-1 bg-[#F4F3EF] rounded-md border-2 border-[#111116] text-[11px] font-mono font-black text-[#111116] shadow-[1px_1px_0px_#111116]">
                   {tech}
                 </span>
               ))}
@@ -424,10 +443,13 @@ const certs = [
     <!-- 5. FEATURED PROJECTS SECTION -->
     <section id="projects" class="relative pt-4">
       <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
-        <h2 class="text-3xl sm:text-4xl font-black text-[#2B2A3D] tracking-tight">
-          Crafted Projects
+        <div class="kura-badge mb-3">
+          <span>VOLUME 04</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#111116] tracking-tight uppercase">
+          Projects // 作品
         </h2>
-        <p class="text-sm text-[#5F5D75] mt-2">
+        <p class="text-sm text-[#4A4A5A] mt-2 font-medium">
           Koleksi proyek nyata yang saya bangun dari awal hingga siap digunakan.
         </p>
       </div>

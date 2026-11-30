@@ -8,7 +8,7 @@
 
 <div class="relative w-screen left-1/2 -translate-x-1/2 h-20 my-4 overflow-hidden pointer-events-none select-none">
   <!-- Dashed retro road track line traversing full screen width -->
-  <div class="absolute bottom-4 left-0 right-0 h-0.5 border-b-2 border-dashed border-[#2B2A3D]/20 pointer-events-none"></div>
+  <div class="absolute bottom-4 left-0 right-0 h-0.5 border-b-2.5 border-dashed border-[#111116]/30 pointer-events-none"></div>
 
   <!-- Interactive Cat Car Container traversing full viewport -->
   <div
@@ -17,14 +17,14 @@
     style="transform: translateX(-160px) scaleX(1);"
     title="Kucing jalan-jalan! Klik atau arahkan kursor untuk lompat & putar balik 🐾"
   >
-    <!-- Speech bubble on hover/click -->
+    <!-- Speech bubble on hover/click (Manga Onomatopoeia Style) -->
     <div
       id="car-speech-bubble"
       class="absolute -top-9 left-1/2 -translate-x-1/2 opacity-0 pointer-events-none transition-all duration-200 transform scale-75 origin-bottom z-50"
     >
-      <div class="px-2.5 py-1 bg-[#2B2A3D] text-[#FFF0C2] rounded-lg text-[10px] font-mono font-bold whitespace-nowrap shadow-md border border-[#FFD54F]/50 flex items-center gap-1">
+      <div class="px-2.5 py-1 bg-[#111116] text-[#FFE600] rounded-md text-[10px] font-mono font-black whitespace-nowrap shadow-[3px_3px_0px_#FF2E4D] border-2 border-[#111116] flex items-center gap-1">
         <span>💨</span>
-        <span id="car-speech-text">vroom~!</span>
+        <span id="car-speech-text">ドドドッ! (DODODO!)</span>
       </div>
     </div>
 
@@ -258,7 +258,7 @@
     let isPaused = false;
     let animFrameId: number;
 
-    const meowSounds = ["vroom~!", "beep beep! 🚗", "nya~!!", "meow drift! 💨", "purr~", "ngeeeng~ ⚡"];
+    const meowSounds = ["ドドドッ! (DODODO!)", "ゴゴゴ... (GOGOGO)", "ズキューン! ⚡", "ニャー! (NYAA!)", "バァァン! 💥", "ドリフト! (DRIFT)"];
 
     // Web Audio Synthesizer for Retro Beep Horn
     function honkBeep(freq = 440, type: OscillatorType = "triangle", duration = 0.15) {

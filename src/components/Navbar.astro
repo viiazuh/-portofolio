@@ -11,49 +11,49 @@ const navLinks = [
 ];
 ---
 
-<header class="sticky top-0 z-50 w-full bg-[#FBF6EC]/90 backdrop-blur-md border-b-2 border-[#2B2A3D] transition-all">
+<header class="sticky top-0 z-50 w-full bg-[#F4F3EF]/95 backdrop-blur-md border-b-3 border-[#111116] transition-all">
   <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 flex justify-between items-center h-20">
-    <!-- Logo with Mini Pixel Black Cat Face -->
+    <!-- Logo with Mini Pixel Black Cat Face & Manga Chapter Badge -->
     <a href="/#hero" class="flex items-center gap-3 no-underline group">
-      <div class="w-11 h-11 rounded-2xl bg-[#FFE4DC] border-2 border-[#2B2A3D] shadow-[2.5px_2.5px_0px_#2B2A3D] flex items-center justify-center group-hover:scale-105 group-hover:-translate-y-0.5 transition-all">
+      <div class="w-11 h-11 rounded-lg bg-[#FFE600] border-2.5 border-[#111116] shadow-[3px_3px_0px_#111116] flex items-center justify-center group-hover:scale-105 group-hover:-translate-y-0.5 transition-all">
         <!-- Mini Pixel Cat SVG Face -->
         <svg viewBox="0 0 32 32" class="w-7 h-7 pixel-art" fill="none" xmlns="http://www.w3.org/2000/svg">
           <!-- Ears -->
-          <polygon points="6,12 12,12 6,4" fill="#2B2A3D" />
-          <polygon points="7,11 10,11 7,7" fill="#FF8E7A" />
-          <polygon points="20,12 26,12 26,4" fill="#2B2A3D" />
-          <polygon points="22,11 25,11 25,7" fill="#FF8E7A" />
+          <polygon points="6,12 12,12 6,4" fill="#111116" />
+          <polygon points="7,11 10,11 7,7" fill="#FF2E4D" />
+          <polygon points="20,12 26,12 26,4" fill="#111116" />
+          <polygon points="22,11 25,11 25,7" fill="#FF2E4D" />
           <!-- Head -->
-          <rect x="5" y="10" width="22" height="16" rx="3" fill="#2B2A3D" />
+          <rect x="5" y="10" width="22" height="16" rx="2" fill="#111116" />
           <!-- Golden eyes -->
-          <rect x="8" y="14" width="5" height="4" rx="1" fill="#FFD54F" />
-          <rect x="10" y="15" width="2" height="3" fill="#2B2A3D" />
-          <rect x="19" y="14" width="5" height="4" rx="1" fill="#FFD54F" />
-          <rect x="20" y="15" width="2" height="3" fill="#2B2A3D" />
+          <rect x="8" y="14" width="5" height="4" rx="1" fill="#FFE600" />
+          <rect x="10" y="15" width="2" height="3" fill="#111116" />
+          <rect x="19" y="14" width="5" height="4" rx="1" fill="#FFE600" />
+          <rect x="20" y="15" width="2" height="3" fill="#111116" />
           <!-- Pink nose -->
-          <polygon points="15,20 17,20 16,21" fill="#FF8E7A" />
+          <polygon points="15,20 17,20 16,21" fill="#FF2E4D" />
         </svg>
       </div>
       <div class="flex flex-col leading-none">
-        <span class="font-extrabold text-sm sm:text-base tracking-tight text-[#2B2A3D] group-hover:text-[#FF8E7A] transition-colors">
+        <span class="font-black text-sm sm:text-base tracking-tight text-[#111116] group-hover:text-[#FF2E4D] transition-colors uppercase font-mono">
           Vio Azuhri
         </span>
-        <span class="font-mono text-[10px] font-bold text-[#5F5D75] mt-0.5">
-          @viiazuh · Software Dev
+        <span class="font-mono text-[10px] font-bold text-[#4A4A5A] mt-0.5">
+          第1話 · Developer Manga
         </span>
       </div>
     </a>
 
-    <!-- Desktop Nav Links (Kuraimos Pill Container) -->
+    <!-- Desktop Nav Links (Manga Comic Strip Frame) -->
     <nav
       id="desktop-nav"
-      class="hidden lg:flex items-center gap-1 bg-[#FFFFFF] p-1.5 rounded-full border-2 border-[#2B2A3D] shadow-[2.5px_2.5px_0px_#2B2A3D]"
+      class="hidden lg:flex items-center gap-1 bg-[#FFFFFF] p-1.5 rounded-lg border-2.5 border-[#111116] shadow-[3px_3px_0px_#111116]"
     >
       {navLinks.map((link) => (
         <a
           href={link.href}
           data-section={link.id}
-          class="nav-link px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wide text-[#2B2A3D] transition-all duration-150 hover:bg-[#FFF0C2] hover:text-[#2B2A3D]"
+          class="nav-link px-3.5 py-1.5 rounded-md text-xs font-black tracking-wider uppercase font-mono text-[#111116] transition-all duration-150 hover:bg-[#FFE600] hover:text-[#111116]"
         >
           {link.label}
         </a>
@@ -64,10 +64,10 @@ const navLinks = [
     <div class="hidden sm:flex items-center gap-3">
       <a
         href="/fitur"
-        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 border-[#2B2A3D] bg-[#D9F8EA] text-[#2B2A3D] font-extrabold text-xs shadow-[2px_2px_0px_#2B2A3D] hover:bg-[#c3f2df] hover:-translate-y-0.5 active:translate-y-0 transition-all group"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border-2.5 border-[#111116] bg-[#FFE600] text-[#111116] font-mono font-black text-xs shadow-[3px_3px_0px_#111116] hover:bg-[#fff066] hover:-translate-y-0.5 active:translate-y-0 transition-all group"
       >
-        <span class="w-2 h-2 rounded-full bg-[#2B2A3D] animate-ping"></span>
-        <span>FITUR</span>
+        <span class="w-2 h-2 rounded-full bg-[#FF2E4D] animate-ping"></span>
+        <span>FITUR // ツール</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="12"
