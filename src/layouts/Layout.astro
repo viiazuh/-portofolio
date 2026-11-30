@@ -1,8 +1,7 @@
 ---
-// Layout.astro - Shared layout for all pages (Dark Optical HUD Theme + Anime.js v4 Preloader)
+// Layout.astro - Shared layout with Kuraimos Retro Playful & Pixel Cat Aesthetic
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-import SpaceBackground from "../components/SpaceBackground.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -28,10 +27,18 @@ const {
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <title>{title}</title>
+
+    <!-- Warm Google Fonts (Plus Jakarta Sans + JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="bg-[#090A0F] text-[#F3F4F6] antialiased selection:bg-[#00F0FF] selection:text-[#090A0F] overflow-x-hidden min-h-screen relative">
-    <!-- Three.js Optical HUD Particle & Starfield Background -->
-    <SpaceBackground />
+  <body class="bg-[#FBF6EC] text-[#2B2A3D] antialiased selection:bg-[#FFE4DC] selection:text-[#2B2A3D] overflow-x-hidden min-h-screen relative font-sans">
+    <!-- Subtle Retro Dotted Texture Background (ala Kuraimos) -->
+    <div class="bg-dots fixed inset-0 pointer-events-none -z-10"></div>
 
     <!-- Scroll Progress Bar -->
     <div id="scroll-progress"></div>
@@ -39,77 +46,72 @@ const {
     {!noLoader && (
       <div
         id="loader"
-        class="fixed inset-0 z-[9999] bg-[#090A0F] flex flex-col items-center justify-center overflow-hidden"
+        class="fixed inset-0 z-[9999] bg-[#FBF6EC] flex flex-col items-center justify-center overflow-hidden"
       >
-        <!-- Subtle Optical HUD Grid -->
-        <div class="absolute inset-0 bg-[linear-gradient(rgba(0,240,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(0,240,255,0.035)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none"></div>
+        <div class="bg-dots absolute inset-0 pointer-events-none"></div>
 
         <div class="loader-content flex flex-col items-center relative z-10 px-4">
-          <!-- Optical HUD Camera / Monkey Crest SVG (Nexum Coder Style) -->
-          <div class="relative mb-5">
+          <!-- Retro Pixel Cat Mascot in Loader -->
+          <div class="cat-float-anim relative mb-4 w-28 h-28 flex items-center justify-center">
             <svg
-              id="nexum-camera-logo"
-              viewBox="0 0 240 240"
-              width="200"
-              height="200"
-              class="w-40 h-40 sm:w-52 sm:h-52 drop-shadow-[0_0_25px_rgba(0,240,255,0.28)]"
+              viewBox="0 0 80 80"
+              class="w-full h-full pixel-art overflow-visible"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
             >
-              <!-- 1. Cincin Lensa Luar -->
-              <g class="ring-outer" style="transform-origin: 120px 120px;">
-                <circle class="logo-line" cx="120" cy="120" r="106"
-                        stroke="#00F0FF" stroke-width="3" stroke-dasharray="140 30 40 30" stroke-linecap="round" />
-                <circle class="logo-line" cx="120" cy="120" r="96"
-                        stroke="#00F0FF" stroke-width="1.5" stroke-opacity="0.5" stroke-dasharray="10 12" />
+              <!-- Cat Body -->
+              <rect x="22" y="44" width="36" height="24" rx="4" fill="#2B2A3D" />
+              <!-- Paw details -->
+              <rect x="26" y="64" width="6" height="8" rx="2" fill="#2B2A3D" />
+              <rect x="26" y="70" width="6" height="2" fill="#FFFFFF" />
+              <rect x="36" y="64" width="6" height="8" rx="2" fill="#2B2A3D" />
+              <rect x="36" y="70" width="6" height="2" fill="#FFFFFF" />
+              <!-- Cat Head -->
+              <rect x="18" y="24" width="44" height="26" rx="6" fill="#2B2A3D" />
+              <!-- Ears -->
+              <polygon points="20,24 30,24 20,10" fill="#2B2A3D" />
+              <polygon points="22,23 28,23 22,14" fill="#FF8E7A" />
+              <polygon points="50,24 60,24 60,10" fill="#2B2A3D" />
+              <polygon points="52,23 58,23 58,14" fill="#FF8E7A" />
+              <!-- Golden Eyes with Blink Animation -->
+              <g class="cat-eye-blink">
+                <rect x="24" y="32" width="10" height="8" rx="2" fill="#FFD54F" stroke="#2B2A3D" stroke-width="1" />
+                <rect x="28" y="33" width="4" height="6" rx="1" fill="#2B2A3D" />
+                <rect x="25" y="33" width="2" height="2" fill="#FFFFFF" />
+                <rect x="46" y="32" width="10" height="8" rx="2" fill="#FFD54F" stroke="#2B2A3D" stroke-width="1" />
+                <rect x="48" y="33" width="4" height="6" rx="1" fill="#2B2A3D" />
+                <rect x="47" y="33" width="2" height="2" fill="#FFFFFF" />
               </g>
-
-              <!-- 2. Cincin Fokus & Skala Lensa -->
-              <g class="ring-focus" style="transform-origin: 120px 120px;">
-                <circle class="logo-line" cx="120" cy="120" r="82"
-                        stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.3" />
-                <line class="logo-tick" x1="120" y1="30" x2="120" y2="38" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round" />
-                <line class="logo-tick" x1="120" y1="202" x2="120" y2="210" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round" />
-                <line class="logo-tick" x1="30" y1="120" x2="38" y2="120" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round" />
-                <line class="logo-tick" x1="202" y1="120" x2="210" y2="120" stroke="#00F0FF" stroke-width="2.5" stroke-linecap="round" />
-              </g>
-
-              <!-- 3. Bilah Diafragma / Aperture Kamera -->
-              <g class="aperture-blades" style="transform-origin: 120px 120px;">
-                <path class="logo-line" d="M120 44 L165 78" stroke="#00F0FF" stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" />
-                <path class="logo-line" d="M186 82 L175 138" stroke="#00F0FF" stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" />
-                <path class="logo-line" d="M186 158 L132 182" stroke="#00F0FF" stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" />
-                <path class="logo-line" d="M120 196 L75 162" stroke="#00F0FF" stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" />
-                <path class="logo-line" d="M54 158 L65 102" stroke="#00F0FF" stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" />
-                <path class="logo-line" d="M54 82 L108 58" stroke="#00F0FF" stroke-width="2" stroke-opacity="0.75" stroke-linecap="round" />
-              </g>
-
-              <!-- 4. Monogram & Visor HUD di Pusat Lensa -->
-              <g class="monogram-nc">
-                <path class="logo-line" d="M90 146 V94 L130 146 V94 H152"
-                      stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-                <path class="logo-line" d="M152 146 H130"
-                      stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-
-                <!-- Titik Simpul (Nodes) -->
-                <circle class="logo-node" cx="152" cy="94" r="4.5" fill="#00F0FF" />
-                <circle class="logo-node" cx="152" cy="146" r="4.5" fill="#00F0FF" />
-                <circle class="logo-node" cx="90" cy="94" r="3.5" fill="#FFFFFF" />
-              </g>
+              <!-- Nose & Whiskers -->
+              <polygon points="38,42 42,42 40,44" fill="#FF8E7A" />
+              <line x1="8" y1="38" x2="18" y2="40" stroke="#2B2A3D" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="10" y1="44" x2="18" y2="43" stroke="#2B2A3D" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="62" y1="40" x2="72" y2="38" stroke="#2B2A3D" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="62" y1="43" x2="70" y2="44" stroke="#2B2A3D" stroke-width="1.8" stroke-linecap="round" />
+              <!-- Collar -->
+              <rect x="34" y="47" width="12" height="3" rx="1.5" fill="#FF8E7A" />
+              <circle cx="40" cy="48.5" r="1.5" fill="#FFD93D" />
             </svg>
           </div>
 
-          <!-- Brand Label -->
-          <div class="brand-label font-mono text-xs sm:text-sm tracking-[0.35em] text-[#00F0FF] opacity-0 mb-5 uppercase">
-            VIO AZUHRI // HUD
+          <!-- Typography -->
+          <div class="mb-4 text-center">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border-2 border-[#2B2A3D] bg-[#FFF0C2] text-[#2B2A3D] font-mono text-xs font-black shadow-[2px_2px_0px_#2B2A3D]">
+              <span>🐾</span>
+              <span>SABAR YA REK...</span>
+            </span>
           </div>
 
-          <div class="loader-bar-wrap w-56 md:w-72 h-1 bg-[#111522] border border-[#00F0FF]/30 rounded-full overflow-hidden relative">
-            <div class="loader-bar absolute left-0 top-0 bottom-0 bg-gradient-to-r from-[#00F0FF] via-white to-[#00F0FF] w-0 shadow-[0_0_12px_#00F0FF]"></div>
+          <!-- Retro Progress Bar -->
+          <div class="loader-bar-wrap w-56 sm:w-64 h-3.5 bg-[#FFFFFF] border-2 border-[#2B2A3D] rounded-full p-0.5 shadow-[2px_2px_0px_#2B2A3D] relative overflow-hidden">
+            <div
+              class="loader-bar h-full bg-gradient-to-r from-[#FF8E7A] via-[#FFD93D] to-[#5FD9BE] rounded-full w-0"
+            ></div>
           </div>
 
-          <div class="loader-percentage font-mono text-[10px] font-bold text-[#00F0FF]/80 mt-3 tracking-widest flex items-center gap-2">
-            <span class="inline-block w-1.5 h-1.5 bg-[#00F0FF] rounded-full animate-ping"></span>
+          <!-- Percentage -->
+          <div class="loader-percentage font-mono text-xs font-black text-[#2B2A3D] mt-3 tracking-wider flex items-center gap-1.5">
+            <span class="inline-block w-2 h-2 bg-[#FF8E7A] border border-[#2B2A3D] rounded-full animate-ping"></span>
             <span id="perc-text">0%</span>
           </div>
         </div>
@@ -118,18 +120,17 @@ const {
 
     <Navbar />
     <main
-      class="w-full max-w-[1440px] 2xl:max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12"
+      class="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10"
       id="main-content"
     >
       <slot />
     </main>
     <Footer />
 
+    <!-- Core GSAP & Scroll Setup -->
     <script>
       import gsap from "gsap";
       import { ScrollTrigger } from "gsap/ScrollTrigger";
-      import { createTimeline, stagger, svg } from "animejs";
-
       gsap.registerPlugin(ScrollTrigger);
 
       document.addEventListener("DOMContentLoaded", () => {
@@ -138,61 +139,9 @@ const {
         const percText = document.getElementById("perc-text");
         const mainContent = document.getElementById("main-content");
 
-        if (loader && loaderBar && percText && mainContent) {
+        if (loader && loaderBar && percText) {
           document.body.style.overflow = "hidden";
-          gsap.set(mainContent, { opacity: 0, y: 24, scale: 0.985 });
-
-          // Anime.js v4 Optical HUD Logo Sequence
-          try {
-            const drawables = svg.createDrawable("#nexum-camera-logo .logo-line");
-            const logoTl = createTimeline({ defaults: { ease: "outExpo" } });
-
-            logoTl
-              .add(drawables, {
-                draw: ["0 0", "0 1"],
-                duration: 1200,
-                delay: stagger(65),
-              })
-              .add(
-                "#nexum-camera-logo .aperture-blades",
-                {
-                  rotate: [-60, 0],
-                  scale: [0.85, 1],
-                  duration: 1000,
-                  ease: "outBack",
-                },
-                "-=900",
-              )
-              .add(
-                "#nexum-camera-logo .ring-outer",
-                {
-                  rotate: [90, 0],
-                  duration: 1200,
-                },
-                "-=1000",
-              )
-              .add(
-                "#nexum-camera-logo .logo-node",
-                {
-                  scale: [0, 1],
-                  opacity: [0, 1],
-                  duration: 500,
-                  delay: stagger(90),
-                },
-                "-=550",
-              )
-              .add(
-                ".brand-label",
-                {
-                  opacity: [0, 1],
-                  translateY: [10, 0],
-                  duration: 700,
-                },
-                "-=400",
-              );
-          } catch {
-            // Fallback bila SVG tidak ditemukan
-          }
+          gsap.set(mainContent, { opacity: 0, y: 15 });
 
           const tl = gsap.timeline({
             onComplete: () => {
@@ -205,8 +154,8 @@ const {
 
           tl.to(loaderBar, {
             width: "100%",
-            duration: 1.9,
-            ease: "power3.inOut",
+            duration: 1.4,
+            ease: "power2.inOut",
             onUpdate: function () {
               const progress = Math.round(this.progress() * 100);
               percText.textContent = progress + "%";
@@ -215,16 +164,16 @@ const {
             .to(
               ".loader-content",
               {
-                scale: 0.92,
+                scale: 0.94,
                 opacity: 0,
-                duration: 0.5,
-                ease: "power3.in",
+                duration: 0.35,
+                ease: "power2.in",
               },
-              "-=0.25",
+              "-=0.15",
             )
             .to(loader, {
               yPercent: -100,
-              duration: 0.9,
+              duration: 0.7,
               ease: "expo.inOut",
             })
             .to(
@@ -232,12 +181,11 @@ const {
               {
                 opacity: 1,
                 y: 0,
-                scale: 1,
-                duration: 1.0,
-                ease: "expo.out",
+                duration: 0.7,
+                ease: "power2.out",
                 clearProps: "transform",
               },
-              "-=0.6",
+              "-=0.4",
             );
         } else {
           document.body.style.overflow = "";
@@ -245,7 +193,7 @@ const {
           window.dispatchEvent(new Event("loaderComplete"));
         }
 
-        // ── Scroll Progress Bar ──
+        // Scroll Progress Bar
         const progressBar = document.getElementById("scroll-progress");
         if (progressBar) {
           gsap.to(progressBar, {
@@ -255,7 +203,7 @@ const {
               trigger: document.body,
               start: "top top",
               end: "bottom bottom",
-              scrub: 0.3,
+              scrub: 0.2,
             },
           });
         }

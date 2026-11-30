@@ -1,0 +1,197 @@
+---
+// src/components/PixelCat.astro
+// Cute 8-Bit Pixel Art Black Cat Mascot (ala Kuraimos mascot style)
+interface Props {
+  size?: "sm" | "md" | "lg";
+  withBalloon?: boolean;
+  className?: string;
+}
+
+const {
+  size = "md",
+  withBalloon = true,
+  className = "",
+} = Astro.props;
+
+const scaleClass = size === "sm" ? "w-20 h-24" : size === "lg" ? "w-44 h-52" : "w-32 h-40";
+---
+
+<div class={`relative inline-block select-none group cursor-pointer ${scaleClass} ${className}`} id="pixel-cat-wrap">
+  <!-- Interactive speech bubble -->
+  <div
+    id="cat-speech"
+    class="absolute -top-9 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none z-30"
+  >
+    <div class="px-2.5 py-1 bg-[#2B2A3D] text-[#FFF0C2] rounded-lg text-[10px] font-mono font-bold whitespace-nowrap shadow-md border border-[#FFD54F]/40 flex items-center gap-1">
+      <span>🐾</span>
+      <span id="cat-speech-text">nya~!</span>
+    </div>
+  </div>
+
+  <div class="cat-float-anim relative w-full h-full flex items-center justify-center">
+    <!-- SVG 8-Bit Pixel Art Black Cat -->
+    <svg
+      viewBox="0 0 80 90"
+      class="w-full h-full pixel-art overflow-visible"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      {withBalloon && (
+        <g class="balloon-sway-anim">
+          {/* Balloon string */}
+          <path
+            d="M 52 46 Q 58 30 55 18 T 54 8"
+            stroke="#2B2A3D"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            fill="none"
+          />
+          {/* Balloon body */}
+          <ellipse cx="54" cy="-4" rx="13" ry="16" fill="#FF8E7A" stroke="#2B2A3D" stroke-width="2.2" />
+          <polygon points="51,12 57,12 54,15" fill="#FF8E7A" stroke="#2B2A3D" stroke-width="1.8" stroke-linejoin="round" />
+          {/* Balloon highlight reflection */}
+          <path d="M 47 -10 Q 50 -16 56 -16" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.85" />
+        </g>
+      )}
+
+      <!-- Ground Shadow -->
+      <ellipse cx="40" cy="85" rx="22" ry="4" fill="#2B2A3D" opacity="0.12" />
+
+      <!-- Cat Group -->
+      <g id="pixel-cat-body">
+        <!-- 1. Tail (Swishing animation) -->
+        <g class="cat-tail-anim">
+          <!-- Tail pixels (black with ink outline) -->
+          <rect x="54" y="60" width="6" height="5" fill="#2B2A3D" />
+          <rect x="58" y="55" width="6" height="6" fill="#2B2A3D" />
+          <rect x="62" y="49" width="6" height="7" fill="#2B2A3D" />
+          <rect x="64" y="43" width="6" height="7" fill="#2B2A3D" />
+          <rect x="62" y="38" width="6" height="6" fill="#2B2A3D" />
+          <rect x="57" y="37" width="6" height="5" fill="#2B2A3D" />
+          <!-- Tail tip highlight -->
+          <rect x="58" y="38" width="4" height="3" fill="#4A4960" />
+        </g>
+
+        <!-- 2. Body -->
+        <!-- Main body pixels -->
+        <rect x="22" y="52" width="36" height="26" rx="4" fill="#2B2A3D" stroke="#2B2A3D" stroke-width="1" />
+        <!-- Body fur shade / highlight -->
+        <rect x="26" y="54" width="28" height="3" fill="#3D3C52" />
+        <rect x="25" y="57" width="5" height="18" fill="#3D3C52" />
+
+        <!-- 3. Back & Front Paws -->
+        <!-- Front Left Paw -->
+        <rect x="25" y="74" width="7" height="9" rx="2" fill="#2B2A3D" />
+        <rect x="25" y="80" width="7" height="3" fill="#FFFFFF" />
+        <!-- Front Right Paw -->
+        <rect x="35" y="74" width="7" height="9" rx="2" fill="#2B2A3D" />
+        <rect x="35" y="80" width="7" height="3" fill="#FFFFFF" />
+        <!-- Back Left Paw -->
+        <rect x="47" y="73" width="8" height="9" rx="2" fill="#232233" />
+        <rect x="47" y="79" width="8" height="3" fill="#DDD9EE" />
+
+        <!-- 4. Head -->
+        <rect x="18" y="28" width="44" height="28" rx="6" fill="#2B2A3D" stroke="#2B2A3D" stroke-width="1" />
+        <rect x="22" y="30" width="36" height="3" fill="#3D3C52" />
+
+        <!-- 5. Ears -->
+        <!-- Left Ear -->
+        <polygon points="20,28 30,28 20,12" fill="#2B2A3D" stroke="#2B2A3D" stroke-width="1" stroke-linejoin="round" />
+        <!-- Left Ear Inner Pink -->
+        <polygon points="22,27 28,27 22,17" fill="#FF8E7A" />
+
+        <!-- Right Ear (with occasional twitch) -->
+        <g class="cat-ear-anim">
+          <polygon points="50,28 60,28 60,12" fill="#2B2A3D" stroke="#2B2A3D" stroke-width="1" stroke-linejoin="round" />
+          <!-- Right Ear Inner Pink -->
+          <polygon points="52,27 58,27 58,17" fill="#FF8E7A" />
+        </g>
+
+        <!-- 6. Cute Big Golden Eyes (Blinking Animation) -->
+        <g class="cat-eye-blink">
+          <!-- Left Eye -->
+          <rect x="24" y="36" width="10" height="9" rx="2" fill="#FFD54F" stroke="#2B2A3D" stroke-width="1" />
+          <!-- Left Pupil -->
+          <rect x="28" y="37" width="4" height="7" rx="1" fill="#2B2A3D" />
+          <!-- Left Eye Glint -->
+          <rect x="25" y="37" width="2" height="2" fill="#FFFFFF" />
+
+          <!-- Right Eye -->
+          <rect x="46" y="36" width="10" height="9" rx="2" fill="#FFD54F" stroke="#2B2A3D" stroke-width="1" />
+          <!-- Right Pupil -->
+          <rect x="48" y="37" width="4" height="7" rx="1" fill="#2B2A3D" />
+          <!-- Right Eye Glint -->
+          <rect x="47" y="37" width="2" height="2" fill="#FFFFFF" />
+        </g>
+
+        <!-- 7. Cute Nose & Mouth -->
+        <polygon points="38,47 42,47 40,49" fill="#FF8E7A" />
+        <!-- Mouth lines -->
+        <path d="M 37 50 Q 40 52 40 49 Q 40 52 43 50" stroke="#FAF5EB" stroke-width="1.2" stroke-linecap="round" fill="none" />
+
+        <!-- 8. Cheek Blush -->
+        <rect x="21" y="46" width="5" height="3" rx="1" fill="#FF8E7A" opacity="0.6" />
+        <rect x="54" y="46" width="5" height="3" rx="1" fill="#FF8E7A" opacity="0.6" />
+
+        <!-- 9. Whiskers -->
+        <!-- Left Whiskers -->
+        <line x1="8" y1="44" x2="20" y2="46" stroke="#2B2A3D" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="10" y1="50" x2="20" y2="49" stroke="#2B2A3D" stroke-width="1.8" stroke-linecap="round" />
+        <!-- Right Whiskers -->
+        <line x1="60" y1="46" x2="72" y2="44" stroke="#2B2A3D" stroke-width="1.8" stroke-linecap="round" />
+        <line x1="60" y1="49" x2="70" y2="50" stroke="#2B2A3D" stroke-width="1.8" stroke-linecap="round" />
+
+        <!-- Collar / Bowtie -->
+        <rect x="34" y="53" width="12" height="4" rx="2" fill="#FF6B6B" stroke="#2B2A3D" stroke-width="1" />
+        <circle cx="40" cy="55" r="2" fill="#FFD93D" stroke="#2B2A3D" stroke-width="0.8" />
+      </g>
+    </svg>
+  </div>
+</div>
+
+<script>
+  // Interactive meow sound / speech bubble on click!
+  const catWrap = document.getElementById("pixel-cat-wrap");
+  const catSpeech = document.getElementById("cat-speech");
+  const catText = document.getElementById("cat-speech-text");
+
+  const phrases = [
+    "nya~! 🐾",
+    "meow! ✨",
+    "purr purr~ 🖤",
+    "let's code! 💻",
+    "ready to build! 🚀",
+    "mrrp? 🐱"
+  ];
+  let phraseIdx = 0;
+
+  catWrap?.addEventListener("click", () => {
+    phraseIdx = (phraseIdx + 1) % phrases.length;
+    if (catText) catText.textContent = phrases[phraseIdx];
+    if (catSpeech) {
+      catSpeech.classList.remove("opacity-0");
+      catSpeech.classList.add("opacity-100", "-translate-y-1");
+      setTimeout(() => {
+        catSpeech.classList.remove("-translate-y-1");
+      }, 400);
+    }
+
+    // Play a gentle playful audio beep synth if web audio is supported
+    try {
+      const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(659.25, audioCtx.currentTime); // E5
+      osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.15); // A5
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.25);
+    } catch {
+      // Audio optional
+    }
+  });
+</script>

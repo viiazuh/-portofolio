@@ -1,38 +1,43 @@
 ---
-// index.astro — Unified Single-Page Portfolio with GSAP ScrollTrigger, Lenis Smooth Scroll
+// index.astro — Kuraimos Retro Playful & Black Pixel Cat Aesthetic
 import Layout from '../layouts/Layout.astro';
-import ModelViewer from '../components/ModelViewer.astro';
+import PixelCat from '../components/PixelCat.astro';
 
 const experiences = [
   {
     role: "IT Support & Data Entry",
     company: "Pustu (Puskesmas Pembantu)",
     period: "JULI 2026",
-    description: "Pemeliharaan database kesehatan digital untuk metrik tumbuh kembang balita serta penanganan troubleshooting hardware dan software harian."
+    description: "Pemeliharaan database kesehatan digital untuk metrik tumbuh kembang balita serta penanganan troubleshooting hardware dan software harian.",
+    pop: "pop-mint",
   },
   {
     role: "Web Developer",
     company: "Dusun VII Desa Sei Rotan",
     period: "DES 2025",
-    description: "Merancang dan membangun Sistem Informasi Desa terintegrasi dengan Firebase real-time database dan Cloudinary media storage."
+    description: "Merancang dan membangun Sistem Informasi Desa terintegrasi dengan Firebase real-time database dan Cloudinary media storage.",
+    pop: "pop-peach",
   },
   {
     role: "Sekretaris & IT Support",
     company: "BUMDes Sei Rotan",
     period: "NOV 2025 - 2030",
-    description: "Otomatisasi pembukuan keuangan digital dan laporan operasional unit usaha, serta mengelola pemeliharaan infrastruktur perangkat IT internal."
+    description: "Otomatisasi pembukuan keuangan digital dan laporan operasional unit usaha, serta mengelola pemeliharaan infrastruktur perangkat IT internal.",
+    pop: "pop-yellow",
   },
   {
     role: "Mobile Development Student",
     company: "MSIB Dicoding Indonesia",
     period: "2024",
-    description: "Membangun aplikasi Android Password Strength Analyzer terintegrasi Machine Learning (TensorFlow Lite) menggunakan operational workflow Agile."
+    description: "Membangun aplikasi Android Password Strength Analyzer terintegrasi Machine Learning (TensorFlow Lite) menggunakan operational workflow Agile.",
+    pop: "pop-sky",
   },
   {
     role: "Teknisi Jaringan (PKL)",
     company: "IndiHome (PT Telkom Indonesia)",
     period: "2021",
-    description: "Penyambungan kabel fiber optik (splicing) presisi tinggi dan penanganan masalah jaringan distribusi fisik pada node ODP."
+    description: "Penyambungan kabel fiber optik (splicing) presisi tinggi dan penanganan masalah jaringan distribusi fisik pada node ODP.",
+    pop: "pop-pink",
   }
 ];
 
@@ -40,35 +45,35 @@ const experiences = [
 const skills = [
   {
     title: "Full-Stack Development",
-    description: "Membangun aplikasi web end-to-end mulai dari antarmuka interaktif hingga optimasi database.",
-    techs: ["React", "Vue.js", "Flask", "Node.js", "MySQL", "SQLite 3", "Firebase", "dll"],
-    badge: "Frontend & Backend",
-    color: "from-blue-500/10 to-indigo-500/10 border-blue-200/80 text-blue-600",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="9" y1="3" x2="9" y2="21"></line><line x1="15" y1="3" x2="15" y2="21"></line></svg>`,
+    description: "Membangun aplikasi web end-to-end mulai dari antarmuka interaktif responsif hingga optimasi query database.",
+    techs: ["React", "Vue.js", "Astro", "Node.js", "Flask", "MySQL", "Firebase", "Supabase"],
+    badge: "Web Solutions",
+    pop: "pop-mint",
+    icon: "💻",
   },
   {
     title: "Mobile Development",
-    description: "Pengembangan aplikasi native dan cross-platform.",
-    techs: ["Flutter", "Kotlin", "Dart", "Android Native"],
+    description: "Pengembangan aplikasi native dan cross-platform yang mulus dengan performa tinggi untuk Android & iOS.",
+    techs: ["Flutter", "Kotlin", "Dart", "Android Native", "Jetpack"],
     badge: "iOS & Android",
-    color: "from-purple-500/10 to-pink-500/10 border-purple-200/80 text-purple-600",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>`,
+    pop: "pop-peach",
+    icon: "📱",
   },
   {
     title: "Deployment & CI/CD",
-    description: "Otomatisasi pengiriman kode, containerisasi aman dengan Docker, hingga hosting model Machine Learning.",
-    techs: ["Docker", "GitHub Actions", "GitLab CI/CD", "Linux Server Mgmt", "MLOps Basics"],
+    description: "Otomatisasi pipeline kode, containerisasi aman dengan Docker, serta hosting server mandiri via Cloudflare Tunnel.",
+    techs: ["Docker", "GitHub Actions", "GitLab CI/CD", "Linux STB Server", "Cloudflare"],
     badge: "Cloud & DevOps",
-    color: "from-emerald-500/10 to-teal-500/10 border-emerald-200/80 text-emerald-600",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
+    pop: "pop-yellow",
+    icon: "⚡",
   },
   {
-    title: "Tools & Collaboration",
-    description: "",
-    techs: ["Git", "Postman", "Cloudinary", "Figma", "Vite", "Firebase","supabase", "vercel","streamlit cloud","infinity free"],
-    badge: "Productivity",
-    color: "from-amber-500/10 to-orange-500/10 border-amber-200/80 text-amber-600",
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`,
+    title: "Applied AI & ML",
+    description: "Implementasi model Machine Learning ringan (TensorFlow Lite, Scikit-Learn) ke dalam aplikasi web & mobile.",
+    techs: ["Python", "TensorFlow Lite", "Streamlit", "LSTM / GRU", "Computer Vision"],
+    badge: "Machine Learning",
+    pop: "pop-sky",
+    icon: "🧠",
   },
 ];
 
@@ -80,7 +85,8 @@ const projects = [
     stack: ["React", "Firebase", "Cloudinary", "Dashboard"],
     link: "https://github.com/viiazuh/Web-Kadus-VII-Sei-Rotan",
     category: "Full-Stack Web",
-    highlight: "Real-time sync",
+    highlight: "Live Cloud",
+    pop: "pop-mint",
   },
   {
     title: "ML Prediction Deployment",
@@ -89,6 +95,7 @@ const projects = [
     link: "https://github.com/viiazuh/diabetes-app_UTsDevops",
     category: "ML & DevOps",
     highlight: "Dockerized",
+    pop: "pop-yellow",
   },
   {
     title: "Mobile E-Wallet",
@@ -97,6 +104,7 @@ const projects = [
     link: "https://github.com/viiazuh/infoin_ewallet",
     category: "Mobile App",
     highlight: "Smooth UX",
+    pop: "pop-peach",
   },
   {
     title: "25 Kisah Nabi Android",
@@ -105,6 +113,7 @@ const projects = [
     link: "https://github.com/viiazuh/25-prophets",
     category: "Android Native",
     highlight: "Offline Ready",
+    pop: "pop-sky",
   },
   {
     title: "PASA: Password Security",
@@ -113,22 +122,16 @@ const projects = [
     link: "https://github.com/kentangbiru/PASA",
     category: "AI / Cyber Security",
     highlight: "Team Project",
+    pop: "pop-pink",
   },
   {
     title: "Scan Penyakit Padi",
-    description: "Proyek kolaboratif Machine Learning untuk mendeteksi Penyakit padi menggunakan stramlit.",
-    stack: ["Streamlit", "Python", "ML"],
+    description: "Proyek kolaboratif Machine Learning untuk mendeteksi penyakit tanaman padi secara otomatis dengan Streamlit.",
+    stack: ["Streamlit", "Python", "Computer Vision"],
     link: "https://github.com/viiazuh/scanpadi",
-    category: "AI",
-    highlight: "Team Project",
-  },
-  {
-    title: "Analisis Sentimen",
-    description: "Proyek Tugas akhir Skripsi Analisis sentimen ulasan clash of champion menggunakan metode LSTM & GRU",
-    stack: ["Python", "LSTM", "GRU"],
-    link: "https://github.com/viiazuh/analisis-sentimen-mobile-legend",
-    category: "AI",
-    highlight: "Skripsi",
+    category: "AI & ML",
+    highlight: "Vision Model",
+    pop: "pop-purple",
   },
 ];
 
@@ -146,542 +149,411 @@ const certs = [
 ];
 ---
 
-<Layout title="Vio Azuhri | Cross-Platform Developer">
-  <!-- PERBAIKAN: ubah overflow-hidden menjadi overflow-x-hidden agar scroll vertikal tidak tertahan -->
-  <div class="relative overflow-x-hidden min-h-screen flex flex-col">
+<Layout title="Vio Azuhri — Cross-Platform Developer & Software Engineer">
+  <div class="relative min-h-screen flex flex-col space-y-20 sm:space-y-28 py-6 sm:py-10">
     
-    <!-- BACKGROUND ATMOSPHERE & COSMIC STAR PARTICLES (HANDLED BY THREE.JS SPACEBACKGROUND) -->
-    <div class="absolute inset-0 z-0 h-full w-full bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:16px_28px] pointer-events-none opacity-40"></div>
-
-    <section id="hero" class="relative z-10 pt-4 md:pt-10 pb-16 min-h-[calc(100vh-80px)] flex flex-col justify-center">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
-
-        <!-- LEFT: Greeting & Identity & Quick Actions -->
-        <div class="lg:col-span-4 text-center lg:text-left flex flex-col justify-center order-2 lg:order-1 gs-hero-left">
-          <div class="cosmic-badge inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full font-mono font-bold text-xs mb-5 w-fit mx-auto lg:mx-0 hover:scale-105 transition-transform cursor-default">
-            <span class="w-2 h-2 rounded-full bg-[#00F0FF] animate-ping shadow-[0_0_8px_#00F0FF]"></span>
-            OPTICAL_HUD // OPEN FOR WORK
+    <!-- 1. HERO SECTION (ala Kuraimos with ID Card & Black Pixel Cat Mascot) -->
+    <section id="hero" class="relative z-10 pt-4 sm:pt-8 pb-10 flex flex-col justify-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        
+        <!-- Left Column: Intro, Titles, Bio, Code Window -->
+        <div class="lg:col-span-7 flex flex-col justify-center text-left gs-hero-left">
+          <!-- Status pill -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 border-[#2B2A3D] bg-[#D9F8EA] text-[#2B2A3D] font-mono text-xs font-black shadow-[2px_2px_0px_#2B2A3D] mb-4 w-fit">
+            <span class="w-2 h-2 rounded-full bg-[#2B2A3D] animate-ping"></span>
+            <span>OPEN FOR WORK // AVAILABLE FOR HIRE 🐾</span>
           </div>
 
-          <p class="text-[#00F0FF]/80 font-mono font-semibold text-base md:text-lg tracking-widest mb-1 uppercase">
-            Hello! I'm
+          <p class="font-extrabold text-lg sm:text-xl text-[#5F5D75] mb-1">
+            Hello, I'm
           </p>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-none mb-6">
-            VIO<br/>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00F0FF] via-white to-[#38BDF8] cosmic-glow-text">
-              AZUHRI, S.Kom
-            </span>
+          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#2B2A3D] tracking-tight leading-none mb-3">
+            VIO AZUHRI<span class="text-[#FF8E7A]">.</span>
           </h1>
 
-          <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-8 max-w-md mx-auto lg:mx-0">
-            Seorang <b>Cross-Platform Developer</b>. Membangun aplikasi web dan mobile berkinerja tinggi, modern, dan skalabel layaknya misi luar angkasa.
+          <div class="flex items-center gap-2 mb-5 flex-wrap">
+            <h2 class="text-xl sm:text-2xl font-black text-[#2B2A3D] tracking-tight">
+              Cross-Platform Developer
+            </h2>
+            <span class="text-xs px-2.5 py-1 rounded-lg border-2 border-[#2B2A3D] bg-[#FFE4DC] font-mono font-black text-[#2B2A3D] shadow-[1.5px_1.5px_0px_#2B2A3D]">
+              S.Kom.
+            </span>
+          </div>
+
+          <p class="text-sm sm:text-base text-[#5F5D75] leading-relaxed mb-6 max-w-xl">
+            Software Engineer asal Medan, Indonesia. Membangun aplikasi web dan mobile (Flutter, Kotlin, React) yang tangguh, efisien, serta ramah pengguna.
           </p>
 
-          <!-- Action Buttons -->
-          <div class="flex flex-wrap gap-3 justify-center lg:justify-start">
-            <a href="#projects" class="cosmic-btn-primary btn-shimmer magnetic-btn relative inline-flex items-center gap-2 px-7 py-3.5 font-bold rounded-full text-sm group">
-              VIEW PROJECTS
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
+          <!-- Action buttons -->
+          <div class="flex flex-wrap items-center gap-3 mb-8">
+            <a href="#projects" class="kura-btn">
+              <span>VIEW PROJECTS</span>
+              <span class="text-xs">→</span>
             </a>
+            <a href="/VioAzuhri.pdf" download="CV_Azuzu_FullStack.pdf" class="kura-btn-secondary">
+              <span>Download CV</span>
+              <span>📄</span>
+            </a>
+            <a href="/fitur" class="kura-btn-secondary bg-[#D9F8EA] hover:bg-[#c6f4df]">
+              <span>Coba Web Fitur</span>
+              <span>⚡</span>
+            </a>
+          </div>
 
-            <a href="/VioAzuhri.pdf" download="CV_Azuzu_FullStack.pdf" class="cosmic-btn-secondary magnetic-btn inline-flex items-center gap-2 px-6 py-3.5 font-bold rounded-full transition-all text-sm">
-              Download CV
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <polyline points="7 10 12 15 17 10"></polyline>
-                <line x1="12" y1="15" x2="12" y2="3"></line>
-              </svg>
-            </a>
+          <!-- Kuraimos-style Code Window (vioazuhri.ts) -->
+          <div class="kura-card max-w-xl overflow-hidden">
+            <div class="window-bar">
+              <span class="window-dots"><i></i><i></i><i></i></span>
+              <span class="window-title">vioazuhri.ts</span>
+              <span class="window-badge">TS</span>
+            </div>
+            <pre class="p-4 bg-[#FAF5EB] font-mono text-xs text-[#2B2A3D] leading-relaxed overflow-x-auto"><code><span class="text-[#8C8A9E]">// hello world from Medan 🐾</span>
+<span class="text-[#D97706]">const</span> engineer = &#123;
+  name: <span class="text-[#059669]">"Vio Azuhri, S.Kom."</span>,
+  title: <span class="text-[#059669]">"Cross-Platform Developer"</span>,
+  location: <span class="text-[#2563EB]">"Medan, Indonesia"</span>,
+  stack: [<span class="text-[#D97706]">"React"</span>, <span class="text-[#D97706]">"Flutter"</span>, <span class="text-[#D97706]">"Kotlin"</span>, <span class="text-[#D97706]">"Docker"</span>, <span class="text-[#D97706]">"Python"</span>],
+  mascot: <span class="text-[#D97706]">"Black Pixel Cat 🐱"</span>,
+  status: <span class="text-[#059669]">"Open for collaboration"</span>,
+&#125;;</code></pre>
           </div>
         </div>
 
-        <!-- CENTER: Seamless 3D Astronaut Monkey & Optical HUD Crest -->
-        <div id="hero-model-wrap" class="lg:col-span-4 relative flex items-center justify-center order-1 lg:order-2 my-0 gs-hero-center w-full">
-          <!-- Optical HUD Aperture SVG synced to Scroll (Anime.js v4) -->
-          <div class="pointer-events-none absolute inset-0 flex items-center justify-center z-0 opacity-75">
-            <svg id="hero-hud-svg" viewBox="0 0 240 240" class="w-[300px] h-[300px] sm:w-[370px] sm:h-[370px] lg:w-[450px] lg:h-[450px]" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <g class="ring-outer" style="transform-origin: 120px 120px;">
-                <circle class="hud-scroll-line" cx="120" cy="120" r="108" stroke="#00F0FF" stroke-width="1.5" stroke-opacity="0.45" stroke-dasharray="140 30 40 30" stroke-linecap="round" />
-                <circle class="hud-scroll-line" cx="120" cy="120" r="98" stroke="#00F0FF" stroke-width="1" stroke-opacity="0.3" stroke-dasharray="8 10" />
-              </g>
-              <g class="ring-focus" style="transform-origin: 120px 120px;">
-                <circle class="hud-scroll-line" cx="120" cy="120" r="84" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.2" />
-                <line x1="120" y1="26" x2="120" y2="36" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" />
-                <line x1="120" y1="204" x2="120" y2="214" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" />
-                <line x1="26" y1="120" x2="36" y2="120" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" />
-                <line x1="204" y1="120" x2="214" y2="120" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" />
-              </g>
-              <g class="aperture-blades" style="transform-origin: 120px 120px;">
-                <path class="hud-scroll-line" d="M120 44 L165 78" stroke="#00F0FF" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round" />
-                <path class="hud-scroll-line" d="M186 82 L175 138" stroke="#00F0FF" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round" />
-                <path class="hud-scroll-line" d="M186 158 L132 182" stroke="#00F0FF" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round" />
-                <path class="hud-scroll-line" d="M120 196 L75 162" stroke="#00F0FF" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round" />
-                <path class="hud-scroll-line" d="M54 158 L65 102" stroke="#00F0FF" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round" />
-                <path class="hud-scroll-line" d="M54 82 L108 58" stroke="#00F0FF" stroke-width="1.5" stroke-opacity="0.45" stroke-linecap="round" />
-              </g>
-            </svg>
+        <!-- Right Column: The Iconic Kuraimos ID Card & Black Pixel Cat Mascot -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center relative gs-hero-right">
+          <!-- Floating 8-Bit Black Pixel Cat with Balloon -->
+          <div class="absolute -top-16 -right-3 sm:-right-8 z-30 pointer-events-auto">
+            <PixelCat size="md" withBalloon={true} />
           </div>
-          <div class="w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[500px] relative z-10">
-            <div class="block lg:hidden">
-              <ModelViewer height="350px" />
-            </div>
-            <div class="hidden lg:block">
-              <ModelViewer height="560px" />
-            </div>
-          </div>
-        </div>
 
-        <!-- RIGHT: Astronaut Commander Profile & Metrics -->
-        <div class="lg:col-span-4 text-center lg:text-left flex flex-col justify-center order-3 space-y-5 gs-hero-right">
-          
-          <!-- Commander Profile Badge Card with profil.jpeg -->
-          <div class="cosmic-card p-4 rounded-3xl max-w-md mx-auto lg:mx-0 flex items-center gap-4 relative overflow-hidden group hover:border-cyan-400/60 transition-all duration-300">
-            <div class="absolute -right-8 -top-8 w-24 h-24 bg-purple-500/20 rounded-full blur-xl pointer-events-none"></div>
+          <!-- ID Card Badge (Photo from public/profil.jpeg) -->
+          <figure class="id-card w-full max-w-[340px] sm:max-w-[360px] text-[#2B2A3D]">
+            <span class="id-hole" aria-hidden="true"></span>
             
-            <!-- Avatar Frame with Cosmic Glowing Ring -->
-            <div class="relative shrink-0">
-              <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl p-1 bg-gradient-to-tr from-cyan-400 via-purple-500 to-amber-300 shadow-[0_0_20px_rgba(56,189,248,0.4)] group-hover:scale-105 transition-transform duration-300">
-                <img
-                  src="/profil.jpeg"
-                  alt="Vio Azuhri - Mission Commander"
-                  class="w-full h-full object-cover object-center rounded-xl"
-                  loading="eager"
-                />
-              </div>
-              <span class="absolute -bottom-1 -right-1 w-5 h-5 bg-[#070714] border-2 border-cyan-400 rounded-full flex items-center justify-center text-[10px]" title="Online">
-                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-              </span>
+            <div class="id-photo-frame mb-4">
+              <img
+                src="/profil.jpeg"
+                alt="Portrait of Vio Azuhri, S.Kom."
+                width="400"
+                height="500"
+                loading="eager"
+                decoding="async"
+              />
             </div>
 
-            <!-- Identity Info -->
-            <div class="text-left">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-950/80 border border-purple-500/40 text-[10px] font-extrabold text-cyan-300 tracking-wider uppercase mb-1">
-                <span>🚀</span>
-                <span>Mission Commander</span>
+            <figcaption class="space-y-1">
+              <div class="flex items-center justify-between">
+                <strong class="text-lg font-black text-[#2B2A3D] block">Vio Azuhri, S.Kom.</strong>
+                <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded-full border-2 border-[#2B2A3D] bg-[#D9F8EA]">VERIFIED</span>
               </div>
-              <h3 class="text-base sm:text-lg font-black text-white leading-tight">
-                Vio Azuhri, S.Kom
-              </h3>
-              <p class="text-xs text-purple-300 font-mono mt-0.5">
-                Galaxy Sector 07 • Earth
-              </p>
-            </div>
-          </div>
+              <p class="text-xs font-bold text-[#5F5D75]">Cross-Platform Software Engineer</p>
+              <p class="text-xs font-mono font-extrabold text-[#2B2A3D] pt-0.5">@viiazuh · Medan, ID 📍</p>
+            </figcaption>
 
-          <div>
-            <span class="text-xs uppercase tracking-widest font-extrabold text-cyan-400 block mb-1">
-              Cross-Platform
-            </span>
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-none uppercase">
-              DEVELOPER
-            </h2>
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-cyan-400 to-indigo-300 tracking-tight leading-none uppercase mt-1">
-              INNOVATOR
-            </h2>
-          </div>
+            <!-- Quick Metrics / Facts -->
+            <ul class="mt-4 pt-3 border-t-2 border-[#2B2A3D]/20 space-y-2 text-xs font-extrabold text-[#2B2A3D]">
+              <li class="flex items-center gap-2">
+                <span>💼</span>
+                <span>3+ Years Tech Experience</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>📱</span>
+                <span>19+ Projects Shipped</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>📜</span>
+                <span>9+ Verified Certifications</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span>⚡</span>
+                <span>Self-hosted STB Server Online</span>
+              </li>
+            </ul>
+          </figure>
         </div>
 
-      </div>
-
-      <!-- Quick Scroll Down Hint -->
-      <div class="text-center pt-8 hidden md:block">
-        <a href="#experience" class="inline-flex flex-col items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-cyan-300 transition-colors">
-          <span>EXPLORE COSMIC JOURNEY</span>
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="animate-bounce">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <polyline points="19 12 12 19 5 12"></polyline>
-          </svg>
-        </a>
       </div>
     </section>
 
-    <!-- EXPERIENCE SECTION - GSAP TIMELINE UI -->
-    <section id="experience" class="py-24 px-4 max-w-5xl mx-auto relative">
-      <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-16 gs-section-header">
-          <div class="cosmic-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full font-extrabold text-xs uppercase tracking-wider mb-3">
-            Mission Log
-          </div>
-          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
-            Work <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Experience</span>
-          </h2>
+    <!-- 2. ABOUT BENTO SECTION (ala Kuraimos Bento Grid) -->
+    <section id="about" class="relative pt-4">
+      <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
+        <div class="kura-badge mb-3">
+          <span>🐾</span>
+          <span>About Me</span>
         </div>
-
-        <div class="relative ml-4 md:ml-12 lg:ml-24">
-          <!-- Timeline Line -->
-          <div class="absolute left-0 top-2 bottom-0 w-1 bg-gradient-to-b from-cyan-400 via-purple-500 to-transparent rounded-full opacity-60 origin-top gs-timeline-line shadow-[0_0_12px_#38bdf8]"></div>
-
-          <div class="space-y-10 pl-8 md:pl-12">
-            {experiences.map((item, index) => (
-              <div class="experience-card relative group">
-                <div class="absolute -left-[42px] md:-left-[58px] top-1.5 w-6 h-6 rounded-full bg-[#070714] border-4 border-cyan-400 shadow-[0_0_12px_#38bdf8] group-hover:scale-125 group-hover:border-purple-400 transition-all duration-300 z-10"></div>
-                <div class="absolute -left-[42px] md:-left-[58px] top-1.5 w-6 h-6 rounded-full bg-cyan-400 opacity-0 group-hover:animate-ping z-0"></div>
-
-                <div class="cosmic-card p-6 md:p-8 rounded-3xl relative overflow-hidden transition-all duration-300">
-                  <div class="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                  
-                  <div class="relative z-10 flex flex-col md:flex-row md:justify-between md:items-start gap-3 mb-3">
-                    <div>
-                      <h3 class="text-xl font-black text-white group-hover:text-cyan-300 transition-colors">{item.role}</h3>
-                      <p class="text-sm font-bold text-purple-400 mt-1 uppercase tracking-wider">
-                        {item.company}
-                      </p>
-                    </div>
-                    <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-lg bg-purple-950/60 border border-purple-500/30 text-cyan-300 text-xs font-bold tracking-widest uppercase whitespace-nowrap">
-                      {item.period}
-                    </span>
-                  </div>
-                  
-                  <p class="relative z-10 text-slate-300 text-sm md:text-base leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MOBILE ONLY: PORTFOLIO SHOWCASE WITH SEGMENTED TABS -->
-    <section id="portfolio-showcase" class="block md:hidden py-12 px-3 relative border-t border-purple-500/20">
-      
-      <!-- Header Section -->
-      <div class="text-center max-w-sm mx-auto mb-6 relative z-10 px-2 gs-section-header">
-        <div class="cosmic-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full font-extrabold text-xs uppercase tracking-wider mb-2.5">
-          Showcase
-        </div>
-        <h2 class="text-3xl font-black text-white tracking-tight mb-2">
-          Portfolio <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Showcase</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#2B2A3D] tracking-tight">
+          Behind the Code
         </h2>
-        <p class="text-slate-400 text-xs leading-relaxed">
-          Koleksi proyek nyata, sertifikat terverifikasi, dan keahlian teknis saya dalam satu tempat.
+        <p class="text-sm text-[#5F5D75] mt-2">
+          Membangun solusi digital yang teruji di produksi dengan presisi dan dedikasi.
         </p>
       </div>
 
-      <!-- 3 Segmented Buttons Container (Projects, Certificates, Tech Stack) -->
-      <div class="relative z-10 max-w-md mx-auto mb-6 p-1.5 bg-[#0f0c2a]/80 border border-purple-500/30 rounded-2xl shadow-inner grid grid-cols-3 gap-1.5 backdrop-blur-md">
-        
-        <!-- Tab 1: Projects -->
-        <button
-          type="button"
-          data-tab-target="tab-projects"
-          class="mobile-showcase-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-xl transition-all duration-200 text-slate-400 hover:text-white hover:bg-purple-600/20"
-        >
-          <div class="mb-1 text-slate-400 transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 18 22 12 16 6"></polyline>
-              <polyline points="8 6 2 12 8 18"></polyline>
-            </svg>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <!-- Bento Card 1: Intro -->
+        <article class="kura-card pop-mint p-6 md:p-8 md:col-span-2 flex flex-col justify-between">
+          <div class="space-y-3">
+            <span class="kura-badge bg-white">👋 Siapa Saya</span>
+            <h3 class="text-2xl font-black text-[#2B2A3D]">
+              Informatics Engineering Graduate &amp; Product Builder
+            </h3>
+            <p class="text-sm text-[#2B2A3D]/80 leading-relaxed">
+              Saya adalah lulusan Teknik Informatika dengan keahlian utama pada pengembangan aplikasi cross-platform, arsitektur web modern, dan otomatisasi infrastruktur server. Saya menikmati mengubah masalah rumit menjadi aplikasi yang ringkas dan mudah digunakan.
+            </p>
           </div>
-          <span class="text-[11px] font-bold tracking-tight">Projects</span>
-        </button>
-
-        <!-- Tab 2: Certificates (Active Default) -->
-        <button
-          type="button"
-          data-tab-target="tab-certificates"
-          class="mobile-showcase-tab active-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-xl transition-all duration-200 text-white bg-purple-600/40 border border-purple-400/50 shadow-[0_0_15px_rgba(168,85,247,0.4)]"
-        >
-          <div class="mb-1 text-cyan-400">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="8" r="6"></circle>
-              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
-            </svg>
+          <div class="pt-6 flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-white rounded-lg border-2 border-[#2B2A3D] text-xs font-bold text-[#2B2A3D]">Clean Code</span>
+            <span class="px-3 py-1 bg-white rounded-lg border-2 border-[#2B2A3D] text-xs font-bold text-[#2B2A3D]">Problem Solving</span>
+            <span class="px-3 py-1 bg-white rounded-lg border-2 border-[#2B2A3D] text-xs font-bold text-[#2B2A3D]">Self-Hosting</span>
           </div>
-          <span class="text-[11px] font-bold tracking-tight">Certificates</span>
-        </button>
+        </article>
 
-        <!-- Tab 3: Tech Stack -->
-        <button
-          type="button"
-          data-tab-target="tab-tech"
-          class="mobile-showcase-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-xl transition-all duration-200 text-slate-400 hover:text-white hover:bg-purple-600/20"
-        >
-          <div class="mb-1 text-slate-400 transition-colors">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-              <polyline points="2 17 12 22 22 17"></polyline>
-              <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
+        <!-- Bento Card 2: Education -->
+        <article class="kura-card pop-yellow p-6 md:p-8 flex flex-col justify-between">
+          <div class="space-y-3">
+            <span class="kura-badge bg-white">🎓 Pendidikan</span>
+            <h3 class="text-xl font-black text-[#2B2A3D]">
+              Sarjana Komputer (S.Kom.)
+            </h3>
+            <p class="text-xs text-[#2B2A3D]/80 leading-relaxed">
+              Fokus mendalam pada Rekayasa Perangkat Lunak, Jaringan Komputer, dan Model Machine Learning untuk tugas akhir.
+            </p>
           </div>
-          <span class="text-[11px] font-bold tracking-tight">Tech Stack</span>
-        </button>
-      </div>
+          <div class="pt-4 text-xs font-mono font-bold text-[#2B2A3D]">
+            📍 Medan, Sumatera Utara
+          </div>
+        </article>
 
-      <!-- Tab Content Panels -->
-      <div class="relative z-10 max-w-md mx-auto">
-        <!-- 1. PROJECTS PANEL -->
-        <div id="tab-projects" class="mobile-tab-panel hidden space-y-4">
-          {projects.map((p, idx) => (
-            <div class="p-5 rounded-2xl cosmic-card">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-purple-950/60 text-purple-300 border border-purple-500/30">
-                  {p.category}
-                </span>
-                <span class="text-[11px] font-semibold text-cyan-400 flex items-center gap-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#38bdf8]"></span>
-                  {p.highlight}
-                </span>
-              </div>
-              <h3 class="text-base font-black text-white mb-1.5">{p.title}</h3>
-              <p class="text-xs text-slate-300 leading-relaxed mb-3">{p.description}</p>
-              <div class="flex flex-wrap gap-1.5 mb-3.5">
-                {p.stack.map((t) => (
-                  <span class="px-2 py-0.5 bg-purple-950/50 border border-purple-500/20 text-purple-300 rounded-md text-[10px] font-medium">
-                    {t}
-                  </span>
-                ))}
-              </div>
-              <a
-                href={p.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="cosmic-btn-primary inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl font-bold text-xs"
-              >
-                <span>Lihat Repository</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </a>
-            </div>
-          ))}
-        </div>
+        <!-- Bento Card 3: Self-Hosted Infrastructure -->
+        <article class="kura-card pop-peach p-6 md:p-8 flex flex-col justify-between">
+          <div class="space-y-3">
+            <span class="kura-badge bg-white">🖥️ STB Server</span>
+            <h3 class="text-xl font-black text-[#2B2A3D]">
+              Self-Hosted Tools
+            </h3>
+            <p class="text-xs text-[#2B2A3D]/80 leading-relaxed">
+              Menjalankan server STB pribadi via Cloudflare Tunnel untuk utilitas online gratis seperti TikTok Downloader &amp; Media Converter.
+            </p>
+          </div>
+          <a href="/fitur" class="inline-flex items-center gap-1 text-xs font-black text-[#2B2A3D] hover:underline pt-2">
+            <span>Buka Halaman Fitur</span>
+            <span>→</span>
+          </a>
+        </article>
 
-        <!-- 2. CERTIFICATES PANEL -->
-        <div id="tab-certificates" class="mobile-tab-panel space-y-4">
-          {certs.map((cert) => (
-            <div
-              class="cert-card cursor-pointer rounded-2xl overflow-hidden cosmic-card group transition-transform active:scale-[0.98]"
-              data-title={cert.title}
-              data-issuer={cert.issuer}
-              data-file={cert.file}
-              data-is-pdf={cert.isPdf ? 'true' : 'false'}
-            >
-              {cert.isPdf ? (
-                <div class="w-full aspect-[16/10] flex flex-col items-center justify-center bg-[#100e28] text-slate-200 p-6 text-center border-b border-purple-500/20">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 mb-2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                  </svg>
-                  <span class="text-xs font-bold text-white uppercase tracking-wider">{cert.title}</span>
-                  <span class="text-[10px] text-cyan-300 mt-0.5">Dokumen Resmi PDF</span>
-                </div>
-              ) : (
-                <div class="w-full aspect-[16/10] bg-[#100e28] overflow-hidden relative border-b border-purple-500/20">
-                  <img
-                    src={cert.file}
-                    alt={cert.title}
-                    loading="lazy"
-                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-              )}
-              <div class="p-3.5 bg-[#0f0c2a]/90 flex items-center justify-between">
-                <div>
-                  <h4 class="text-xs font-bold text-white line-clamp-1">{cert.title}</h4>
-                  <p class="text-[10px] text-slate-400">{cert.issuer} • {cert.tag}</p>
-                </div>
-                <span class="cosmic-badge inline-flex items-center gap-1 px-3 py-1 rounded-lg text-[10px] font-bold shrink-0">
-                  Preview
-                  <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <!-- 3. TECH STACK PANEL -->
-        <div id="tab-tech" class="mobile-tab-panel hidden space-y-4">
-          {skills.map((skill) => (
-            <div class="p-5 rounded-2xl cosmic-card">
-              <div class="flex items-center justify-between mb-3">
-                <div class="p-2.5 rounded-xl bg-purple-950/60 border border-purple-500/40 text-cyan-400" set:html={skill.icon} />
-                <span class="cosmic-badge text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-                  {skill.badge}
-                </span>
-              </div>
-              <h3 class="text-base font-black text-white mb-1.5">{skill.title}</h3>
-              {skill.description && (
-                <p class="text-xs text-slate-300 leading-relaxed mb-3">{skill.description}</p>
-              )}
-              <div class="flex flex-wrap gap-1.5 pt-2 border-t border-purple-500/20">
-                {skill.techs.map((tech) => (
-                  <span class="px-2.5 py-1 bg-purple-950/50 border border-purple-500/30 text-purple-300 rounded-md text-[10px] font-semibold">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
+        <!-- Bento Card 4: Philosophy -->
+        <article class="kura-card pop-sky p-6 md:p-8 md:col-span-2 flex flex-col justify-between">
+          <div class="space-y-3">
+            <span class="kura-badge bg-white">💡 Filosofi</span>
+            <h3 class="text-xl font-black text-[#2B2A3D]">
+              "Simplicity is prerequisite for reliability"
+            </h3>
+            <p class="text-sm text-[#2B2A3D]/80 leading-relaxed">
+              Mulai dari merancang antarmuka hingga mengonfigurasi Docker container di server, saya selalu memastikan sistem mudah dirawat, andal ketika digunakan pengguna, dan tidak berlebihan.
+            </p>
+          </div>
+          <div class="pt-4 text-xs font-mono font-bold text-[#2B2A3D]">
+            Vio Azuhri · Software Engineering
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- SERVICES SECTION (DESKTOP) -->
-    <section id="services" class="hidden md:block py-24 relative border-t border-purple-500/20">
-      <div class="text-center max-w-2xl mx-auto mb-16 gs-section-header">
-        <div class="cosmic-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full font-extrabold text-xs uppercase tracking-wider mb-3">
-          Specializations
+    <!-- 3. EXPERIENCE SECTION (Bento Timeline ala Kuraimos) -->
+    <section id="experience" class="relative pt-4">
+      <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
+        <div class="kura-badge mb-3">
+          <span>💼</span>
+          <span>Career Journey</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
-          Services &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Expertise</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#2B2A3D] tracking-tight">
+          Work Experience
         </h2>
-        <p class="text-slate-300 text-base mt-3">Layanan profesional yang saya tawarkan dengan fokus pada kecepatan, keamanan, dan skalabilitas.</p>
+        <p class="text-sm text-[#5F5D75] mt-2">
+          Jejak pengalaman kerja nyata di industri dan institusi lokal.
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto gs-services-cards px-4">
-        {skills.map((skill, idx) => (
-          <div class={`service-card cosmic-card relative p-8 rounded-3xl transition-all duration-300 hover:-translate-y-1.5 overflow-hidden group`}>
-            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-400 via-purple-500 to-indigo-500 opacity-80"></div>
-            
-            <div class="flex items-center justify-between mb-6">
-              <div class="p-3.5 rounded-2xl bg-purple-950/60 border border-purple-500/40 text-cyan-400 group-hover:scale-110 group-hover:border-cyan-400 group-hover:shadow-[0_0_15px_#38bdf8] transition-all" set:html={skill.icon} />
-              <span class="cosmic-badge text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                {skill.badge}
+      <div class="max-w-4xl mx-auto space-y-5">
+        {experiences.map((item, index) => (
+          <article class={`kura-card ${item.pop} p-6 sm:p-7 experience-card`}>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-xl font-black text-[#2B2A3D]">{item.role}</h3>
+                <p class="text-xs font-mono font-black uppercase tracking-wider text-[#5F5D75] mt-0.5">
+                  {item.company}
+                </p>
+              </div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full border-2 border-[#2B2A3D] bg-white font-mono text-[11px] font-black text-[#2B2A3D] shadow-[1.5px_1.5px_0px_#2B2A3D] w-fit">
+                {item.period}
               </span>
             </div>
-
-            <h3 class="text-2xl font-extrabold text-white mb-3 group-hover:text-cyan-300 transition-colors">
-              {skill.title}
-            </h3>
-
-            <p class="text-slate-300 text-sm leading-relaxed mb-6">
-              {skill.description}
+            <p class="text-xs sm:text-sm text-[#2B2A3D]/80 leading-relaxed">
+              {item.description}
             </p>
+          </article>
+        ))}
+      </div>
+    </section>
 
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-purple-500/20">
+    <!-- 4. SERVICES & EXPERTISE SECTION -->
+    <section id="services" class="relative pt-4">
+      <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
+        <div class="kura-badge mb-3">
+          <span>🛠️</span>
+          <span>Expertise</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#2B2A3D] tracking-tight">
+          Services &amp; Stack
+        </h2>
+        <p class="text-sm text-[#5F5D75] mt-2">
+          Bidang kompetensi teknis yang siap saya implementasikan untuk kebutuhan produk Anda.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto gs-services-cards">
+        {skills.map((skill) => (
+          <article class={`kura-card ${skill.pop} p-6 sm:p-8 flex flex-col justify-between service-card`}>
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-3xl">{skill.icon}</span>
+                <span class="kura-badge bg-white">{skill.badge}</span>
+              </div>
+              <h3 class="text-2xl font-black text-[#2B2A3D] mb-2">{skill.title}</h3>
+              <p class="text-xs sm:text-sm text-[#2B2A3D]/80 leading-relaxed mb-6">
+                {skill.description}
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t-2 border-[#2B2A3D]/15">
               {skill.techs.map((tech) => (
-                <span class="px-3 py-1 bg-purple-950/50 border border-purple-500/30 text-purple-300 rounded-lg text-xs font-semibold">
+                <span class="px-2.5 py-1 bg-white rounded-lg border-2 border-[#2B2A3D] text-[11px] font-extrabold text-[#2B2A3D] shadow-[1px_1px_0px_#2B2A3D]">
                   {tech}
                 </span>
               ))}
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>
 
-    <!-- FEATURED PROJECTS SECTION (DESKTOP) -->
-    <section id="projects" class="hidden md:block py-24 relative border-t border-purple-500/20">
-      <div class="text-center max-w-2xl mx-auto mb-16 gs-section-header px-4">
-        <div class="cosmic-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full font-extrabold text-xs uppercase tracking-wider mb-3">
-          Selected Works
+    <!-- 5. FEATURED PROJECTS SECTION -->
+    <section id="projects" class="relative pt-4">
+      <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
+        <div class="kura-badge mb-3">
+          <span>🚀</span>
+          <span>Featured Works</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
-          Featured <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Projects</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#2B2A3D] tracking-tight">
+          Crafted Projects
         </h2>
-        <p class="text-slate-300 text-base mt-3">Koleksi proyek nyata yang saya rancang dan kembangkan.</p>
+        <p class="text-sm text-[#5F5D75] mt-2">
+          Koleksi proyek nyata yang saya bangun dari awal hingga siap digunakan.
+        </p>
       </div>
 
-      <!-- Grid Vertikal Normal untuk Project -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto px-4 gs-projects-grid">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto gs-projects-grid">
         {projects.map((p, idx) => (
-          <div class="project-card cosmic-card flex flex-col justify-between p-7 rounded-3xl transition-all duration-300 group hover:-translate-y-2 hover:border-purple-400/80">
+          <article class="kura-card bg-white overflow-hidden flex flex-col justify-between project-card">
             <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-purple-950/60 text-purple-300 border border-purple-500/30">
-                  {p.category}
-                </span>
-                <span class="text-xs font-semibold text-cyan-400 flex items-center gap-1">
-                  <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_6px_#38bdf8]"></span>
-                  {p.highlight}
-                </span>
+              <!-- Window top bar -->
+              <div class="window-bar">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-title">{p.category}</span>
+                <span class="window-badge">{p.highlight}</span>
               </div>
 
-              <h3 class="text-xl font-black text-white mb-3 group-hover:text-cyan-300 transition-colors relative z-10">
-                {p.title}
-              </h3>
+              <div class="p-6">
+                <div class="text-4xl font-black text-[#2B2A3D]/10 font-mono -mb-2">
+                  #{String(idx + 1).padStart(2, '0')}
+                </div>
+                <h3 class="text-xl font-black text-[#2B2A3D] mb-2">{p.title}</h3>
+                <p class="text-xs text-[#5F5D75] leading-relaxed mb-4">
+                  {p.description}
+                </p>
 
-              <p class="text-slate-300 text-sm leading-relaxed mb-6 line-clamp-3">
-                {p.description}
-              </p>
+                <div class="flex flex-wrap gap-1.5 mb-2">
+                  {p.stack.map((t) => (
+                    <span class="px-2 py-0.5 rounded-md bg-[#FAF5EB] border border-[#2B2A3D]/40 text-[10px] font-mono font-bold text-[#2B2A3D]">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            <div>
-              <div class="flex flex-wrap gap-1.5 mb-6">
-                {p.stack.map((t) => (
-                  <span class="px-2.5 py-1 bg-purple-950/50 border border-purple-500/20 text-purple-300 rounded-md text-xs font-medium">
-                    {t}
-                  </span>
-                ))}
-              </div>
-
+            <div class="p-6 pt-0">
               <a
                 href={p.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="cosmic-btn-primary inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl font-bold text-xs"
+                class="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl border-2 border-[#2B2A3D] bg-[#FFF0C2] hover:bg-[#ffe28a] font-extrabold text-xs text-[#2B2A3D] shadow-[2px_2px_0px_#2B2A3D] active:translate-y-0.5 transition-all"
               >
                 <span>Lihat Repository</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
+                <span>→</span>
               </a>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>
 
-    <!-- CERTIFICATES SECTION (DESKTOP) -->
-    <section id="certificates" class="hidden md:block py-24 relative border-t border-purple-500/20">
-      <div class="text-center max-w-2xl mx-auto mb-16 gs-section-header">
-        <div class="cosmic-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full font-extrabold text-xs uppercase tracking-wider mb-3">
-          Credentials
+    <!-- 6. VERIFIED CERTIFICATES SECTION -->
+    <section id="certificates" class="relative pt-4">
+      <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
+        <div class="kura-badge mb-3">
+          <span>📜</span>
+          <span>Credentials</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight">
-          Verified <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Certificates</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-[#2B2A3D] tracking-tight">
+          Verified Certificates
         </h2>
-        <p class="text-slate-300 text-base mt-3">Bukti kompetensi profesional dari Huawei, Dicoding, dan SkillPedia.</p>
+        <p class="text-sm text-[#5F5D75] mt-2">
+          Bukti sertifikasi kompetensi dari Dicoding, Huawei, dan SkillPedia.
+        </p>
       </div>
 
-      <!-- Certificates Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto gs-certs-grid px-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto gs-certs-grid">
         {certs.map((cert) => (
           <div
-            class="cert-card cosmic-card group relative cursor-pointer rounded-2xl overflow-hidden aspect-[4/3] transition-all duration-300 hover:-translate-y-1.5"
+            class="kura-card bg-white overflow-hidden cursor-pointer cert-card group"
             data-title={cert.title}
             data-issuer={cert.issuer}
             data-file={cert.file}
             data-is-pdf={cert.isPdf ? 'true' : 'false'}
           >
+            <!-- Window header -->
+            <div class="window-bar">
+              <span class="window-dots"><i></i><i></i><i></i></span>
+              <span class="window-title">{cert.tag}</span>
+              <span class="window-badge">{cert.issuer}</span>
+            </div>
+
             {cert.isPdf ? (
-              <div class="w-full h-full flex flex-col items-center justify-center bg-[#0d0b24] text-slate-300 group-hover:scale-105 transition-transform duration-500 p-6 text-center">
-                <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 mb-2">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <polyline points="14 2 14 8 20 8"></polyline>
-                  <line x1="16" y1="13" x2="8" y2="13"></line>
-                  <line x1="16" y1="17" x2="8" y2="17"></line>
-                </svg>
-                <span class="text-xs font-bold text-white uppercase tracking-wider">{cert.title}</span>
-                <span class="text-[10px] text-cyan-300 mt-1">DOKUMEN RESMI PDF</span>
+              <div class="aspect-[16/10] bg-[#FAF5EB] flex flex-col items-center justify-center p-6 text-center border-b-2 border-[#2B2A3D]">
+                <span class="text-4xl mb-2">📄</span>
+                <span class="text-xs font-black text-[#2B2A3D]">{cert.title}</span>
+                <span class="text-[10px] font-mono text-[#5F5D75] mt-1">DOKUMEN RESMI PDF</span>
               </div>
             ) : (
-              <img
-                src={cert.file}
-                alt={cert.title}
-                loading="lazy"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-90 group-hover:opacity-100"
-              />
+              <div class="aspect-[16/10] bg-[#FAF5EB] overflow-hidden border-b-2 border-[#2B2A3D] relative">
+                <img
+                  src={cert.file}
+                  alt={cert.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
             )}
 
-            <!-- Hover Overlay -->
-            <div class="absolute inset-0 bg-[#070714]/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white p-6 text-center backdrop-blur-sm">
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-cyan-400 mb-1">{cert.tag}</span>
-              <h3 class="font-extrabold text-base leading-tight mb-1">{cert.title}</h3>
-              <p class="text-xs text-slate-300 mb-4">{cert.issuer}</p>
-              <span class="cosmic-badge inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
-                Preview Detail
+            <div class="p-4 flex items-center justify-between bg-white">
+              <div>
+                <h4 class="text-xs font-black text-[#2B2A3D] line-clamp-1">{cert.title}</h4>
+                <p class="text-[10px] font-mono text-[#5F5D75]">{cert.issuer}</p>
+              </div>
+              <span class="px-3 py-1 rounded-full border-2 border-[#2B2A3D] bg-[#D9F8EA] text-[10px] font-extrabold text-[#2B2A3D] shadow-[1.5px_1.5px_0px_#2B2A3D] shrink-0">
+                Preview
               </span>
             </div>
           </div>
@@ -689,48 +561,39 @@ const certs = [
       </div>
     </section>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="py-24 relative border-t border-purple-500/20">
-      <div class="max-w-4xl mx-auto rounded-3xl p-8 sm:p-12 md:p-16 cosmic-card text-white text-center relative overflow-hidden shadow-2xl gs-contact-card">
-        <div class="absolute -top-24 -left-24 w-72 h-72 bg-purple-600/30 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-cyan-600/20 rounded-full blur-3xl pointer-events-none"></div>
-
-        <div class="relative z-10">
-          <div class="cosmic-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full font-bold text-xs uppercase tracking-wider mb-6">
-            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            Let's Collaborate
+    <!-- 7. CONTACT & COLLABORATION SECTION (Kuraimos Style) -->
+    <section id="contact" class="relative pt-4">
+      <div class="max-w-4xl mx-auto kura-card pop-peach p-8 sm:p-12 md:p-16 text-center relative overflow-hidden gs-contact-card">
+        <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+          <div class="kura-badge bg-white inline-flex">
+            <span>🐾</span>
+            <span>Let's Collaborate</span>
           </div>
 
-          <h2 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-6">
-            Ready to Build Your Next <br class="hidden sm:block"/>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-300 to-indigo-300">
-              Web or Mobile Solution?
-            </span>
+          <h2 class="text-3xl sm:text-5xl font-black text-[#2B2A3D] tracking-tight leading-tight">
+            Ready to Build Your Next Project?
           </h2>
 
-          <p class="text-slate-300 text-base md:text-lg max-w-xl mx-auto leading-relaxed mb-10">
-            Saya terbuka untuk proyek baru, kerja sama full-time, ataupun konsultasi teknis. Mari diskusikan ide dan kebutuhan Anda sekarang!
+          <p class="text-sm sm:text-base text-[#2B2A3D]/80 leading-relaxed">
+            Saya terbuka untuk proyek baru (freelance / full-time), pengembangan aplikasi mobile cross-platform, integrasi sistem, ataupun diskusi teknis. Hubungi saya langsung via email!
           </p>
 
-          <div class="flex flex-wrap gap-4 justify-center items-center">
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
             <a
               href="mailto:sequadtaswan@gmail.com"
-              class="cosmic-btn-primary inline-flex items-center gap-2.5 px-8 py-4 font-black rounded-full"
+              class="kura-btn text-base px-8 py-4"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-              EMAIL SAYA SEKARANG
+              <span>EMAIL SAYA SEKARANG</span>
+              <span>🐾</span>
             </a>
-
             <a
               href="https://www.linkedin.com/in/vio-azuhri-b5a25530a"
               target="_blank"
               rel="noopener noreferrer"
-              class="cosmic-btn-secondary inline-flex items-center gap-2 px-6 py-4 font-bold rounded-full"
+              class="kura-btn-secondary text-base px-7 py-4"
             >
-              LinkedIn Profile
+              <span>LinkedIn Profile</span>
+              <span>↗</span>
             </a>
           </div>
         </div>
@@ -740,27 +603,27 @@ const certs = [
   </div>
 
   <!-- CERTIFICATE PREVIEW MODAL -->
-  <div id="cert-modal" class="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md hidden justify-center items-center p-4">
-    <div class="bg-[#0f0c2a] border border-purple-500/30 rounded-2xl overflow-hidden w-full max-w-4xl h-[85vh] flex flex-col relative shadow-[0_0_40px_rgba(168,85,247,0.3)] animate-fade-in-up" id="modal-content">
-      <div class="p-4 px-6 border-b border-purple-500/20 flex justify-between items-center bg-[#0c0a24]">
+  <div id="cert-modal" class="fixed inset-0 z-[100] bg-[#2B2A3D]/80 backdrop-blur-sm hidden justify-center items-center p-4">
+    <div class="kura-card bg-white w-full max-w-4xl h-[85vh] flex flex-col relative overflow-hidden shadow-2xl animate-fade-in-up" id="modal-content">
+      <div class="window-bar p-3 px-6">
         <div>
-          <h3 id="modal-title" class="text-base sm:text-lg font-bold text-white"></h3>
-          <p id="modal-issuer" class="text-xs text-purple-300"></p>
+          <h3 id="modal-title" class="text-sm sm:text-base font-black text-[#2B2A3D]"></h3>
+          <p id="modal-issuer" class="text-xs text-[#5F5D75]"></p>
         </div>
-        <button id="modal-close" class="p-2 bg-purple-950/60 border border-purple-500/30 text-slate-300 rounded-full hover:bg-rose-500/20 hover:text-rose-400 hover:border-rose-400/40 transition-colors" aria-label="Close modal">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <button id="modal-close" class="w-8 h-8 rounded-full border-2 border-[#2B2A3D] bg-[#FFE4DC] hover:bg-[#FF8E7A] flex items-center justify-center font-black text-[#2B2A3D] transition-colors" aria-label="Close modal">
+          ✕
         </button>
       </div>
 
-      <div class="flex-1 bg-[#070714] overflow-hidden relative flex items-center justify-center p-4">
-        <iframe id="modal-iframe" src="" class="w-full h-full rounded-xl shadow-inner bg-white hidden" title="Certificate PDF"></iframe>
-        <img id="modal-img" src="" alt="" class="max-w-full max-h-full object-contain rounded-xl shadow-lg hidden" />
+      <div class="flex-1 bg-[#FAF5EB] overflow-hidden relative flex items-center justify-center p-4">
+        <iframe id="modal-iframe" src="" class="w-full h-full rounded-xl border-2 border-[#2B2A3D] bg-white hidden" title="Certificate PDF"></iframe>
+        <img id="modal-img" src="" alt="" class="max-w-full max-h-full object-contain rounded-xl border-2 border-[#2B2A3D] shadow-md hidden" />
       </div>
 
-      <div class="p-3 px-6 border-t border-purple-500/20 bg-[#0c0a24] flex justify-end gap-3">
-        <a id="modal-download" href="" download class="cosmic-btn-primary px-5 py-2.5 font-bold rounded-xl text-xs flex items-center gap-2">
-          Unduh File
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      <div class="p-3 px-6 border-t-2 border-[#2B2A3D] bg-white flex justify-end gap-3">
+        <a id="modal-download" href="" download class="kura-btn text-xs py-2 px-5">
+          <span>Unduh Berkas</span>
+          <span>⬇</span>
         </a>
       </div>
     </div>
@@ -770,38 +633,15 @@ const certs = [
 <script>
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { TextPlugin } from 'gsap/TextPlugin';
   import Lenis from 'lenis';
-  import { animate, onScroll, svg } from 'animejs';
 
-  gsap.registerPlugin(ScrollTrigger, TextPlugin);
+  gsap.registerPlugin(ScrollTrigger);
 
-  // ─────────────────────────────────────────────
-  //  HELPERS
-  // ─────────────────────────────────────────────
-
-  function splitTextToWords(el: HTMLElement) {
-    const words = el.innerText.trim().split(/\s+/);
-    el.innerHTML = words
-      .map(w => `<span class="reveal-word"><span>${w}&nbsp;</span></span>`)
-      .join('');
-    return el.querySelectorAll<HTMLElement>('.reveal-word span');
-  }
-
-  // ─────────────────────────────────────────────
-  //  MAIN INIT
-  // ─────────────────────────────────────────────
-
-  function initAnimations() {
-
-    // ── 1. LENIS SMOOTH SCROLL ────────────────────
+  function initPage() {
+    // ── 1. LENIS SMOOTH SCROLL ──────────────────
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       touchMultiplier: 1.5,
     });
 
@@ -809,414 +649,66 @@ const certs = [
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
 
-    // ── 2. HERO SECTION ──────────────────────────
-
-    const heroHeading = document.querySelector<HTMLElement>('#hero h1');
-    if (heroHeading) {
-      const words = splitTextToWords(heroHeading);
-      gsap.fromTo(words,
-        { y: '110%', opacity: 0 },
-        { y: '0%', opacity: 1, duration: 1, stagger: 0.08, ease: 'expo.out', delay: 0.2 }
-      );
-    }
-
-    gsap.fromTo('.gs-hero-left',
-      { opacity: 0, x: -50, filter: 'blur(8px)' },
-      { opacity: 1, x: 0, filter: 'blur(0px)', duration: 1.1, ease: 'expo.out', delay: 0.1 }
-    );
-    gsap.fromTo('.gs-hero-center',
-      { opacity: 0, scale: 0.85, filter: 'blur(12px)' },
-      { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.4, ease: 'back.out(1.4)', delay: 0.3 }
-    );
-    gsap.fromTo('.gs-hero-right',
-      { opacity: 0, x: 50, filter: 'blur(8px)' },
-      { opacity: 1, x: 0, filter: 'blur(0px)', duration: 1.1, ease: 'expo.out', delay: 0.5 }
-    );
-
-    // ── 2. HERO & FULL-PAGE FLIGHT SCROLL ANIMATION (Desktop only, agar tidak menimpa teks di mobile) ──
-    const heroModel = document.getElementById('hero-model-wrap');
-    if (heroModel && window.innerWidth >= 1024) {
-      // Three.js ModelViewer menangani rotasi 3D (bank/pitch/yaw);
-      // GSAP menggerakkan posisi kontainer secara halus mengikuti scroll di layar lebar.
-      gsap.to(heroModel, {
-        y: 260,
-        x: 35,
-        scale: 0.92,
-        ease: 'power1.out',
-        scrollTrigger: {
-          trigger: '#hero',
-          start: 'top top',
-          endTrigger: '#contact',
-          end: 'bottom bottom',
-          scrub: 1.5,
-        },
-      });
-    }
-
-    // ── 2B. ANIME.JS V4 SCROLL-LINKED OPTICAL HUD ANIMATIONS (ala animejs.com) ──
-    try {
-      // Gambar & putar cincin Optical HUD Hero seiring scroll
-      animate('#hero-hud-svg .ring-outer', {
-        rotate: [0, 180],
-        autoplay: onScroll({
-          target: '#hero',
-          enter: 'top top',
-          leave: 'bottom top',
-          sync: 0.6,
-        }),
-      });
-
-      animate('#hero-hud-svg .aperture-blades', {
-        rotate: [0, -90],
-        scale: [0.95, 1.08],
-        autoplay: onScroll({
-          target: '#hero',
-          enter: 'top top',
-          leave: 'bottom top',
-          sync: 0.6,
-        }),
-      });
-
-      // Garis SVG HUD tergambar mengikuti scroll
-      const hudLines = svg.createDrawable('#hero-hud-svg .hud-scroll-line');
-      animate(hudLines, {
-        draw: ['0 1', '0.25 1'],
-        autoplay: onScroll({
-          target: '#hero',
-          enter: 'top top',
-          leave: 'bottom top',
-          sync: 0.5,
-        }),
-      });
-    } catch {
-      // Aman jika browser tidak mendukung atau elemen belum tersedia
-    }
-
-    // ── 3. EXPERIENCE TIMELINE LINE ──────────────
-
-    const expLine = document.querySelector('.gs-timeline-line');
-    if (expLine) {
-      gsap.fromTo(expLine,
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#experience',
-            start: 'top 60%',
-            end: 'bottom 80%',
-            scrub: true,
-          }
-        }
-      );
-    }
-
-    // ── 4. SECTION HEADERS — word-by-word reveal ─
-
-    document.querySelectorAll<HTMLElement>('.gs-section-header h2').forEach((h2) => {
-      const words = splitTextToWords(h2);
-      gsap.fromTo(words,
-        { y: '110%', opacity: 0 },
-        {
-          y: '0%', opacity: 1,
-          duration: 0.9, stagger: 0.06, ease: 'expo.out',
-          scrollTrigger: { trigger: h2, start: 'top 88%', toggleActions: 'play none none reverse' }
-        }
-      );
-    });
-
-    document.querySelectorAll<HTMLElement>('.gs-section-header .inline-flex').forEach((badge) => {
-      gsap.fromTo(badge,
-        { opacity: 0, y: 20, scale: 0.9 },
-        {
-          opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'back.out(2)',
-          scrollTrigger: { trigger: badge, start: 'top 90%', toggleActions: 'play none none reverse' }
-        }
-      );
-    });
-
-    document.querySelectorAll<HTMLElement>('.gs-section-header p').forEach((p) => {
-      gsap.fromTo(p,
-        { opacity: 0, y: 15 },
-        {
-          opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
-          scrollTrigger: { trigger: p, start: 'top 90%', toggleActions: 'play none none reverse' }
-        }
-      );
-    });
-
-    // ── 5. MATCH MEDIA ────────────────────────────
-
-    const mm = gsap.matchMedia();
-
-    mm.add({
-      isMobile:  '(max-width: 767px)',
-      isDesktop: '(min-width: 768px)'
-    }, (ctx) => {
-      const { isMobile } = ctx.conditions as { isMobile: boolean };
-
-      // Experience cards
-      gsap.utils.toArray<HTMLElement>('.experience-card').forEach((card, i) => {
-        gsap.fromTo(card,
-          { opacity: 0, x: isMobile ? 30 : 70, y: 10 },
-          {
-            opacity: 1, x: 0, y: 0,
-            duration: 0.9, ease: 'expo.out', delay: i * 0.08,
-            scrollTrigger: {
-              trigger: card, start: 'top 92%',
-              toggleActions: 'play none none reverse',
-            }
-          }
-        );
-      });
-
-      // Service cards
-      const serviceCards = gsap.utils.toArray<HTMLElement>('.service-card');
-      if (serviceCards.length) {
-        gsap.fromTo(serviceCards,
-          { opacity: 0, y: isMobile ? 30 : 60, scale: 0.93 },
-          {
-            opacity: 1, y: 0, scale: 1,
-            duration: 0.9, stagger: isMobile ? 0.1 : 0.15, ease: 'expo.out',
-            scrollTrigger: {
-              trigger: '.gs-services-cards', start: 'top 85%',
-              toggleActions: 'play none none reverse',
-            }
-          }
-        );
-      }
-
-      // Project cards
-      const projectCards = gsap.utils.toArray<HTMLElement>('.project-card');
-      if (projectCards.length) {
-        gsap.fromTo(projectCards,
-          { opacity: 0, y: isMobile ? 40 : 70, rotateX: isMobile ? 0 : 8 },
-          {
-            opacity: 1, y: 0, rotateX: 0,
-            duration: 0.9, stagger: 0.1, ease: 'expo.out',
-            scrollTrigger: {
-              trigger: '.gs-projects-grid', start: 'top 85%',
-              toggleActions: 'play none none reverse',
-            }
-          }
-        );
-      }
-
-      // Certificate cards — flip-in Y
-      const certCards = gsap.utils.toArray<HTMLElement>('.cert-card');
-      if (certCards.length) {
-        gsap.fromTo(certCards,
-          { opacity: 0, rotationY: isMobile ? 20 : 40, y: isMobile ? 30 : 50, transformPerspective: 1000 },
-          {
-            opacity: 1, rotationY: 0, y: 0,
-            duration: 1, stagger: 0.08, ease: 'expo.out',
-            scrollTrigger: {
-              trigger: '.gs-certs-grid', start: 'top 88%',
-              toggleActions: 'play none none reverse',
-            }
-          }
-        );
-      }
-
-      // Contact card — elastic scale-in
-      const contactCard = document.querySelector<HTMLElement>('.gs-contact-card');
-      if (contactCard) {
-        gsap.fromTo(contactCard,
-          { opacity: 0, scale: isMobile ? 0.95 : 0.8, y: isMobile ? 30 : 60 },
-          {
-            opacity: 1, scale: 1, y: 0,
-            duration: 1.3, ease: 'elastic.out(1, 0.65)',
-            scrollTrigger: {
-              trigger: contactCard, start: 'top 88%',
-              toggleActions: 'play none none reverse',
-            }
-          }
-        );
-      }
-
-      return () => {};
-    });
-
-    // ── 6. HOVER TILT + MAGNETIC BUTTONS ──
-
-    document.querySelectorAll<HTMLElement>('.project-card, .service-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width  - 0.5) * 10;
-        const y = ((e.clientY - rect.top)  / rect.height - 0.5) * -10;
-        gsap.to(card, { rotateY: x, rotateX: y, duration: 0.4, ease: 'power2.out', transformPerspective: 800 });
-      });
-      card.addEventListener('mouseleave', () => {
-        gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)' });
-      });
-    });
-
-    document.querySelectorAll<HTMLElement>('.magnetic-btn').forEach((btn) => {
-      btn.addEventListener('mousemove', (e) => {
-        const rect = btn.getBoundingClientRect();
-        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
-        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
-        btn.style.transform = `translate(${dx}px, ${dy}px)`;
-      });
-      btn.addEventListener('mouseleave', () => {
-        btn.style.transform = '';
-      });
-    });
-
-    // ── 7. MODAL LOGIC ───────────────────────────
-
-    const modal         = document.getElementById('cert-modal');
-    const modalTitle    = document.getElementById('modal-title');
-    const modalIssuer   = document.getElementById('modal-issuer');
-    const modalIframe   = document.getElementById('modal-iframe')   as HTMLIFrameElement | null;
-    const modalImg      = document.getElementById('modal-img')      as HTMLImageElement   | null;
-    const modalDownload = document.getElementById('modal-download') as HTMLAnchorElement  | null;
-    const modalClose    = document.getElementById('modal-close');
-    const modalContent  = document.getElementById('modal-content');
-
-    function openModal(title: string, issuer: string, file: string, isPdf: boolean) {
-      if (!modal || !modalContent) return;
-      if (modalTitle)    modalTitle.textContent  = title;
-      if (modalIssuer)   modalIssuer.textContent = `Issued by: ${issuer}`;
-      if (modalDownload) modalDownload.href       = file;
-
-      if (isPdf && modalIframe && modalImg) {
-        modalIframe.src = file;
-        modalIframe.classList.remove('hidden');
-        modalImg.classList.add('hidden');
-      } else if (modalImg && modalIframe) {
-        modalImg.src = file;
-        modalImg.alt = title;
-        modalImg.classList.remove('hidden');
-        modalIframe.classList.add('hidden');
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      gsap.set(modalContent,  { scale: 0.85, opacity: 0, y: 30 });
-      gsap.to(modalContent,   { scale: 1, opacity: 1, y: 0, duration: 0.5, ease: 'back.out(1.5)' });
-    }
-
-    function closeModal() {
-      if (!modal || !modalContent) return;
-      gsap.to(modalContent, {
-        scale: 0.9, opacity: 0, y: 20, duration: 0.3, ease: 'power3.in',
-        onComplete: () => {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-          if (modalIframe) modalIframe.src = '';
-          if (modalImg)    modalImg.src    = '';
-        }
-      });
-    }
+    // ── 2. MODAL LOGIC ───────────────────────────
+    const modal = document.getElementById('cert-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalIssuer = document.getElementById('modal-issuer');
+    const modalClose = document.getElementById('modal-close');
+    const modalIframe = document.getElementById('modal-iframe') as HTMLIFrameElement;
+    const modalImg = document.getElementById('modal-img') as HTMLImageElement;
+    const modalDownload = document.getElementById('modal-download') as HTMLAnchorElement;
 
     document.querySelectorAll<HTMLElement>('.cert-card').forEach((card) => {
       card.addEventListener('click', () => {
-        openModal(
-          card.dataset.title  ?? '',
-          card.dataset.issuer ?? '',
-          card.dataset.file   ?? '',
-          card.dataset.isPdf === 'true'
-        );
+        const title = card.dataset.title || '';
+        const issuer = card.dataset.issuer || '';
+        const file = card.dataset.file || '';
+        const isPdf = card.dataset.isPdf === 'true';
+
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalIssuer) modalIssuer.textContent = issuer;
+        if (modalDownload) modalDownload.href = file;
+
+        if (isPdf) {
+          if (modalIframe) {
+            modalIframe.src = file;
+            modalIframe.classList.remove('hidden');
+          }
+          modalImg?.classList.add('hidden');
+        } else {
+          if (modalImg) {
+            modalImg.src = file;
+            modalImg.alt = title;
+            modalImg.classList.remove('hidden');
+          }
+          modalIframe?.classList.add('hidden');
+        }
+
+        modal?.classList.remove('hidden');
+        modal?.classList.add('flex');
+        document.body.style.overflow = 'hidden';
       });
     });
+
+    function closeModal() {
+      modal?.classList.add('hidden');
+      modal?.classList.remove('flex');
+      if (modalIframe) modalIframe.src = '';
+      document.body.style.overflow = '';
+    }
 
     modalClose?.addEventListener('click', closeModal);
-    modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-
-    // ── 8. MOBILE SHOWCASE TAB SWITCHER (SESUAI GAMBAR) ──
-    const mobileTabs = document.querySelectorAll<HTMLButtonElement>('.mobile-showcase-tab');
-    const mobilePanels = document.querySelectorAll<HTMLElement>('.mobile-tab-panel');
-
-    function switchMobileTab(targetId: string) {
-      mobileTabs.forEach((tab) => {
-        const isTarget = tab.dataset.tabTarget === targetId;
-        const iconDiv = tab.querySelector('div');
-        if (isTarget) {
-          tab.classList.add(
-            'active-tab',
-            'text-[#00F0FF]',
-            'bg-[#00F0FF]/15',
-            'border',
-            'border-[#00F0FF]/55',
-            'shadow-[0_0_15px_rgba(0,240,255,0.28)]'
-          );
-          tab.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-[#00F0FF]/10');
-          if (iconDiv) {
-            iconDiv.classList.add('text-[#00F0FF]');
-            iconDiv.classList.remove('text-slate-400');
-          }
-        } else {
-          tab.classList.remove(
-            'active-tab',
-            'text-[#00F0FF]',
-            'bg-[#00F0FF]/15',
-            'border',
-            'border-[#00F0FF]/55',
-            'shadow-[0_0_15px_rgba(0,240,255,0.28)]'
-          );
-          tab.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-[#00F0FF]/10');
-          if (iconDiv) {
-            iconDiv.classList.remove('text-[#00F0FF]');
-            iconDiv.classList.add('text-slate-400');
-          }
-        }
-      });
-
-      mobilePanels.forEach((panel) => {
-        if (panel.id === targetId) {
-          panel.classList.remove('hidden');
-          gsap.fromTo(
-            panel.children,
-            { opacity: 0, y: 15 },
-            { opacity: 1, y: 0, duration: 0.35, stagger: 0.05, ease: 'power2.out' }
-          );
-        } else {
-          panel.classList.add('hidden');
-        }
-      });
-
-      ScrollTrigger.refresh();
-    }
-
-    mobileTabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const target = tab.dataset.tabTarget;
-        if (target) switchMobileTab(target);
-      });
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
     });
-
-    // Sinkronisasi jika link navbar diklik di mobile (#projects, #certificates, #services)
-    function checkHashForMobileTab() {
-      const hash = window.location.hash;
-      if (hash === '#projects') switchMobileTab('tab-projects');
-      else if (hash === '#certificates') switchMobileTab('tab-certificates');
-      else if (hash === '#services') switchMobileTab('tab-tech');
-    }
-
-    window.addEventListener('hashchange', checkHashForMobileTab);
-    checkHashForMobileTab();
-
-  } // end initAnimations
-
-  // ─────────────────────────────────────────────
-  //  BOOT
-  // ─────────────────────────────────────────────
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      window.addEventListener('loaderComplete', initAnimations, { once: true });
-      setTimeout(initAnimations, 3500);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
     });
-  } else {
-    window.addEventListener('loaderComplete', initAnimations, { once: true });
-    setTimeout(initAnimations, 3500);
   }
 
-  document.addEventListener('astro:page-load', () => {
-    initAnimations();
-    ScrollTrigger.refresh();
-  });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPage);
+  } else {
+    initPage();
+  }
 </script>

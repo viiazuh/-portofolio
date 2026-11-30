@@ -1,7 +1,8 @@
 ---
-// Navbar.astro — Sticky Dark Optical HUD Navigation with Optical Aperture Logo
+// Navbar.astro — Sticky Retro Playful Navigation with Pixel Cat Brand
 const navLinks = [
   { id: "hero", label: "Home", href: "/#hero" },
+  { id: "about", label: "About", href: "/#about" },
   { id: "experience", label: "Experience", href: "/#experience" },
   { id: "services", label: "Services", href: "/#services" },
   { id: "projects", label: "Projects", href: "/#projects" },
@@ -10,96 +11,131 @@ const navLinks = [
 ];
 ---
 
-<header
-  class="sticky top-0 z-50 w-full bg-[#090A0F]/85 backdrop-blur-xl border-b border-[#00F0FF]/20 transition-all shadow-[0_4px_30px_rgba(0,0,0,0.75)]"
->
-  <div
-    class="w-full max-w-[1440px] 2xl:max-w-[1520px] mx-auto px-4 sm:px-8 lg:px-12 flex justify-between items-center h-20"
-  >
-    <!-- Optical HUD Logo -->
+<header class="sticky top-0 z-50 w-full bg-[#FBF6EC]/90 backdrop-blur-md border-b-2 border-[#2B2A3D] transition-all">
+  <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 flex justify-between items-center h-20">
+    <!-- Logo with Mini Pixel Black Cat Face -->
     <a href="/#hero" class="flex items-center gap-3 no-underline group">
-      <div
-        class="bg-[#0D111A] border border-[#00F0FF]/40 p-1.5 rounded-xl group-hover:scale-105 group-hover:border-[#00F0FF] group-hover:shadow-[0_0_20px_rgba(0,240,255,0.4)] transition-all shadow-md"
-      >
-        <svg viewBox="0 0 240 240" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" class="group-hover:rotate-45 transition-transform duration-500">
-          <circle cx="120" cy="120" r="102" stroke="#00F0FF" stroke-width="6" stroke-dasharray="140 30 40 30" stroke-linecap="round" />
-          <circle cx="120" cy="120" r="76" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.35" />
-          <path d="M90 146 V94 L130 146 V94 H152" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M152 146 H130" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="152" cy="94" r="7" fill="#00F0FF" />
-          <circle cx="152" cy="146" r="7" fill="#00F0FF" />
+      <div class="w-11 h-11 rounded-2xl bg-[#FFE4DC] border-2 border-[#2B2A3D] shadow-[2.5px_2.5px_0px_#2B2A3D] flex items-center justify-center group-hover:scale-105 group-hover:-translate-y-0.5 transition-all">
+        <!-- Mini Pixel Cat SVG Face -->
+        <svg viewBox="0 0 32 32" class="w-7 h-7 pixel-art" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ears -->
+          <polygon points="6,12 12,12 6,4" fill="#2B2A3D" />
+          <polygon points="7,11 10,11 7,7" fill="#FF8E7A" />
+          <polygon points="20,12 26,12 26,4" fill="#2B2A3D" />
+          <polygon points="22,11 25,11 25,7" fill="#FF8E7A" />
+          <!-- Head -->
+          <rect x="5" y="10" width="22" height="16" rx="3" fill="#2B2A3D" />
+          <!-- Golden eyes -->
+          <rect x="8" y="14" width="5" height="4" rx="1" fill="#FFD54F" />
+          <rect x="10" y="15" width="2" height="3" fill="#2B2A3D" />
+          <rect x="19" y="14" width="5" height="4" rx="1" fill="#FFD54F" />
+          <rect x="20" y="15" width="2" height="3" fill="#2B2A3D" />
+          <!-- Pink nose -->
+          <polygon points="15,20 17,20 16,21" fill="#FF8E7A" />
         </svg>
       </div>
-      <div class="hidden sm:flex flex-col leading-none">
-        <span class="font-mono text-xs font-black tracking-[0.25em] text-white group-hover:text-[#00F0FF] transition-colors">VIO.AZUHRI</span>
-        <span class="font-mono text-[9px] tracking-[0.2em] text-[#00F0FF]/70 mt-1">OPTICAL_HUD</span>
+      <div class="flex flex-col leading-none">
+        <span class="font-extrabold text-sm sm:text-base tracking-tight text-[#2B2A3D] group-hover:text-[#FF8E7A] transition-colors">
+          Vio Azuhri
+        </span>
+        <span class="font-mono text-[10px] font-bold text-[#5F5D75] mt-0.5">
+          @viiazuh · Software Dev
+        </span>
       </div>
     </a>
 
-    <!-- Desktop Nav Links -->
+    <!-- Desktop Nav Links (Kuraimos Pill Container) -->
     <nav
       id="desktop-nav"
-      class="hidden md:flex items-center gap-1 bg-[#0D111A]/85 p-1.5 rounded-full border border-[#00F0FF]/25 backdrop-blur-md shadow-inner"
+      class="hidden lg:flex items-center gap-1 bg-[#FFFFFF] p-1.5 rounded-full border-2 border-[#2B2A3D] shadow-[2.5px_2.5px_0px_#2B2A3D]"
     >
-      {
-        navLinks.map((link) => (
-          <a
-            href={link.href}
-            data-section={link.id}
-            class="nav-link px-5 py-2 rounded-full font-mono text-[11px] font-bold tracking-wider text-slate-300 transition-all duration-200 hover:text-[#00F0FF] hover:bg-[#00F0FF]/10"
-          >
-            {link.label.toUpperCase()}
-          </a>
-        ))
-      }
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          data-section={link.id}
+          class="nav-link px-4 py-1.5 rounded-full text-xs font-extrabold tracking-wide text-[#2B2A3D] transition-all duration-150 hover:bg-[#FFF0C2] hover:text-[#2B2A3D]"
+        >
+          {link.label}
+        </a>
+      ))}
     </nav>
 
-    <!-- Quick CTA Button -->
-    <div class="hidden md:flex items-center gap-3">
+    <!-- Quick Actions -->
+    <div class="hidden sm:flex items-center gap-3">
       <a
         href="/fitur"
-        class="cosmic-badge inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-mono text-xs font-black text-[#00F0FF] hover:text-white hover:bg-[#00F0FF]/20 transition-all duration-300 group"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 border-[#2B2A3D] bg-[#D9F8EA] text-[#2B2A3D] font-extrabold text-xs shadow-[2px_2px_0px_#2B2A3D] hover:bg-[#c3f2df] hover:-translate-y-0.5 active:translate-y-0 transition-all group"
       >
-        <span class="w-2 h-2 rounded-full bg-[#00F0FF] group-hover:bg-white animate-pulse shadow-[0_0_8px_#00F0FF]"></span>
+        <span class="w-2 h-2 rounded-full bg-[#2B2A3D] animate-ping"></span>
         <span>FITUR</span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-0.5 transition-transform">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="group-hover:translate-x-0.5 transition-transform"
+        >
           <polyline points="9 18 15 12 9 6"></polyline>
         </svg>
       </a>
 
       <a
         href="/#contact"
-        class="cosmic-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-mono text-xs font-bold"
+        class="kura-btn"
       >
-        <span class="w-2 h-2 rounded-full bg-[#090A0F] animate-pulse"></span>
-        LET'S TALK
+        <span>LET'S TALK</span>
+        <span class="text-xs">🐾</span>
       </a>
     </div>
 
-    <!-- Mobile Actions -->
-    <div class="md:hidden flex items-center gap-2">
+    <!-- Mobile Menu Toggle Button -->
+    <div class="lg:hidden flex items-center gap-2">
       <a
         href="/fitur"
-        class="cosmic-badge inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-xs font-black text-[#00F0FF] active:scale-95 transition-all"
+        class="sm:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full border-2 border-[#2B2A3D] bg-[#D9F8EA] text-[#2B2A3D] font-extrabold text-xs shadow-[1.5px_1.5px_0px_#2B2A3D]"
       >
-        <span class="w-1.5 h-1.5 rounded-full bg-[#00F0FF] animate-pulse"></span>
         <span>Fitur</span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
       </a>
 
       <button
         id="menu-toggle"
-        class="p-2.5 bg-[#0D111A] border border-[#00F0FF]/35 rounded-xl text-slate-200 hover:text-[#00F0FF] transition-colors"
+        class="p-2.5 bg-[#FFFFFF] border-2 border-[#2B2A3D] rounded-2xl text-[#2B2A3D] shadow-[2.5px_2.5px_0px_#2B2A3D] hover:bg-[#FFE4DC] transition-colors"
         aria-label="Toggle menu"
       >
-        <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          id="icon-menu"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
-        <svg id="icon-close" class="hidden" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          id="icon-close"
+          class="hidden"
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -110,38 +146,37 @@ const navLinks = [
   <!-- Mobile Dropdown Menu -->
   <div
     id="nav-menu"
-    class="hidden md:hidden absolute top-full left-0 right-0 z-50 bg-[#090A0F]/95 backdrop-blur-2xl border-b border-[#00F0FF]/25 shadow-2xl px-6 py-6 flex-col gap-2 transition-all animate-fade-in-up"
+    class="hidden lg:hidden absolute top-full left-0 right-0 z-50 bg-[#FBF6EC] border-b-2 border-[#2B2A3D] shadow-xl px-5 py-5 flex-col gap-2 transition-all"
   >
-    {
-      navLinks.map((link) => (
+    <div class="bg-dots absolute inset-0 pointer-events-none opacity-10"></div>
+    <div class="relative z-10 flex flex-col gap-1.5">
+      {navLinks.map((link) => (
         <a
           href={link.href}
           data-section={link.id}
-          class="nav-link block py-3 px-4 rounded-xl font-mono text-sm font-bold text-slate-200 hover:text-[#00F0FF] hover:bg-[#00F0FF]/10 transition-colors"
+          class="nav-link block py-2.5 px-4 rounded-xl text-sm font-extrabold text-[#2B2A3D] hover:bg-[#FFF0C2] border-2 border-transparent hover:border-[#2B2A3D] transition-all"
         >
           {link.label}
         </a>
-      ))
-    }
-    <a
-      href="/fitur"
-      class="flex items-center justify-between py-3 px-4 rounded-xl font-mono text-sm font-bold text-[#00F0FF] bg-[#0D111A] border border-[#00F0FF]/30 hover:bg-[#00F0FF]/15 transition-colors"
-    >
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-[#00F0FF] animate-pulse shadow-[0_0_8px_#00F0FF]"></span>
-        <span>Fitur Web</span>
-      </div>
-      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </a>
-    <div class="pt-3 mt-2 border-t border-[#00F0FF]/20">
+      ))}
+      <a
+        href="/fitur"
+        class="flex items-center justify-between py-2.5 px-4 rounded-xl text-sm font-extrabold text-[#2B2A3D] bg-[#D9F8EA] border-2 border-[#2B2A3D] shadow-[2px_2px_0px_#2B2A3D] mt-1"
+      >
+        <div class="flex items-center gap-2">
+          <span>🐾</span>
+          <span>Web Fitur Tools</span>
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
       <a
         href="/#contact"
-        class="nav-link cosmic-btn-primary flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-mono text-sm font-bold shadow-lg"
+        class="kura-btn w-full mt-2"
       >
-        <span class="w-2 h-2 rounded-full bg-[#090A0F]"></span>
-        LET'S TALK
+        <span>LET'S TALK</span>
+        <span>🐾</span>
       </a>
     </div>
   </div>
@@ -149,13 +184,13 @@ const navLinks = [
 
 <script>
   function setupNavigation() {
-    const toggle = document.getElementById("menu-toggle");
+    const toggleBtn = document.getElementById("menu-toggle");
     const menu = document.getElementById("nav-menu");
     const iconMenu = document.getElementById("icon-menu");
     const iconClose = document.getElementById("icon-close");
-    const navLinks = document.querySelectorAll<HTMLAnchorElement>(".nav-link");
+    const navLinks = document.querySelectorAll<HTMLElement>(".nav-link");
 
-    toggle?.addEventListener("click", () => {
+    toggleBtn?.addEventListener("click", () => {
       const isOpen = !menu?.classList.contains("hidden");
       menu?.classList.toggle("hidden", isOpen);
       menu?.classList.toggle("flex", !isOpen);
@@ -163,6 +198,7 @@ const navLinks = [
       iconClose?.classList.toggle("hidden", isOpen);
     });
 
+    // Smooth Scroll on anchor click
     navLinks.forEach((link) => {
       link.addEventListener("click", (e) => {
         const href = link.getAttribute("href");
@@ -186,15 +222,6 @@ const navLinks = [
             const elementPosition = targetEl.getBoundingClientRect().top;
             const offsetPosition = elementPosition + window.pageYOffset - navHeight;
 
-            targetEl
-              .querySelectorAll<HTMLElement>(
-                ".service-card, .project-card, .cert-card, .gs-section-header, .gs-contact-card",
-              )
-              .forEach((el) => {
-                el.style.opacity = "1";
-                el.style.transform = "none";
-              });
-
             window.scrollTo({
               top: offsetPosition,
               behavior: "smooth",
@@ -207,7 +234,8 @@ const navLinks = [
       });
     });
 
-    const sections = ["hero", "experience", "services", "projects", "certificates", "contact"];
+    // ScrollSpy active link highlighting
+    const sections = ["hero", "about", "experience", "services", "projects", "certificates", "contact"];
     const sectionEls = sections
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -227,11 +255,9 @@ const navLinks = [
       navLinks.forEach((link) => {
         const sec = link.dataset.section;
         if (sec === currentSectionId) {
-          link.classList.add("text-[#00F0FF]", "bg-[#00F0FF]/15", "border", "border-[#00F0FF]/45", "shadow-[0_0_12px_rgba(0,240,255,0.28)]");
-          link.classList.remove("text-slate-300");
+          link.classList.add("bg-[#FFE4DC]", "border-2", "border-[#2B2A3D]", "shadow-[1.5px_1.5px_0px_#2B2A3D]");
         } else {
-          link.classList.remove("text-[#00F0FF]", "bg-[#00F0FF]/15", "border", "border-[#00F0FF]/45", "shadow-[0_0_12px_rgba(0,240,255,0.28)]");
-          link.classList.add("text-slate-300");
+          link.classList.remove("bg-[#FFE4DC]", "border-2", "border-[#2B2A3D]", "shadow-[1.5px_1.5px_0px_#2B2A3D]");
         }
       });
     }

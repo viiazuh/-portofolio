@@ -1,5 +1,5 @@
 ---
-// ModelViewer.astro — Cute Astronaut Monkey RIDING a White Rocket, Scroll-Driven 3D Flight
+// ModelViewer.astro (Full Optimized Version)
 interface Props {
   modelPath?: string;
   height?: string;
@@ -12,15 +12,35 @@ const { modelPath = "/model.glb", height = "560px" } = Astro.props;
   data-model-path={modelPath}
   style={`height: ${height}`}
 >
-  <!-- Ambient Cosmic Nebula Glow -->
+  <!-- Ambient Atmospheric Glow -->
   <div class="model-aura-glow"></div>
 
   <canvas class="model-canvas"></canvas>
 
+  <!-- Loading state -->
+  <div class="model-loader">
+    <div class="loader-ring"></div>
+    <span class="loader-text">Loading 3D Model...</span>
+  </div>
+
   <!-- Interactive Hint -->
-  <div class="model-hint" id="model-hint-label">
-    <span class="hint-dot"></span>
-    <span>Scroll to fly • Click to spin</span>
+  <div class="model-hint">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      ><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path><path
+        d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v10"></path><path
+        d="M10 10.5a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2V18a6 6 0 0 0 12 0v-5a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2"
+      ></path></svg
+    >
+    Drag to rotate 3D Model
   </div>
 </div>
 
@@ -33,38 +53,48 @@ const { modelPath = "/model.glb", height = "560px" } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: center;
+    /* Isolasi compositing layer — model tidak terganggu overlay CSS */
     isolation: isolate;
     transform: translateZ(0);
+    will-change: transform;
   }
 
   .model-aura-glow {
     position: absolute;
-    width: 380px;
-    height: 380px;
+    width: 300px;
+    height: 300px;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     background: radial-gradient(
       circle,
-      rgba(0, 240, 255, 0.2) 0%,
-      rgba(56, 189, 248, 0.12) 40%,
-      rgba(255, 255, 255, 0.04) 60%,
-      transparent 75%
+      rgba(147, 51, 234, 0.2) 0%,
+      rgba(59, 130, 246, 0.12) 45%,
+      transparent 70%
     );
-    filter: blur(48px);
+    filter: blur(30px);
     border-radius: 50%;
     pointer-events: none;
     z-index: 0;
-    animation: cosmic-aura 8s ease-in-out infinite alternate;
   }
 
-  @keyframes cosmic-aura {
+  /* Efek aura yang lebih kompleks hanya diaktifkan pada desktop */
+  @media (min-width: 768px) {
+    .model-aura-glow {
+      width: 380px;
+      height: 380px;
+      filter: blur(50px);
+      animation: aura-pulse 6s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes aura-pulse {
     0% {
-      transform: translate(-50%, -50%) scale(0.88);
-      opacity: 0.55;
+      transform: translate(-50%, -50%) scale(0.92);
+      opacity: 0.7;
     }
     100% {
-      transform: translate(-50%, -50%) scale(1.18);
+      transform: translate(-50%, -50%) scale(1.12);
       opacity: 1;
     }
   }
@@ -75,705 +105,353 @@ const { modelPath = "/model.glb", height = "560px" } = Astro.props;
     display: block;
     width: 100%;
     height: 100%;
-    touch-action: pan-y;
-    cursor: pointer;
+    touch-action: none;
+    cursor: grab;
   }
 
   .model-canvas:active {
     cursor: grabbing;
   }
 
+  .model-loader {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: transparent;
+    transition: opacity 0.5s ease;
+    z-index: 10;
+  }
+
+  .model-loader.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .loader-ring {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(147, 51, 234, 0.18);
+    border-top-color: #9333ea;
+    border-right-color: #f59e0b;
+    border-radius: 50%;
+    animation: spin 0.85s linear infinite;
+  }
+
+  .loader-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.04em;
+  }
+
   .model-hint {
     position: absolute;
-    bottom: 10px;
+    bottom: 8px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-family: monospace;
+    gap: 6px;
     font-size: 11px;
-    font-weight: 700;
-    color: rgba(243, 244, 246, 0.92);
-    background: rgba(9, 10, 15, 0.78);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    padding: 6px 18px;
+    font-weight: 600;
+    color: rgba(100, 116, 139, 0.8);
+    background: rgba(255, 255, 255, 0.85);
+    padding: 6px 14px;
     border-radius: 9999px;
-    border: 1px solid rgba(0, 240, 255, 0.35);
-    box-shadow:
-      0 4px 20px rgba(0, 0, 0, 0.45),
-      0 0 14px rgba(0, 240, 255, 0.16);
-    letter-spacing: 0.05em;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    letter-spacing: 0.02em;
     white-space: nowrap;
     pointer-events: none;
+    transition: opacity 0.5s ease;
     z-index: 5;
   }
 
-  .hint-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #00F0FF;
-    box-shadow: 0 0 8px #00F0FF;
-    animation: hpulse 1.8s infinite;
+  @media (min-width: 768px) {
+    .model-hint {
+      backdrop-filter: blur(8px);
+    }
   }
 
-  @keyframes hpulse {
-    0%,
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.4;
-      transform: scale(0.75);
+  .model-hint.fade-out {
+    opacity: 0;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
     }
   }
 </style>
 
 <script>
   import * as THREE from "three";
+  import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+  import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
-  /* ─────────────────────────────────────────────────────────────────────────
-   *  HELPER: build a smooth tube tail from an array of points
-   * ───────────────────────────────────────────────────────────────────────── */
-  function makeTail(
-    points: THREE.Vector3[],
-    radius: number,
-    mat: THREE.Material,
-  ) {
-    const curve = new THREE.CatmullRomCurve3(points);
-    const geo = new THREE.TubeGeometry(curve, 14, radius, 8, false);
-    return new THREE.Mesh(geo, mat);
-  }
-
-  function initRocketScene() {
+  function initAllViewers() {
     const containers = document.querySelectorAll(".model-container");
 
     containers.forEach((container) => {
       if (!(container instanceof HTMLElement)) return;
-      if ((container as any)._sceneActive) return;
-      (container as any)._sceneActive = true;
+      if (container.dataset.initialized === "true") return;
+      if (container.clientWidth === 0 || container.clientHeight === 0) return;
+
+      container.dataset.initialized = "true";
 
       const canvas = container.querySelector(".model-canvas");
-      if (!(canvas instanceof HTMLCanvasElement)) return;
+      const loader = container.querySelector(".model-loader");
+      const hint = container.querySelector(".model-hint");
 
+      if (!canvas || !(canvas instanceof HTMLCanvasElement)) return;
+      const modelPath = container.dataset.modelPath || "/model.glb";
+      const txt = loader?.querySelector(".loader-text");
+
+      // Deteksi Tipe Perangkat
       const isMobile = window.innerWidth < 768;
 
-      /* ── Renderer ─────────────────────────────────────────────────────── */
+      // ── Renderer Optimization ──────────────────────────────────────────────
       const renderer = new THREE.WebGLRenderer({
         canvas,
+        antialias: !isMobile, // Matikan antialias di HP
         alpha: true,
-        antialias: !isMobile,
+        powerPreference: "high-performance",
       });
+
+      // Batasi DPR max 1.2 di mobile, max 1.5 di desktop
       renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, isMobile ? 1.5 : 2),
+        Math.min(window.devicePixelRatio, isMobile ? 1.2 : 1.5),
       );
-      renderer.setSize(container.clientWidth, container.clientHeight);
+
+      // Shadow Map dimatikan total di mobile
+      renderer.shadowMap.enabled = !isMobile;
+      if (!isMobile) {
+        renderer.shadowMap.type = THREE.PCFShadowMap;
+      }
+
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.3;
+      renderer.toneMappingExposure = 1.25;
+      renderer.setClearColor(0x000000, 0);
 
+      // ── Scene & Camera ─────────────────────────────────────────────────────
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(
-        40,
-        container.clientWidth / container.clientHeight,
-        0.1,
-        120,
-      );
-      camera.position.set(0, 0.6, 7.2);
+      const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+      camera.position.set(0, 0.4, 3.2);
 
-      /* ── Lighting ──────────────────────────────────────────────────────── */
-      scene.add(new THREE.AmbientLight(0xd8b4fe, 1.0));
+      function resize() {
+        const w = container.clientWidth || 320;
+        const h = container.clientHeight || 520;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
 
-      const sun = new THREE.DirectionalLight(0xffffff, 2.8);
-      sun.position.set(5, 6, 4);
-      scene.add(sun);
+      // ── Lighting Optimization ──────────────────────────────────────────────
+      scene.add(new THREE.AmbientLight(0xffffff, 1.2));
 
-      const cyanRim = new THREE.DirectionalLight(0x06b6d4, 2.2);
-      cyanRim.position.set(-5, 2, -2);
-      scene.add(cyanRim);
+      const keyLight = new THREE.DirectionalLight(0xfff6ea, 2.2);
+      keyLight.position.set(2.5, 3.5, 3);
+      if (!isMobile) keyLight.castShadow = true;
+      scene.add(keyLight);
 
-      const purpleRim = new THREE.DirectionalLight(0xa855f7, 2.4);
-      purpleRim.position.set(0, -4, -3);
-      scene.add(purpleRim);
+      const fillLight = new THREE.DirectionalLight(0x93c5fd, 1.0);
+      fillLight.position.set(-2.5, 1.8, 1.5);
+      scene.add(fillLight);
 
-      /* ── Materials ─────────────────────────────────────────────────────── */
-      const rocketMat = new THREE.MeshStandardMaterial({
-        color: 0xf1f5f9,
-        roughness: 0.18,
-        metalness: 0.65,
-        envMapIntensity: 1.1,
+      // Hanya tambahkan Rim Light tambahan pada Desktop
+      if (!isMobile) {
+        const purpleRim = new THREE.DirectionalLight(0xa855f7, 1.5);
+        purpleRim.position.set(-3, 3, -2.5);
+        scene.add(purpleRim);
+      }
+
+      // ── OrbitControls ──────────────────────────────────────────────────────
+      const controls = new OrbitControls(camera, canvas);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.minDistance = 1.5;
+      controls.maxDistance = 5.5;
+      controls.maxPolarAngle = Math.PI * 0.75;
+      controls.minPolarAngle = Math.PI * 0.25;
+      controls.enablePan = false;
+      controls.enableZoom = false;
+
+      let userInteracting = false;
+      canvas.addEventListener("pointerdown", () => {
+        userInteracting = true;
       });
-      const finMat = new THREE.MeshStandardMaterial({
-        color: 0x7c3aed,
-        roughness: 0.22,
-        metalness: 0.78,
-      });
-      const nozzleMat = new THREE.MeshStandardMaterial({
-        color: 0x1e1b4b,
-        roughness: 0.28,
-        metalness: 0.88,
-      });
-      const cyanGlow = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-      const purpleGlow = new THREE.MeshBasicMaterial({ color: 0xc084fc });
-      const goldMat = new THREE.MeshStandardMaterial({
-        color: 0xf59e0b,
-        roughness: 0.18,
-        metalness: 0.9,
-      });
-      const flameMat = new THREE.MeshBasicMaterial({
-        color: 0x38bdf8,
-        transparent: true,
-        opacity: 0.9,
-      });
-      const innerFlameMat = new THREE.MeshBasicMaterial({
-        color: 0xfef08a,
-        transparent: true,
-        opacity: 0.98,
+      window.addEventListener("pointerup", () => {
+        setTimeout(() => {
+          userInteracting = false;
+        }, 800);
       });
 
-      // Monkey materials
-      const furMat = new THREE.MeshStandardMaterial({
-        color: 0x7c4a1e,
-        roughness: 0.82,
-        metalness: 0.05,
-      });
-      const faceMat = new THREE.MeshStandardMaterial({
-        color: 0xf5c8a0,
-        roughness: 0.65,
-      });
-      const noseMat = new THREE.MeshStandardMaterial({
-        color: 0x3d1f0a,
-        roughness: 0.9,
-      });
-      const eyeMat = new THREE.MeshStandardMaterial({
-        color: 0x060606,
-        roughness: 0.1,
-        metalness: 0.9,
-      });
-      const eyeShine = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      const suitMat = new THREE.MeshStandardMaterial({
-        color: 0xf8fafc,
-        roughness: 0.32,
-        metalness: 0.28,
-      });
-      const helmetMat = new THREE.MeshPhysicalMaterial({
-        color: 0xbfdbfe,
-        transmission: 0.88,
-        opacity: 0.38,
-        transparent: true,
-        roughness: 0.04,
-        ior: 1.45,
-        reflectivity: 0.9,
-        clearcoat: 1.0,
-        clearcoatRoughness: 0.04,
-      });
-
-      /* ── Master Group ─────────────────────────────────────────────────── */
-      const rocketGroup = new THREE.Group();
-      scene.add(rocketGroup);
-
-      // ── 1. ROCKET BODY ──────────────────────────────────────────────────
-      const rocketPivot = new THREE.Group();
-      // Rotate so rocket points left-to-right (horizontal, tilted upward ~35°)
-      rocketPivot.rotation.z = Math.PI / 2; // lay it on its side
-      rocketPivot.rotation.x = -0.55; // nose tilted up
-      rocketGroup.add(rocketPivot);
-
-      // Main fuselage — long cylinder, nose end is +Y
-      const fuselage = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.52, 0.42, 3.6, 32),
-        rocketMat,
-      );
-      rocketPivot.add(fuselage);
-
-      // Nose cone
-      const noseCone = new THREE.Mesh(
-        new THREE.ConeGeometry(0.52, 1.1, 32),
-        rocketMat,
-      );
-      noseCone.position.y = 2.35;
-      rocketPivot.add(noseCone);
-
-      // Nose tip glow
-      const noseTip = new THREE.Mesh(
-        new THREE.SphereGeometry(0.08, 12, 12),
-        cyanGlow,
-      );
-      noseTip.position.y = 2.9;
-      rocketPivot.add(noseTip);
-
-      // Cyan neon stripe ring
-      const stripe1 = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.535, 0.535, 0.09, 32),
-        cyanGlow,
-      );
-      stripe1.position.y = 0.4;
-      rocketPivot.add(stripe1);
-
-      // Purple neon stripe ring
-      const stripe2 = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.49, 0.49, 0.09, 32),
-        purpleGlow,
-      );
-      stripe2.position.y = -0.5;
-      rocketPivot.add(stripe2);
-
-      // Porthole window
-      const portholeRim = new THREE.Mesh(
-        new THREE.TorusGeometry(0.17, 0.038, 12, 24),
-        goldMat,
-      );
-      portholeRim.rotation.x = Math.PI / 2;
-      portholeRim.position.set(0.54, -0.3, 0);
-      rocketPivot.add(portholeRim);
-
-      const portholeGlass = new THREE.Mesh(
-        new THREE.CircleGeometry(0.15, 24),
-        cyanGlow,
-      );
-      portholeGlass.rotation.x = Math.PI / 2;
-      portholeGlass.position.set(0.545, -0.3, 0);
-      rocketPivot.add(portholeGlass);
-
-      // Three swept fins at tail
-      const wingShape = new THREE.Shape();
-      wingShape.moveTo(0, 0);
-      wingShape.lineTo(0.7, -0.5);
-      wingShape.lineTo(0.62, -1.05);
-      wingShape.lineTo(0, -0.85);
-      wingShape.closePath();
-
-      const finGeo = new THREE.ExtrudeGeometry(wingShape, {
-        depth: 0.055,
-        bevelEnabled: true,
-        bevelSegments: 2,
-        steps: 1,
-        bevelSize: 0.018,
-        bevelThickness: 0.018,
-      });
-
-      // Left fin
-      const fin1 = new THREE.Mesh(finGeo, finMat);
-      fin1.position.set(-0.42, -1.65, 0);
-      fin1.rotation.y = Math.PI;
-      rocketPivot.add(fin1);
-
-      // Right fin
-      const fin2 = new THREE.Mesh(finGeo, finMat);
-      fin2.position.set(0.42, -1.65, 0);
-      rocketPivot.add(fin2);
-
-      // Back fin
-      const fin3 = new THREE.Mesh(finGeo, finMat);
-      fin3.position.set(0, -1.65, -0.42);
-      fin3.rotation.y = -Math.PI / 2;
-      rocketPivot.add(fin3);
-
-      // Nozzle
-      const nozzle = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.32, 0.46, 0.5, 28),
-        nozzleMat,
-      );
-      nozzle.position.y = -2.1;
-      rocketPivot.add(nozzle);
-
-      // Outer flame
-      const flame = new THREE.Mesh(
-        new THREE.ConeGeometry(0.44, 1.5, 24),
-        flameMat,
-      );
-      flame.rotation.x = Math.PI;
-      flame.position.y = -2.9;
-      rocketPivot.add(flame);
-
-      // Inner flame
-      const innerFlame = new THREE.Mesh(
-        new THREE.ConeGeometry(0.22, 1.1, 18),
-        innerFlameMat,
-      );
-      innerFlame.rotation.x = Math.PI;
-      innerFlame.position.y = -2.65;
-      rocketPivot.add(innerFlame);
-
-      // Small side booster flames
-      const boostL = new THREE.Mesh(
-        new THREE.ConeGeometry(0.1, 0.5, 12),
-        flameMat,
-      );
-      boostL.rotation.x = Math.PI;
-      boostL.position.set(-0.38, -2.5, 0);
-      rocketPivot.add(boostL);
-
-      const boostR = new THREE.Mesh(
-        new THREE.ConeGeometry(0.1, 0.5, 12),
-        flameMat,
-      );
-      boostR.rotation.x = Math.PI;
-      boostR.position.set(0.38, -2.5, 0);
-      rocketPivot.add(boostR);
-
-      // ── 2. ASTRONAUT MONKEY — sitting on TOP of fuselage ───────────────
-      const monkeyGroup = new THREE.Group();
-      // Position monkey straddling the rocket: on top (positive X in pivot space because pivot is rotated)
-      // We parent monkey to rocketPivot so it stays on rocket when rocket rotates
-      monkeyGroup.scale.setScalar(0.6);
-      monkeyGroup.position.set(0.78, 0.9, 0); // sit on top of fuselage, slightly toward nose
-      monkeyGroup.rotation.z = -Math.PI / 2; // upright relative to world
-      rocketPivot.add(monkeyGroup);
-
-      // — Head —
-      const head = new THREE.Mesh(
-        new THREE.SphereGeometry(0.5, 28, 28),
-        furMat,
-      );
-      monkeyGroup.add(head);
-
-      // Snout
-      const snout = new THREE.Mesh(
-        new THREE.SphereGeometry(0.3, 22, 22),
-        faceMat,
-      );
-      snout.scale.set(1.1, 0.78, 0.9);
-      snout.position.set(0, -0.08, 0.3);
-      monkeyGroup.add(snout);
-
-      // Nose
-      const nose = new THREE.Mesh(
-        new THREE.SphereGeometry(0.055, 12, 12),
-        noseMat,
-      );
-      nose.position.set(0, -0.0, 0.56);
-      monkeyGroup.add(nose);
-
-      // Eyes
-      ([-0.17, 0.17] as number[]).forEach((x) => {
-        const eye = new THREE.Mesh(
-          new THREE.SphereGeometry(0.08, 16, 16),
-          eyeMat,
-        );
-        eye.position.set(x, 0.08, 0.44);
-        monkeyGroup.add(eye);
-
-        const shine = new THREE.Mesh(
-          new THREE.SphereGeometry(0.025, 8, 8),
-          eyeShine,
-        );
-        shine.position.set(x + 0.02, 0.1, 0.52);
-        monkeyGroup.add(shine);
-      });
-
-      // Ears
-      ([-0.49, 0.49] as number[]).forEach((x) => {
-        const ear = new THREE.Mesh(
-          new THREE.SphereGeometry(0.19, 16, 16),
-          furMat,
-        );
-        ear.scale.set(0.32, 0.9, 0.9);
-        ear.position.set(x, 0.04, 0);
-        monkeyGroup.add(ear);
-
-        const innerEar = new THREE.Mesh(
-          new THREE.SphereGeometry(0.11, 12, 12),
-          faceMat,
-        );
-        innerEar.scale.set(0.25, 0.65, 0.65);
-        innerEar.position.set(x > 0 ? x - 0.02 : x + 0.02, 0.04, 0.03);
-        monkeyGroup.add(innerEar);
-      });
-
-      // Helmet dome (glass)
-      const helmet = new THREE.Mesh(
-        new THREE.SphereGeometry(0.6, 32, 32, 0, Math.PI * 2, 0, Math.PI * 0.6),
-        helmetMat,
-      );
-      helmet.position.y = 0.0;
-      monkeyGroup.add(helmet);
-
-      // Helmet gold ring collar
-      const helmetRing = new THREE.Mesh(
-        new THREE.TorusGeometry(0.58, 0.055, 14, 32),
-        goldMat,
-      );
-      helmetRing.rotation.x = Math.PI / 2;
-      helmetRing.position.y = 0.0;
-      monkeyGroup.add(helmetRing);
-
-      // Torso (spacesuit)
-      const torso = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.38, 0.33, 0.6, 22),
-        suitMat,
-      );
-      torso.position.set(0, -0.6, 0);
-      monkeyGroup.add(torso);
-
-      // Chest badge (decorative panel)
-      const chest = new THREE.Mesh(
-        new THREE.BoxGeometry(0.22, 0.14, 0.06),
-        cyanGlow,
-      );
-      chest.position.set(0, -0.52, 0.34);
-      monkeyGroup.add(chest);
-
-      // — Left Arm raised WAVING —
-      const leftArmGroup = new THREE.Group();
-      leftArmGroup.position.set(-0.42, -0.42, 0);
-      const leftUpperArm = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.1, 0.09, 0.42, 14),
-        suitMat,
-      );
-      leftUpperArm.position.set(-0.14, 0.26, 0);
-      leftUpperArm.rotation.z = 0.85;
-      leftArmGroup.add(leftUpperArm);
-
-      const leftForeArm = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.09, 0.08, 0.36, 14),
-        suitMat,
-      );
-      leftForeArm.position.set(-0.3, 0.52, 0);
-      leftForeArm.rotation.z = 0.5;
-      leftArmGroup.add(leftForeArm);
-
-      const leftGlove = new THREE.Mesh(
-        new THREE.SphereGeometry(0.11, 14, 14),
-        goldMat,
-      );
-      leftGlove.position.set(-0.42, 0.68, 0);
-      leftArmGroup.add(leftGlove);
-      monkeyGroup.add(leftArmGroup);
-
-      // — Right Arm gripping rocket —
-      const rightArmGroup = new THREE.Group();
-      rightArmGroup.position.set(0.38, -0.42, 0);
-      const rightUpperArm = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.1, 0.09, 0.4, 14),
-        suitMat,
-      );
-      rightUpperArm.position.set(0.1, -0.08, 0.14);
-      rightUpperArm.rotation.z = -0.4;
-      rightUpperArm.rotation.x = 0.5;
-      rightArmGroup.add(rightUpperArm);
-
-      const rightGlove = new THREE.Mesh(
-        new THREE.SphereGeometry(0.11, 14, 14),
-        goldMat,
-      );
-      rightGlove.position.set(0.18, -0.24, 0.3);
-      rightArmGroup.add(rightGlove);
-      monkeyGroup.add(rightArmGroup);
-
-      // — Legs straddling the rocket —
-      ([-0.3, 0.3] as number[]).forEach((z, i) => {
-        const thigh = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.11, 0.1, 0.42, 14),
-          suitMat,
-        );
-        thigh.position.set(0, -1.0, z);
-        thigh.rotation.x = i === 0 ? 0.6 : -0.6; // straddle angle
-        monkeyGroup.add(thigh);
-
-        const shin = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.1, 0.09, 0.35, 14),
-          suitMat,
-        );
-        shin.position.set(0, -1.28, z * 1.4);
-        shin.rotation.x = i === 0 ? 0.9 : -0.9;
-        monkeyGroup.add(shin);
-
-        const boot = new THREE.Mesh(
-          new THREE.SphereGeometry(0.12, 14, 14),
-          goldMat,
-        );
-        boot.position.set(0, -1.42, z * 1.7);
-        monkeyGroup.add(boot);
-      });
-
-      // — Curly tail —
-      const tailMat = new THREE.MeshStandardMaterial({
-        color: 0x7c4a1e,
-        roughness: 0.8,
-        metalness: 0.05,
-      });
-      const tailPts = [
-        new THREE.Vector3(0, -0.9, -0.3),
-        new THREE.Vector3(-0.3, -1.1, -0.6),
-        new THREE.Vector3(-0.6, -0.8, -0.7),
-        new THREE.Vector3(-0.8, -0.4, -0.5),
-        new THREE.Vector3(-0.7, 0.0, -0.2),
-        new THREE.Vector3(-0.5, 0.3, 0.1),
-      ];
-      const tail = makeTail(tailPts, 0.065, tailMat);
-      monkeyGroup.add(tail);
-
-      // ── 3. ORBITING MINI PLANETS ───────────────────────────────────────
-      const saturnOrbit = new THREE.Group();
-      const saturnPlanet = new THREE.Mesh(
-        new THREE.SphereGeometry(0.36, 24, 24),
-        new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5 }),
-      );
-      const ring = new THREE.Mesh(
-        new THREE.RingGeometry(0.48, 0.78, 32),
-        new THREE.MeshBasicMaterial({
-          color: 0xfde047,
-          side: THREE.DoubleSide,
-          transparent: true,
-          opacity: 0.7,
-        }),
-      );
-      ring.rotation.x = Math.PI / 2.4;
-      saturnPlanet.add(ring);
-      saturnPlanet.position.set(2.6, 0.9, -0.5);
-      saturnOrbit.add(saturnPlanet);
-      scene.add(saturnOrbit);
-
-      const cyanOrbit = new THREE.Group();
-      const cyanPlanet = new THREE.Mesh(
-        new THREE.SphereGeometry(0.22, 22, 22),
-        new THREE.MeshStandardMaterial({
-          color: 0x06b6d4,
-          roughness: 0.28,
-          metalness: 0.4,
-          emissive: 0x0891b2,
-          emissiveIntensity: 0.3,
-        }),
-      );
-      cyanPlanet.position.set(-2.3, -0.6, 0.5);
-      cyanOrbit.add(cyanPlanet);
-      scene.add(cyanOrbit);
-
-      const moonOrbit = new THREE.Group();
-      const moon = new THREE.Mesh(
-        new THREE.SphereGeometry(0.11, 16, 16),
-        new THREE.MeshStandardMaterial({ color: 0xc084fc, roughness: 0.7 }),
-      );
-      moon.position.set(1.5, -1.3, 0.9);
-      moonOrbit.add(moon);
-      scene.add(moonOrbit);
-
-      // ── Scroll-Driven State ────────────────────────────────────────────
-      let scrollProgress = 0;
-      window.addEventListener(
-        "scroll",
-        () => {
-          const total =
-            document.documentElement.scrollHeight - window.innerHeight;
-          if (total > 0) scrollProgress = window.scrollY / total;
-        },
-        { passive: true },
-      );
-
-      // Mouse parallax (desktop)
+      // ── Mouse Tracking (Hanya Desktop) ─────────────────────────────────────
       let mouseX = 0,
         mouseY = 0;
+      let targetRotX = 0,
+        targetRotY = 0;
+      let modelGroup: THREE.Group | null = null;
+      let baseModelY = 0;
+      let baseScale = 1;
+
       if (!isMobile) {
-        window.addEventListener(
-          "mousemove",
-          (e) => {
-            mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-            mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-          },
-          { passive: true },
-        );
+        window.addEventListener("mousemove", (e) => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
       }
 
-      // Click to barrel spin
-      let spinVel = 0;
-      canvas.addEventListener("click", () => {
-        spinVel = 0.3;
-      });
+      // ── Load GLB ───────────────────────────────────────────────────────────
+      const gltfLoader = new GLTFLoader();
+      let mixer: THREE.AnimationMixer | null = null;
 
-      // ── Resize ────────────────────────────────────────────────────────
-      function onResize() {
-        camera.aspect = container.clientWidth / container.clientHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(container.clientWidth, container.clientHeight);
-      }
-      window.addEventListener("resize", onResize);
+      gltfLoader.load(
+        modelPath,
+        (gltf) => {
+          const model = gltf.scene;
 
-      // ── Visibility pause ──────────────────────────────────────────────
+          const box = new THREE.Box3().setFromObject(model);
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+
+          const targetH = 2.4;
+          baseScale = size.y > 0 ? targetH / size.y : 1;
+          model.scale.setScalar(baseScale);
+
+          box.setFromObject(model);
+          box.getCenter(center);
+          model.position.x = -center.x;
+          model.position.z = -center.z;
+          model.position.y = -center.y - size.y * baseScale * 0.16;
+          baseModelY = model.position.y;
+
+          if (!isMobile) {
+            model.traverse((child) => {
+              if ((child as THREE.Mesh).isMesh) {
+                child.castShadow = true;
+                child.receiveShadow = true;
+              }
+            });
+          }
+
+          modelGroup = new THREE.Group();
+          modelGroup.add(model);
+          scene.add(modelGroup);
+
+          camera.position.set(0, 0.35, 3.1);
+          controls.target.set(0, 0.1, 0);
+          controls.update();
+
+          if (gltf.animations && gltf.animations.length > 0) {
+            mixer = new THREE.AnimationMixer(model);
+            gltf.animations.forEach((clip) => mixer?.clipAction(clip).play());
+          }
+
+          if (loader) {
+            loader.classList.add("hidden");
+            setTimeout(() => {
+              loader.style.display = "none";
+            }, 600);
+          }
+
+          if (hint) {
+            setTimeout(() => hint.classList.add("fade-out"), 5000);
+          }
+        },
+        (progress) => {
+          if (txt) {
+            if (progress.total > 0) {
+              const pct = Math.round((progress.loaded / progress.total) * 100);
+              txt.textContent = `Loading 3D Model... ${pct}%`;
+            } else {
+              const mb = (progress.loaded / (1024 * 1024)).toFixed(1);
+              txt.textContent = `Loading 3D Model... ${mb}MB`;
+            }
+          }
+        },
+        (err) => {
+          console.error("GLB load error:", err);
+          if (txt) txt.textContent = "Gagal memuat model 3D";
+        },
+      );
+
+      // ── Resize Observer ────────────────────────────────────────────────────
+      resize();
+      const ro = new ResizeObserver(resize);
+      ro.observe(container);
+
+      // ── Intersection Observer (Paus Render jika tidak terlihat di layar) ──
       let isVisible = true;
-      new IntersectionObserver(
-        (entries) =>
-          entries.forEach((e) => {
-            isVisible = e.isIntersecting;
-          }),
-        { threshold: 0.05 },
-      ).observe(container);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isVisible = entry.isIntersecting;
+          });
+        },
+        { threshold: 0.1 },
+      );
+      observer.observe(container);
 
-      // ── Animate ───────────────────────────────────────────────────────
+      // ── FPS Capping & Render Loop ──────────────────────────────────────────
+      const targetFPS = isMobile ? 30 : 60; // Kunci ke 30 FPS di Mobile
+      const fpsInterval = 1000 / targetFPS;
+      let then = performance.now();
       let prevTime = performance.now();
 
-      function animate() {
+      function animate(currentTime: number) {
         requestAnimationFrame(animate);
+
+        // 1. Jangan jalankan render jika kanvas di luar viewport HP
         if (!isVisible) return;
 
-        const now = performance.now();
-        const delta = (now - prevTime) * 0.001; // unused but kept for future
-        prevTime = now;
-        const t = now * 0.001;
+        // 2. Batasi FPS khusus di mobile agar GPU dingin
+        const elapsed = currentTime - then;
+        if (elapsed < fpsInterval) return;
+        then = currentTime - (elapsed % fpsInterval);
 
-        // --- Flame pulse (more intense = faster scroll) ---
-        const boost = 1 + scrollProgress * 1.8;
-        const fp = 1 + Math.sin(t * 28) * 0.2 * boost;
-        flame.scale.set(fp, (1 + Math.cos(t * 32) * 0.28) * boost, fp);
-        innerFlame.scale.set(
-          fp * 0.8,
-          (1 + Math.sin(t * 34) * 0.32) * boost,
-          fp * 0.8,
-        );
-        boostL.scale.set(fp * 0.7, fp * 0.7 * boost, fp * 0.7);
-        boostR.scale.set(fp * 0.7, fp * 0.7 * boost, fp * 0.7);
+        const delta = (currentTime - prevTime) * 0.001;
+        prevTime = currentTime;
 
-        // --- Hover float + engine vibration ---
-        const floatY = Math.sin(t * 2.0) * 0.12;
-        const vibrate = (Math.random() - 0.5) * 0.014 * boost;
-        rocketGroup.position.y = floatY + vibrate;
+        if (mixer) mixer.update(delta);
 
-        // --- Monkey waving arm ---
-        leftArmGroup.rotation.z = Math.sin(t * 3.8) * 0.3;
+        if (modelGroup) {
+          // Animasi melayang & kalkulasi gerak mouse hanya dijalankan pada Desktop
+          if (!isMobile) {
+            const floatOffset = Math.sin(currentTime * 0.001 * 1.6) * 0.045;
+            const breathScale = 1 + Math.sin(currentTime * 0.001 * 1.2) * 0.006;
+            modelGroup.position.y = baseModelY + floatOffset;
+            modelGroup.scale.set(
+              baseScale * breathScale,
+              baseScale * breathScale,
+              baseScale * breathScale,
+            );
 
-        // --- SCROLL-DRIVEN 3D FLIGHT MANEUVERS ---
-        if (spinVel > 0.0012) {
-          rocketGroup.rotation.y += spinVel;
-          spinVel *= 0.93;
-        } else {
-          // Banking: rock Z like tilting wings as scroll changes
-          const bankZ = Math.sin(scrollProgress * Math.PI * 3.5) * 0.5;
-          // Pitching: nose up / down
-          const pitchX = Math.cos(scrollProgress * Math.PI * 2.5) * 0.38;
-          // Yaw: full Y-axis journey rotation (1.5× full spin total)
-          const yawY = scrollProgress * Math.PI * 1.5;
-
-          // Blend mouse parallax on desktop
-          const targetY = mouseX * 0.38 + yawY;
-          const targetX = mouseY * -0.22 + pitchX;
-          const targetZ = bankZ;
-
-          // Smooth lerp toward targets
-          rocketGroup.rotation.y += (targetY - rocketGroup.rotation.y) * 0.055;
-          rocketGroup.rotation.x += (targetX - rocketGroup.rotation.x) * 0.055;
-          rocketGroup.rotation.z += (targetZ - rocketGroup.rotation.z) * 0.055;
+            if (!userInteracting) {
+              targetRotY = mouseX * 0.45;
+              targetRotX = mouseY * -0.22;
+              modelGroup.rotation.y +=
+                (targetRotY - modelGroup.rotation.y) * 0.055;
+              modelGroup.rotation.x +=
+                (targetRotX - modelGroup.rotation.x) * 0.055;
+            }
+          }
         }
 
-        // --- Orbiting planets ---
-        saturnOrbit.rotation.y += 0.007;
-        saturnPlanet.rotation.y += 0.014;
-        cyanOrbit.rotation.y -= 0.011;
-        cyanPlanet.rotation.y += 0.019;
-        moonOrbit.rotation.y += 0.016;
-
+        controls.update();
         renderer.render(scene, camera);
       }
 
-      animate();
+      requestAnimationFrame(animate);
     });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initRocketScene);
-  } else {
-    initRocketScene();
-  }
-  document.addEventListener("astro:page-load", initRocketScene);
+  window.addEventListener("DOMContentLoaded", initAllViewers);
+  window.addEventListener("resize", initAllViewers);
+  document.addEventListener("astro:page-load", initAllViewers);
+  initAllViewers();
 </script>
