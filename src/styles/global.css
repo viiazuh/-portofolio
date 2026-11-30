@@ -216,56 +216,56 @@ html.lenis body {
   top: 0;
   left: 0;
   height: 3px;
-  background: linear-gradient(90deg, #a855f7, #38bdf8, #f59e0b);
+  background: linear-gradient(90deg, #00F0FF, #FFFFFF, #0EA5E9);
   transform-origin: left;
   transform: scaleX(0);
   z-index: 9998;
   pointer-events: none;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.8);
 }
 
 /* =============================================
-   DEEP SPACE NEUMORPHISM & SPLINE-STYLE CARDS
+   DARK OPTICAL HUD THEME & GLASSMORPHISM
    ============================================= */
 
 :root {
-  --space-bg: #070714;
-  --space-surface: rgba(14, 12, 36, 0.78);
-  --space-border: rgba(168, 85, 247, 0.25);
-  --space-cyan: #38bdf8;
-  --space-purple: #a855f7;
+  --space-bg: #090A0F;
+  --space-surface: rgba(13, 17, 26, 0.82);
+  --space-border: rgba(0, 240, 255, 0.24);
+  --space-cyan: #00F0FF;
+  --space-white: #F3F4F6;
 }
 
 body {
-  background-color: #070714;
-  color: #f1f5f9;
+  background-color: #090A0F;
+  color: #F3F4F6;
 }
 
-/* Cosmic Glass + Space Neumorphism Card */
+/* Optical HUD Glass + Neumorphic Depth Card */
 .cosmic-card {
   position: relative;
-  background: linear-gradient(145deg, rgba(20, 16, 48, 0.78), rgba(10, 9, 26, 0.88));
+  background: linear-gradient(145deg, rgba(16, 20, 30, 0.86), rgba(9, 10, 15, 0.94));
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(168, 85, 247, 0.25);
+  border: 1px solid rgba(0, 240, 255, 0.2);
   box-shadow:
-    10px 10px 28px rgba(2, 2, 10, 0.75),
-    -4px -4px 16px rgba(139, 92, 246, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    10px 10px 28px rgba(0, 0, 0, 0.78),
+    -4px -4px 16px rgba(0, 240, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.35s ease,
               box-shadow 0.35s ease;
   transform-style: preserve-3d;
 }
 
-/* Animated neon rim highlight on hover */
+/* Animated Optical HUD Rim on Hover */
 .cosmic-card::before {
   content: '';
   position: absolute;
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.5), rgba(168, 85, 247, 0.5), rgba(245, 158, 11, 0.35));
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.7), rgba(255, 255, 255, 0.35), rgba(14, 165, 233, 0.5));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -275,10 +275,10 @@ body {
 }
 
 .cosmic-card:hover {
-  border-color: rgba(56, 189, 248, 0.5);
+  border-color: rgba(0, 240, 255, 0.55);
   box-shadow:
-    0 20px 45px rgba(168, 85, 247, 0.25),
-    0 0 28px rgba(56, 189, 248, 0.18),
+    0 20px 45px rgba(0, 240, 255, 0.16),
+    0 0 28px rgba(0, 240, 255, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.16);
   transform: translateY(-4px);
 }
@@ -287,43 +287,44 @@ body {
   opacity: 1;
 }
 
-/* Spline-style pill badge */
+/* Optical HUD Pill Badge */
 .cosmic-badge {
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(56, 189, 248, 0.12));
-  border: 1px solid rgba(168, 85, 247, 0.4);
-  color: #e9d5ff;
-  box-shadow: 0 0 16px rgba(168, 85, 247, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.12), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(0, 240, 255, 0.38);
+  color: #00F0FF;
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
 }
 
-/* Primary Neon CTA */
+/* Primary Optical HUD Cyan CTA */
 .cosmic-btn-primary {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #06b6d4 100%);
+  background: linear-gradient(135deg, #00F0FF 0%, #38BDF8 50%, #0EA5E9 100%);
   background-size: 200% 200%;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #090A0F;
+  font-weight: 800;
+  border: 1px solid rgba(255, 255, 255, 0.45);
   box-shadow:
-    0 0 22px rgba(168, 85, 247, 0.42),
-    0 6px 18px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    0 0 22px rgba(0, 240, 255, 0.4),
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .cosmic-btn-primary:hover {
   background-position: 100% 50%;
   box-shadow:
-    0 0 34px rgba(56, 189, 248, 0.65),
-    0 8px 24px rgba(0, 0, 0, 0.45);
+    0 0 34px rgba(0, 240, 255, 0.72),
+    0 8px 24px rgba(0, 0, 0, 0.5);
   transform: translateY(-2px) scale(1.01);
 }
 
-/* Secondary Glass CTA */
+/* Secondary Optical HUD Glass CTA */
 .cosmic-btn-secondary {
-  background: rgba(255, 255, 255, 0.05);
-  color: #f8fafc;
-  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  color: #F3F4F6;
+  border: 1px solid rgba(0, 240, 255, 0.35);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -331,15 +332,15 @@ body {
 }
 
 .cosmic-btn-secondary:hover {
-  background: rgba(168, 85, 247, 0.16);
-  border-color: rgba(56, 189, 248, 0.55);
-  color: #ffffff;
-  box-shadow: 0 0 24px rgba(168, 85, 247, 0.35);
+  background: rgba(0, 240, 255, 0.12);
+  border-color: rgba(0, 240, 255, 0.7);
+  color: #FFFFFF;
+  box-shadow: 0 0 24px rgba(0, 240, 255, 0.32);
   transform: translateY(-2px);
 }
 
 .cosmic-glow-text {
-  text-shadow: 0 0 24px rgba(168, 85, 247, 0.55), 0 0 48px rgba(56, 189, 248, 0.35);
+  text-shadow: 0 0 24px rgba(0, 240, 255, 0.45), 0 0 48px rgba(255, 255, 255, 0.2);
 }
 
 /* Interactive 3D Tilt Highlight */
