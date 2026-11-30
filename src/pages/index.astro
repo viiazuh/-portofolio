@@ -1,8 +1,6 @@
 ---
-// index.astro — Manga Retro Shonen & Black Battle Cat Aesthetic
+// index.astro — Manga Retro Shonen & Compact Portfolio
 import Layout from '../layouts/Layout.astro';
-import PixelCat from '../components/PixelCat.astro';
-import BattleCatOrbit from '../components/BattleCatOrbit.astro';
 import CatCarRunner from '../components/CatCarRunner.astro';
 
 const experiences = [
@@ -176,17 +174,8 @@ const certs = [
           </div>
 
           <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#111116] tracking-tight leading-none mb-3">
-            VIO AZUHRI<span class="text-[#FF2E4D]">!</span>
+            Vio Azuhri<span class="text-[#FF2E4D]">, S.Kom.</span>
           </h1>
-
-          <div class="flex items-center gap-2 mb-5 flex-wrap">
-            <h2 class="text-xl sm:text-2xl font-black text-[#111116] tracking-tight">
-              Cross-Platform Developer
-            </h2>
-            <span class="text-xs px-2.5 py-1 rounded-md border-2.5 border-[#111116] bg-[#FFE600] font-mono font-black text-[#111116] shadow-[2px_2px_0px_#111116]">
-              S.Kom.
-            </span>
-          </div>
 
           <p class="text-sm sm:text-base text-[#4A4A5A] leading-relaxed mb-6 max-w-xl font-medium">
             Software Engineer asal Medan, Indonesia. Menghidupkan ide menjadi produk digital nyata dengan arsitektur tangguh dan performa responsif.
@@ -227,11 +216,8 @@ const certs = [
           </div>
         </div>
 
-        <!-- Right Column: The Manga Character ID Card & Orbiting Battle Cat -->
+        <!-- Right Column: The Manga Character ID Card -->
         <div class="lg:col-span-5 flex flex-col items-center justify-center relative gs-hero-right">
-          <!-- Epic Manga Battle Cat Orbiting around Photo -->
-          <BattleCatOrbit />
-
           <!-- Manga Sound Effect Label near Card -->
           <div class="absolute -top-6 -left-4 z-20 pointer-events-none">
             <span class="manga-sound-effect text-sm font-black text-[#111116] bg-[#FFE600] px-2 py-0.5 rounded border-2 border-[#111116] shadow-[2px_2px_0px_#111116]">
@@ -399,165 +385,178 @@ const certs = [
       </div>
     </section>
 
-    <!-- 4. SERVICES & EXPERTISE SECTION -->
-    <section id="services" class="relative pt-4">
-      <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
-        <div class="kura-badge mb-3">
-          <span>VOLUME 03</span>
+    <!-- 4. COMPACT SHOWCASE HUB (Projects, Certificates, Tech Stack in 1 Clean Tabbed Panel) -->
+    <section id="portfolio-hub" class="relative pt-4 max-w-7xl mx-auto w-full">
+      
+      <!-- Top Manga Pill Segment Switcher (ala image screenshot) -->
+      <div class="flex items-center justify-center mb-8">
+        <div class="inline-flex items-center p-1.5 rounded-2xl bg-[#111116] border-3 border-[#111116] shadow-[5px_5px_0px_#111116] gap-1 sm:gap-2">
+          
+          <button
+            type="button"
+            data-tab-target="tab-projects"
+            class="hub-tab-btn active inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer text-[#111116] bg-[#FFE600] shadow-[2px_2px_0px_#FF2E4D]"
+          >
+            <span class="text-sm font-mono">&lt;/&gt;</span>
+            <span>Projects</span>
+          </button>
+
+          <button
+            type="button"
+            data-tab-target="tab-certificates"
+            class="hub-tab-btn inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10"
+          >
+            <span>📜</span>
+            <span>Certificates</span>
+          </button>
+
+          <button
+            type="button"
+            data-tab-target="tab-techstack"
+            class="hub-tab-btn inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer text-white/70 hover:text-white hover:bg-white/10"
+          >
+            <span>⚙️</span>
+            <span>Tech Stack</span>
+          </button>
+
         </div>
-        <h2 class="text-3xl sm:text-4xl font-black text-[#111116] tracking-tight uppercase">
-          Abilities // スキル
-        </h2>
-        <p class="text-sm text-[#4A4A5A] mt-2 font-medium">
-          Bidang kompetensi teknis yang siap saya implementasikan untuk kebutuhan produk Anda.
-        </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto gs-services-cards">
-        {skills.map((skill) => (
-          <article class="kura-card p-6 sm:p-8 flex flex-col justify-between service-card bg-[#FFFFFF]">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="text-3xl">{skill.icon}</span>
-                <span class="kura-badge bg-[#F4F3EF]">{skill.badge}</span>
-              </div>
-              <h3 class="text-2xl font-black text-[#111116] mb-2">{skill.title}</h3>
-              <p class="text-xs sm:text-sm text-[#4A4A5A] leading-relaxed mb-6 font-medium">
-                {skill.description}
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 pt-4 border-t-2 border-[#111116]/15">
-              {skill.techs.map((tech) => (
-                <span class="px-2.5 py-1 bg-[#F4F3EF] rounded-md border-2 border-[#111116] text-[11px] font-mono font-black text-[#111116] shadow-[1px_1px_0px_#111116]">
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
+      <!-- ============================================== -->
+      <!-- TAB 1: PROJECTS CONTENT -->
+      <!-- ============================================== -->
+      <div id="tab-projects" class="hub-tab-panel block transition-all duration-300">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((p) => (
+            <article class="kura-card bg-white overflow-hidden flex flex-col justify-between project-card">
+              <div>
+                <div class="window-bar">
+                  <span class="window-dots"><i></i><i></i><i></i></span>
+                  <span class="window-title">{p.category}</span>
+                  <span class="window-badge">{p.highlight}</span>
+                </div>
 
-    <!-- 5. FEATURED PROJECTS SECTION -->
-    <section id="projects" class="relative pt-4">
-      <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
-        <div class="kura-badge mb-3">
-          <span>VOLUME 04</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-black text-[#111116] tracking-tight uppercase">
-          Projects // 作品
-        </h2>
-        <p class="text-sm text-[#4A4A5A] mt-2 font-medium">
-          Koleksi proyek nyata yang saya bangun dari awal hingga siap digunakan.
-        </p>
-      </div>
+                <div class="p-6">
+                  <h3 class="text-xl font-black text-[#111116] mb-2">{p.title}</h3>
+                  <p class="text-xs text-[#4A4A5A] leading-relaxed mb-4 font-medium">
+                    {p.description}
+                  </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto gs-projects-grid">
-        {projects.map((p) => (
-          <article class="kura-card bg-white overflow-hidden flex flex-col justify-between project-card">
-            <div>
-              <!-- Window top bar -->
-              <div class="window-bar">
-                <span class="window-dots"><i></i><i></i><i></i></span>
-                <span class="window-title">{p.category}</span>
-                <span class="window-badge">{p.highlight}</span>
-              </div>
-
-              <div class="p-6">
-                <h3 class="text-xl font-black text-[#2B2A3D] mb-2">{p.title}</h3>
-                <p class="text-xs text-[#5F5D75] leading-relaxed mb-4">
-                  {p.description}
-                </p>
-
-                <div class="flex flex-wrap gap-1.5 mb-2">
-                  {p.stack.map((t) => (
-                    <span class="px-2 py-0.5 rounded-md bg-[#FAF5EB] border border-[#2B2A3D]/40 text-[10px] font-mono font-bold text-[#2B2A3D]">
-                      {t}
-                    </span>
-                  ))}
+                  <div class="flex flex-wrap gap-1.5 mb-2">
+                    {p.stack.map((t) => (
+                      <span class="px-2 py-0.5 rounded-md bg-[#F4F3EF] border border-[#111116]/30 text-[10px] font-mono font-bold text-[#111116]">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="p-6 pt-0">
-              <a
-                href={p.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl border-2 border-[#2B2A3D] bg-[#FFF0C2] hover:bg-[#ffe28a] font-extrabold text-xs text-[#2B2A3D] shadow-[2px_2px_0px_#2B2A3D] active:translate-y-0.5 transition-all"
-              >
-                <span>Lihat Repository</span>
-                <span>→</span>
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <!-- 6. VERIFIED CERTIFICATES SECTION -->
-    <section id="certificates" class="relative pt-4">
-      <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
-        <div class="kura-badge mb-3">
-          <span>📜</span>
-          <span>Credentials</span>
+              <div class="p-6 pt-0">
+                <a
+                  href={p.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="kura-btn-secondary inline-flex items-center justify-between w-full text-xs"
+                >
+                  <span>Lihat Repository</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
-        <h2 class="text-3xl sm:text-4xl font-black text-[#2B2A3D] tracking-tight">
-          Verified Certificates
-        </h2>
-        <p class="text-sm text-[#5F5D75] mt-2">
-          Bukti sertifikasi kompetensi dari Dicoding, Huawei, dan SkillPedia.
-        </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto gs-certs-grid">
-        {certs.map((cert) => (
-          <div
-            class="kura-card bg-white overflow-hidden cursor-pointer cert-card group"
-            data-title={cert.title}
-            data-issuer={cert.issuer}
-            data-file={cert.file}
-            data-is-pdf={cert.isPdf ? 'true' : 'false'}
-          >
-            <!-- Window header -->
-            <div class="window-bar">
-              <span class="window-dots"><i></i><i></i><i></i></span>
-              <span class="window-title">{cert.tag}</span>
-              <span class="window-badge">{cert.issuer}</span>
-            </div>
+      <!-- ============================================== -->
+      <!-- TAB 2: CERTIFICATES CONTENT -->
+      <!-- ============================================== -->
+      <div id="tab-certificates" class="hub-tab-panel hidden transition-all duration-300">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {certs.map((cert) => (
+            <div
+              class="kura-card bg-white overflow-hidden cursor-pointer cert-card group"
+              data-title={cert.title}
+              data-issuer={cert.issuer}
+              data-file={cert.file}
+              data-is-pdf={cert.isPdf ? 'true' : 'false'}
+            >
+              <div class="window-bar">
+                <span class="window-dots"><i></i><i></i><i></i></span>
+                <span class="window-title">{cert.tag}</span>
+                <span class="window-badge">{cert.issuer}</span>
+              </div>
 
-            {cert.isPdf ? (
-              <div class="aspect-[16/10] bg-[#FAF5EB] flex flex-col items-center justify-center p-6 text-center border-b-2 border-[#2B2A3D]">
-                <span class="text-4xl mb-2">📄</span>
-                <span class="text-xs font-black text-[#2B2A3D]">{cert.title}</span>
-                <span class="text-[10px] font-mono text-[#5F5D75] mt-1">DOKUMEN RESMI PDF</span>
-              </div>
-            ) : (
-              <div class="aspect-[16/10] bg-[#FAF5EB] overflow-hidden border-b-2 border-[#2B2A3D] relative">
-                <img
-                  src={cert.file}
-                  alt={cert.title}
-                  loading="lazy"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-            )}
+              {cert.isPdf ? (
+                <div class="aspect-[16/10] bg-[#F4F3EF] flex flex-col items-center justify-center p-6 text-center border-b-2.5 border-[#111116]">
+                  <span class="text-4xl mb-2">📄</span>
+                  <span class="text-xs font-black text-[#111116]">{cert.title}</span>
+                  <span class="text-[10px] font-mono text-[#4A4A5A] mt-1 font-bold">DOKUMEN RESMI PDF</span>
+                </div>
+              ) : (
+                <div class="aspect-[16/10] bg-[#F4F3EF] overflow-hidden border-b-2.5 border-[#111116] relative">
+                  <img
+                    src={cert.file}
+                    alt={cert.title}
+                    loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+              )}
 
-            <div class="p-4 flex items-center justify-between bg-white">
-              <div>
-                <h4 class="text-xs font-black text-[#2B2A3D] line-clamp-1">{cert.title}</h4>
-                <p class="text-[10px] font-mono text-[#5F5D75]">{cert.issuer}</p>
+              <div class="p-4 flex items-center justify-between bg-white">
+                <div>
+                  <h4 class="text-xs font-black text-[#111116] line-clamp-1">{cert.title}</h4>
+                  <p class="text-[10px] font-mono text-[#4A4A5A] font-bold">{cert.issuer}</p>
+                </div>
+                <span class="px-3 py-1 rounded-md border-2 border-[#111116] bg-[#FFE600] text-[10px] font-mono font-black text-[#111116] shadow-[1.5px_1.5px_0px_#111116] shrink-0">
+                  Preview
+                </span>
               </div>
-              <span class="px-3 py-1 rounded-full border-2 border-[#2B2A3D] bg-[#D9F8EA] text-[10px] font-extrabold text-[#2B2A3D] shadow-[1.5px_1.5px_0px_#2B2A3D] shrink-0">
-                Preview
-              </span>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
+
+      <!-- ============================================== -->
+      <!-- TAB 3: TECH STACK CONTENT (Manga Dark Cards with Devicon Brand SVGs) -->
+      <!-- ============================================== -->
+      <div id="tab-techstack" class="hub-tab-panel hidden transition-all duration-300">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          {[
+            { name: "Python", category: "Language", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+            { name: "Kotlin", category: "Mobile Native", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" },
+            { name: "Flutter", category: "Cross-Platform", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" },
+            { name: "Dart", category: "Language", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" },
+            { name: "React", category: "Frontend", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+            { name: "Vue.js", category: "Frontend", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" },
+            { name: "JavaScript", category: "Web Core", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+            { name: "Docker", category: "DevOps & Cloud", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
+            { name: "Linux", category: "STB Server", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },
+            { name: "MySQL", category: "Database", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
+            { name: "Firebase", category: "Cloud DB", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" },
+            { name: "Flask", category: "Backend API", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg" },
+            { name: "TensorFlow", category: "AI & ML", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" },
+            { name: "Pandas", category: "Data Science", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" },
+            { name: "Cloudflare", category: "Tunnel & CDN", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg" },
+            { name: "GitHub", category: "CI/CD & Git", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
+            { name: "HTML5", category: "Web Structure", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
+            { name: "CSS3", category: "Styling & UI", iconUrl: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
+          ].map((item) => (
+            <div class="p-4 rounded-2xl bg-[#111116] border-2.5 border-[#111116] shadow-[4px_4px_0px_#FFE600] flex flex-col items-center text-center justify-center gap-2 hover:-translate-y-1 hover:shadow-[6px_6px_0px_#FF2E4D] transition-all group">
+              <div class="w-12 h-12 flex items-center justify-center p-2 rounded-xl bg-white/10 group-hover:scale-110 transition-transform">
+                <img src={item.iconUrl} alt={item.name} class="w-full h-full object-contain filter drop-shadow-sm" loading="lazy" />
+              </div>
+              <h4 class="font-black text-xs sm:text-sm text-white font-mono">{item.name}</h4>
+              <span class="text-[9px] font-mono font-bold text-[#FFE600] uppercase tracking-wider">{item.category}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
     </section>
 
-    <!-- 7. CONTACT & COLLABORATION SECTION (Kuraimos Style) -->
+    <!-- 5. CONTACT & COLLABORATION SECTION (Kuraimos Style) -->
     <section id="contact" class="relative pt-4">
       <div class="max-w-4xl mx-auto kura-card pop-peach p-8 sm:p-12 md:p-16 text-center relative overflow-hidden gs-contact-card">
         <div class="relative z-10 max-w-2xl mx-auto space-y-6">
@@ -699,6 +698,41 @@ const certs = [
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeModal();
+    });
+
+    // ── 3. COMPACT SHOWCASE HUB TAB SWITCHING ────
+    const tabButtons = document.querySelectorAll<HTMLButtonElement>('.hub-tab-btn');
+    const tabPanels = document.querySelectorAll<HTMLElement>('.hub-tab-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-tab-target');
+        if (!targetId) return;
+
+        // Reset all buttons style to inactive
+        tabButtons.forEach((b) => {
+          b.classList.remove('active', 'text-[#111116]', 'bg-[#FFE600]', 'shadow-[2px_2px_0px_#FF2E4D]');
+          b.classList.add('text-white/70', 'hover:text-white', 'hover:bg-white/10');
+        });
+
+        // Set clicked button to active
+        btn.classList.add('active', 'text-[#111116]', 'bg-[#FFE600]', 'shadow-[2px_2px_0px_#FF2E4D]');
+        btn.classList.remove('text-white/70', 'hover:text-white', 'hover:bg-white/10');
+
+        // Toggle Panels
+        tabPanels.forEach((panel) => {
+          if (panel.id === targetId) {
+            panel.classList.remove('hidden');
+            panel.classList.add('block');
+          } else {
+            panel.classList.add('hidden');
+            panel.classList.remove('block');
+          }
+        });
+
+        // Refresh GSAP ScrollTrigger to recalculate page height
+        ScrollTrigger.refresh();
+      });
     });
   }
 
