@@ -1,174 +1,69 @@
 @import "tailwindcss";
 
-/* =============================================
-   CUSTOM ANIMATIONS
-   ============================================= */
+/* ============================================================
+   DARK KINETIC ENGINEERING + 2D PHILOSOPHICAL BACKDROP SYSTEM
+   - Translucent Obsidian-Glass Cards so the 2D Philosophical Background shines through
+   - Multi-Spectrum Kinetic Accents (#FF4B4B Coral, #FF8F3F Orange, #DFB56A Gold, #2DD4BF Mint, #38BDF8 Cyan)
+   ============================================================ */
 
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
+:root {
+  --bg: #12131C;
+  --bg-elevated: rgba(20, 22, 29, 0.74);
+  --bg-surface: rgba(27, 30, 40, 0.82);
+  --ink: #F4F5F7;
+  --ink-muted: #A6AEBF;
+  --line: rgba(255, 255, 255, 0.11);
+  --line-strong: rgba(255, 255, 255, 0.24);
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  --accent: #FF4B4B;
+  --accent-hover: #FF6262;
+  --orange: #FF8F3F;
+  --gold: #DFB56A;
+  --mint: #2DD4BF;
+  --cyan: #38BDF8;
+  --emerald: #10B981;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
+  --container: 1240px;
 }
 
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
+* {
+  box-sizing: border-box;
 }
 
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  100% {
-    transform: translateX(200%);
-  }
+html {
+  scroll-behavior: auto;
+  background-color: var(--bg);
+  color: var(--ink);
+  color-scheme: dark;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@keyframes float-badge {
-
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-8px);
-  }
+body {
+  margin: 0;
+  background-color: transparent;
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  overflow-x: clip;
 }
 
-@keyframes text-reveal {
-  from {
-    clip-path: inset(0 100% 0 0);
-    opacity: 0;
-  }
-
-  to {
-    clip-path: inset(0 0% 0 0);
-    opacity: 1;
-  }
+::selection {
+  background-color: var(--accent);
+  color: #FFFFFF;
 }
 
-@keyframes line-grow {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
-  }
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
 }
 
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-
-  33% {
-    transform: translateY(-6px) rotate(1deg);
-  }
-
-  66% {
-    transform: translateY(3px) rotate(-1deg);
-  }
-}
-
-@keyframes glow-pulse {
-
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
-  }
-
-  50% {
-    box-shadow: 0 0 40px rgba(56, 189, 248, 0.55), 0 0 80px rgba(168, 85, 247, 0.25);
-  }
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbit-pulse {
-
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.9;
-    transform: scale(1.06);
-  }
-}
-
-/* =============================================
-   UTILITY CLASSES
-   ============================================= */
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out forwards;
-}
-
-.animate-gradient {
-  background-size: 300% 300%;
-  animation: gradient 4s ease infinite;
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-glow-pulse {
-  animation: glow-pulse 3s ease-in-out infinite;
-}
-
-.animate-spin-slow {
-  animation: spin-slow 24s linear infinite;
-}
-
-.bg-300\% {
-  background-size: 300%;
-}
-
-/* =============================================
+/* ============================================================
    LENIS SMOOTH SCROLL
-   ============================================= */
-
+   ============================================================ */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -186,454 +81,174 @@ html.lenis body {
   pointer-events: none;
 }
 
-/* =============================================
-   3D MODEL CANVAS
-   ============================================= */
-
-.model-canvas {
-  cursor: pointer;
-  touch-action: pan-y;
+/* ============================================================
+   TOP SCROLL PROGRESS HAIRLINE
+   ============================================================ */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--accent), var(--gold), var(--mint), var(--cyan));
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 9998;
+  pointer-events: none;
 }
 
-.model-container,
-.model-wrapper {
-  position: relative;
+/* ============================================================
+   TRANSLUCENT KINETIC GLASS CARDS & CONTROLS
+   ============================================================ */
+.pro-card {
+  background-color: var(--bg-elevated);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition: border-color 0.25s var(--ease-ui), background-color 0.25s var(--ease-ui), box-shadow 0.25s var(--ease-ui);
 }
 
-/* =============================================
-   TEXT SPLIT REVEAL & CYBER TEXT
-   ============================================= */
-
-.reveal-word {
-  overflow: hidden;
-  display: inline-block;
+.pro-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
 }
 
-.reveal-word span {
-  display: inline-block;
-  transform: translateY(110%);
-  opacity: 0;
-}
+.pro-card-coral:hover { border-color: rgba(255, 75, 75, 0.45); }
+.pro-card-cyan:hover { border-color: rgba(56, 189, 248, 0.45); }
+.pro-card-mint:hover { border-color: rgba(45, 212, 191, 0.45); }
+.pro-card-orange:hover { border-color: rgba(255, 143, 63, 0.45); }
 
-/* =============================================
-   MAGNETIC BUTTON & SHIMMER
-   ============================================= */
-
-.magnetic-btn {
+.pro-btn-primary {
   display: inline-flex;
-  transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-  will-change: transform;
-}
-
-.btn-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-shimmer::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-  transform: translateX(-100%);
-  transition: none;
-}
-
-.btn-shimmer:hover::after {
-  animation: shimmer 1.2s infinite;
-}
-
-/* =============================================
-   HORIZONTAL SCROLL & SCROLLBAR
-   ============================================= */
-
-.gs-projects-horizontal-wrap {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.gs-projects-horizontal-wrap::-webkit-scrollbar {
-  display: none;
-}
-
-.gs-projects-track {
-  perspective: 1200px;
-}
-
-.tech-item {
-  transition: transform 0.15s ease;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.35rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #FF4B4B 0%, #FF6B35 100%);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 6px 20px -6px rgba(255, 75, 75, 0.45);
+  transition: filter 0.2s var(--ease-ui), transform 0.12s var(--ease-ui), box-shadow 0.2s var(--ease-ui);
   cursor: pointer;
+  text-decoration: none;
+}
+
+.pro-btn-primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 24px -4px rgba(255, 75, 75, 0.58);
+}
+
+.pro-btn-primary:active {
+  transform: scale(0.97);
+}
+
+.pro-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.35rem;
+  border-radius: 10px;
+  background-color: var(--bg-surface);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border: 1px solid var(--line-strong);
+  transition: background-color 0.2s var(--ease-ui), border-color 0.2s var(--ease-ui), transform 0.1s var(--ease-ui);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.pro-btn-secondary:hover {
+  background-color: rgba(36, 40, 54, 0.92);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.pro-btn-secondary:active {
+  transform: scale(0.97);
+}
+
+/* Text link with hairline underline draw */
+.m-line {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+}
+
+.m-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.28s var(--ease-expo);
+}
+
+.m-line:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.m-arrow {
+  display: inline-block;
+  transition: transform 0.22s var(--ease-expo);
+}
+
+.group:hover .m-arrow,
+.m-nudge:hover .m-arrow {
+  transform: translateX(4px);
+}
+
+/* Smooth focus row dim (Taste Skill .m-rows) */
+@media (hover: hover) {
+  .m-rows:hover > .m-row:not(:hover) {
+    opacity: 0.45;
+  }
+}
+
+.m-row {
+  transition: opacity 0.25s var(--ease-ui), border-color 0.25s var(--ease-ui);
+}
+
+/* Picture subtle scale on linked cards */
+.m-zoom img {
+  transition: transform 0.65s var(--ease-expo);
+}
+
+.group:hover .m-zoom img,
+.m-zoom:hover img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @layer utilities {
   .scrollbar-none::-webkit-scrollbar {
     display: none;
   }
-
   .scrollbar-none {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
-}
-
-/* =============================================
-   MARQUEE STRIP
-   ============================================= */
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 25s linear infinite;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
-}
-
-/* =============================================
-   SCROLL PROGRESS BAR
-   ============================================= */
-
-#scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #FF8E7A, #FFD93D, #5FD9BE, #2B2A3D);
-  transform-origin: left;
-  transform: scaleX(0);
-  z-index: 9998;
-  pointer-events: none;
-}
-
-/* =============================================
-   MANGA RETRO SHONEN DESIGN SYSTEM
-   - Authentic B&W Halftone Screentone Grid
-   - Dynamic Manga Comic Panels & Screentone Fills
-   - Ink Splash, Speedlines, Onomatopoeia Action Tags (ゴゴゴ, ドンッ, ズキューン)
-   - Retro Comic Speech Bubbles & Chapter Badges
-   ============================================= */
-
-:root {
-  --bg: #F4F3EF;          /* Vintage manga paper off-white */
-  --bg-card: #FFFFFF;
-  --ink: #111116;          /* Deep manga printing ink */
-  --ink-soft: #4A4A5A;
-  --screentone-1: #EBEAE5; /* Light screentone */
-  --screentone-2: #DDDBD4; /* Medium screentone */
-  --pop-action: #FF2E4D;   /* Shonen red splash / volume accent */
-  --pop-energy: #FFE600;   /* Manga sound-effect yellow */
-  --pop-cyan: #00F0FF;     /* Modern shonen cyber highlight */
-  --manga-border: 3px solid #111116;
-}
-
-body {
-  background-color: var(--bg);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
-
-/* Manga White Pencil Sketch Texture (Cross-hatching & graphite lines) */
-.bg-dots {
-  background-color: var(--bg);
-  background-image: 
-    repeating-linear-gradient(
-      -45deg,
-      transparent,
-      transparent 14px,
-      rgba(17, 17, 22, 0.025) 14px,
-      rgba(17, 17, 22, 0.025) 15px
-    ),
-    repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 22px,
-      rgba(17, 17, 22, 0.02) 22px,
-      rgba(17, 17, 22, 0.02) 23px
-    ),
-    radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.7) 0%, rgba(244, 243, 239, 0.95) 100%);
-  opacity: 1;
-}
-
-/* Manga Speedlines / Screentone Pattern Utility */
-.manga-screentone {
-  background-image: radial-gradient(var(--ink) 1.5px, transparent 1.5px);
-  background-size: 10px 10px;
-}
-
-.manga-speedlines-bg {
-  background: repeating-linear-gradient(
-    45deg,
-    transparent,
-    transparent 10px,
-    rgba(17, 17, 22, 0.04) 10px,
-    rgba(17, 17, 22, 0.04) 20px
-  );
-}
-
-/* Manga Comic Panel Card */
-.kura-card {
-  position: relative;
-  background-color: #FFFFFF;
-  border: 3px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 6px 6px 0px var(--ink);
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.kura-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0px var(--ink);
-}
-
-/* Manga Screentone & Action Fill Accents */
-.pop-mint { background-color: #F8FAF8; border-color: var(--ink); }
-.pop-peach { background-color: #FAF6F4; border-color: var(--ink); }
-.pop-yellow { background-color: #FFFDEB; border-color: var(--ink); }
-.pop-sky { background-color: #F4F8FA; border-color: var(--ink); }
-.pop-pink { background-color: #FAF4F8; border-color: var(--ink); }
-.pop-purple { background-color: #F6F4FA; border-color: var(--ink); }
-.pop-lavender { background-color: #F3F1F8; border-color: var(--ink); }
-
-/* Manga Onomatopoeia & Chapter Badge */
-.kura-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.28rem 0.85rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-weight: 900;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  border-radius: 6px;
-  border: 2.5px solid var(--ink);
-  background-color: var(--pop-energy);
-  color: var(--ink);
-  box-shadow: 3px 3px 0px var(--ink);
-}
-
-/* Action Manga Shonen Button */
-.kura-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-weight: 900;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.6rem;
-  border-radius: 8px;
-  border: 3px solid var(--ink);
-  background-color: var(--ink);
-  color: #FFFFFF;
-  box-shadow: 4px 4px 0px var(--pop-action);
-  transition: all 0.16s ease;
-  cursor: pointer;
-  text-decoration: none;
-  letter-spacing: 0.04em;
-}
-
-.kura-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px var(--pop-action);
-  background-color: #262633;
-  color: #FFFFFF;
-}
-
-.kura-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0px 0px 0px transparent;
-}
-
-.kura-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-weight: 900;
-  font-size: 0.875rem;
-  padding: 0.75rem 1.5rem;
-  border-radius: 8px;
-  border: 3px solid var(--ink);
-  background-color: #FFFFFF;
-  color: var(--ink);
-  box-shadow: 4px 4px 0px var(--ink);
-  transition: all 0.16s ease;
-  cursor: pointer;
-  text-decoration: none;
-  letter-spacing: 0.04em;
-}
-
-.kura-btn-secondary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px var(--ink);
-  background-color: var(--pop-energy);
-}
-
-.kura-btn-secondary:active {
-  transform: translate(2px, 2px);
-  box-shadow: 0px 0px 0px transparent;
-}
-
-/* Manga Chapter Bar */
-.window-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 14px;
-  border-bottom: 2.5px solid var(--ink);
-  background: #EFEFEA;
-  border-top-left-radius: 9px;
-  border-top-right-radius: 9px;
-}
-
-.window-dots {
-  display: flex;
-  gap: 5px;
-}
-
-.window-dots i {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  border: 1.5px solid var(--ink);
-  display: inline-block;
-  background: var(--ink);
-}
-
-.window-dots i:nth-child(1) { background: #FF2E4D; }
-.window-dots i:nth-child(2) { background: #111116; }
-.window-dots i:nth-child(3) { background: #FFFFFF; }
-
-.window-title {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-weight: 800;
-  font-size: 11px;
-  color: var(--ink);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.window-badge {
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-size: 9px;
-  font-weight: 900;
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: var(--ink);
-  color: #FFFFFF;
-}
-
-/* Manga Character Profile Card */
-.id-card {
-  position: relative;
-  padding: 1.5rem;
-  border-radius: 12px;
-  border: 3px solid var(--ink);
-  box-shadow: 7px 7px 0px var(--ink);
-  background-color: #FFFFFF;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.id-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 10px 10px 0px var(--ink);
-}
-
-.id-hole {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 52px;
-  height: 12px;
-  background-color: var(--bg);
-  border: 2.5px solid var(--ink);
-  border-radius: 6px;
-  z-index: 10;
-}
-
-.id-photo-frame {
-  width: 100%;
-  border-radius: 8px;
-  border: 3px solid var(--ink);
-  overflow: hidden;
-  box-shadow: 4px 4px 0px var(--ink);
-  background: #FFFFFF;
-}
-
-.id-photo-frame img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: center top;
-  filter: contrast(1.08) brightness(1.02);
-}
-
-/* Manga Kanji / Sound-effect Float tag */
-.manga-sound-effect {
-  font-family: "Impact", "Arial Black", sans-serif;
-  letter-spacing: 0.05em;
-  text-shadow: 2px 2px 0px #FFFFFF, -2px -2px 0px #FFFFFF, 2px -2px 0px #FFFFFF, -2px 2px 0px #FFFFFF, 4px 4px 0px var(--ink);
-  transform: rotate(-6deg);
-  display: inline-block;
-}
-
-/* Pixel Cat Keyframes & Styles */
-@keyframes cat-tail-swish {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(14deg); }
-}
-
-@keyframes cat-ear-twitch {
-  0%, 88%, 100% { transform: rotate(0deg); }
-  92% { transform: rotate(-8deg); }
-  96% { transform: rotate(4deg); }
-}
-
-@keyframes cat-blink {
-  0%, 94%, 98%, 100% { transform: scaleY(1); }
-  96% { transform: scaleY(0.1); }
-}
-
-@keyframes cat-float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(-1.5deg); }
-}
-
-@keyframes balloon-sway {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(4deg); }
-}
-
-.pixel-art {
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-}
-
-.cat-float-anim {
-  animation: cat-float 4s ease-in-out infinite;
-}
-
-.cat-tail-anim {
-  transform-origin: 32px 42px;
-  animation: cat-tail-swish 2.5s ease-in-out infinite;
-}
-
-.cat-ear-anim {
-  transform-origin: 22px 14px;
-  animation: cat-ear-twitch 4s ease-in-out infinite;
-}
-
-.cat-eye-blink {
-  transform-origin: 50% 50%;
-  animation: cat-blink 4s infinite;
-}
-
-.balloon-sway-anim {
-  transform-origin: bottom center;
-  animation: balloon-sway 3.2s ease-in-out infinite;
 }

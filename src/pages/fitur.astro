@@ -1,238 +1,189 @@
 ---
-// src/pages/fitur.astro
-// Halaman Penjelasan & Portal Akses Web Fitur (TikTok Downloader, Web Converter, dll)
-// Kuraimos-inspired warm retro aesthetic
+// src/pages/fitur.astro — Portal Layanan Web Fitur & Monitor Server STB (Dark Kinetic over 2D Backdrop)
+import Layout from "../layouts/Layout.astro";
 
-import Layout from '../layouts/Layout.astro';
-import PixelCat from '../components/PixelCat.astro';
-
-// ==========================================
-// 1. KONFIGURASI URL WEB FITUR & SERVER
-// ==========================================
 const EXTERNAL_WEB_URL = "https://fitur.vioazuhri.online/";
 
-// ==========================================
-// 2. JADWAL AKTIF SERVER (WIB) - STB SERVER
-// ==========================================
 const operationalSchedules = [
   {
-    sesi: "Jam Aktif Utama (ON)",
-    jam: "Aktif Hampir 24 Jam",
-    icon: "⚡",
-    badge: "AKTIF",
-    badgeClass: "bg-[#D8F3DC] text-[#1E3A2F] border-[#2B2A3D]",
-    keterangan: "Server STB online melayani unduhan TikTok dan konversi file",
+    sesi: "Jam Aktif Utama",
+    jam: "23:00 — 22:00 WIB",
+    badge: "Active",
+    badgeClass: "bg-[#2DD4BF]/12 text-[#2DD4BF] border-[#2DD4BF]/35",
+    keterangan: "Server STB online melayani unduhan TikTok dan konversi berkas melalui Cloudflare Tunnel.",
   },
   {
-    sesi: "Jadwal Istirahat STB (OFF)",
-    jam: "22:00 - 23:00 WIB",
-    icon: "🌙",
-    badge: "OFF (1 JAM)",
-    badgeClass: "bg-[#FDE2B8] text-[#5C3B00] border-[#2B2A3D]",
-    keterangan: "Pendinginan hardware mesin STB agar performa tetap prima dan awet",
+    sesi: "Pendinginan Hardware",
+    jam: "22:00 — 23:00 WIB",
+    badge: "Scheduled Off",
+    badgeClass: "bg-[#FF8F3F]/12 text-[#FF8F3F] border-[#FF8F3F]/35",
+    keterangan: "Waktu istirahat harian 1 jam untuk menjaga stabilitas dan suhu perangkat keras STB.",
   },
   {
-    sesi: "Kondisi Mati Lampu (OFF)",
-    jam: "Pemadaman Listrik",
-    icon: "💡",
-    badge: "KONDISIONAL",
-    badgeClass: "bg-[#FFD1DC] text-[#4A1521] border-[#2B2A3D]",
-    keterangan: "Jika server mati di luar jam 22:00–23:00, kemungkinan mati lampu",
+    sesi: "Pemadaman Listrik",
+    jam: "Kondisional",
+    badge: "Power Outage",
+    badgeClass: "bg-[#FF4B4B]/12 text-[#FF4B4B] border-[#FF4B4B]/35",
+    keterangan: "Jika server tidak dapat dijangkau di luar jam istirahat rutin, kemungkinan terjadi pemadaman listrik setempat.",
   },
 ];
 
-// ==========================================
-// 3. DAFTAR FITUR UTAMA YANG TERSEDIA
-// ==========================================
 const featureList = [
   {
     id: "tiktok-downloader",
     title: "TikTok Video Downloader",
-    badge: "Populer",
-    badgeClass: "bg-[#FFD1DC] text-[#2B2A3D] border-[#2B2A3D]",
-    cardAccent: "pop-peach",
+    badge: "Popular Utility",
+    accentClass: "pro-card-coral",
+    iconColor: "text-[#FF4B4B] bg-[#FF4B4B]/12 border-[#FF4B4B]/30",
     url: "https://fitur.vioazuhri.online/downloader/",
-    description: "Unduh video TikTok favoritmu tanpa watermark secara instan dan mudah. Kualitas jernih HD langsung tersimpan di perangkatmu tanpa aplikasi tambahan.",
-    highlights: ["Tanpa Watermark", "Cepat & Praktis", "Gratis Tanpa Batas"],
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>`,
+    description:
+      "Unduh video TikTok tanpa watermark secara instan langsung dari peramban. Kualitas HD jernih tanpa aplikasi tambahan.",
+    highlights: ["Tanpa Watermark", "HD Output", "Gratis"],
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>`,
   },
   {
     id: "web-converter",
     title: "Web & Media Converter",
-    badge: "Multifungsi",
-    badgeClass: "bg-[#D8F3DC] text-[#2B2A3D] border-[#2B2A3D]",
-    cardAccent: "pop-mint",
+    badge: "Multi-Format",
+    accentClass: "pro-card-cyan",
+    iconColor: "text-[#38BDF8] bg-[#38BDF8]/12 border-[#38BDF8]/30",
     url: "https://fitur.vioazuhri.online/converter/",
-    description: "Alat konversi serbaguna untuk mengubah format dokumen, gambar, atau media langsung di browser. Ringan, aman, dan tanpa perlu instal software berat.",
-    highlights: ["Multi-Format Support", "Proses Cepat", "Privasi Aman", "Langsung di Browser"],
-    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>`,
+    description:
+      "Alat konversi cepat untuk mengubah format dokumen, gambar, atau media secara aman langsung di browser tanpa instalasi.",
+    highlights: ["Multi-Format", "Pemrosesan Cepat", "Zero Retention"],
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>`,
   },
 ];
 ---
 
 <Layout
   title="Web Fitur & Layanan Tools | Vio Azuhri"
-  description="Portal informasi dan akses layanan web utilities Vio Azuhri: TikTok Video Downloader, Web Converter, dan jadwal jam operasional server."
-  noLoader={true}
+  description="Portal informasi dan akses layanan web utilities Vio Azuhri: TikTok Video Downloader, Web Converter, dan jadwal jam operasional server STB."
 >
-  <div class="py-8 md:py-14 max-w-5xl mx-auto space-y-10 px-4">
-    
-    <!-- Top Navigation Breadcrumb / Back Link -->
-    <div class="flex items-center justify-between flex-wrap gap-3">
-      <a
-        href="/"
-        class="kura-btn-secondary inline-flex items-center gap-2 text-xs md:text-sm font-bold"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 18 9 12 15 6"></polyline>
-        </svg>
+  <div class="py-10 sm:py-16 max-w-5xl mx-auto space-y-14">
+
+    <div class="flex items-center justify-between gap-4">
+      <a href="/" class="m-line text-[13px] font-medium text-[#A6AEBF] hover:text-[#F4F5F7] group">
+        <span>←</span>
         <span>Kembali ke Portofolio</span>
       </a>
-
-      <div class="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full bg-white border-2 border-[var(--ink)] shadow-[2px_2px_0px_var(--ink)] text-[var(--ink)]">
-        <span class="font-mono">PORTAL FITUR</span>
-      </div>
+      <span class="text-xs font-mono text-[#38BDF8]">
+        Self-Hosted Web Utilities
+      </span>
     </div>
 
-    <!-- Hero Header with Pixel Cat -->
-    <header class="text-center space-y-4 max-w-3xl mx-auto relative pt-4">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF3C4] border-2 border-[var(--ink)] shadow-[2.5px_2.5px_0px_var(--ink)] text-xs font-bold text-[var(--ink)]">
-        <span>✨</span>
-        <span>UTILITIES & WEB TOOLS</span>
-      </div>
-
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-[var(--ink)] tracking-tight leading-tight">
-        Selamat Datang di <span class="text-decoration-underline decoration-[#FF70A6]">Layanan Web Fitur</span>
+    <header class="space-y-4 max-w-2xl gs-fitur-reveal">
+      <span class="inline-block text-xs font-mono uppercase tracking-wider text-[#FF4B4B]">
+        Web Fitur Portal
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.08] text-[#F4F5F7]">
+        Utilitas web ringan di atas <span class="text-[#38BDF8]">infrastruktur STB pribadi</span>.
       </h1>
-
-      <p class="text-sm sm:text-base text-gray-700 leading-relaxed font-medium">
-        Informasi lengkap mengenai utilitas yang tersedia, jadwal operasional server STB, dan status live pemeliharaan.
+      <p class="text-[15px] sm:text-base text-[#CBD5E1] leading-relaxed">
+        Akses alat bantu harian secara gratis serta pantau status operasional server Linux STB dalam waktu nyata (WIB).
       </p>
     </header>
 
-    <!-- DAFTAR FITUR UTAMA DI PALING ATAS -->
-    <section class="space-y-6">
-      <div class="flex items-center justify-between border-b-2 border-[var(--ink)] pb-3">
-        <div class="flex items-center gap-2">
-          <span class="text-xl">⚡</span>
-          <h2 class="text-xl sm:text-2xl font-black text-[var(--ink)]">Pilih Alat Bantu</h2>
-        </div>
-        <span class="text-xs font-mono font-bold text-gray-600 bg-white px-2.5 py-1 rounded-md border border-[var(--ink)]">2 Tools Siap</span>
+    <section class="space-y-6 pt-4 border-t border-white/10">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#F4F5F7]">
+          Available Tools
+        </h2>
+        <span class="text-xs font-mono text-[#2DD4BF]">2 Services Ready</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {featureList.map((fitur) => (
-          <div class={`kura-card p-6 sm:p-7 flex flex-col justify-between ${fitur.cardAccent}`}>
-            <!-- Window top bar -->
-            <div class="window-bar -mx-6 -mt-6 mb-5 px-4 rounded-t-[14px]">
-              <span class="window-dot bg-[#FF70A6]"></span>
-              <span class="window-dot bg-[#FFD166]"></span>
-              <span class="window-dot bg-[#06D6A0]"></span>
-              <span class="text-[11px] font-mono font-bold text-[var(--ink)] ml-2">{fitur.id}.app</span>
-            </div>
-
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <div class="w-12 h-12 rounded-xl bg-white border-2 border-[var(--ink)] shadow-[2px_2px_0px_var(--ink)] flex items-center justify-center text-[var(--ink)]" set:html={fitur.icon} />
-                <span class={`text-[11px] font-black uppercase tracking-wider px-3 py-1 rounded-full border-2 ${fitur.badgeClass} shadow-[2px_2px_0px_var(--ink)]`}>
+          <article class={`pro-card ${fitur.accentClass} p-6 sm:p-7 flex flex-col justify-between gs-fitur-card`}>
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class={`w-10 h-10 rounded-xl border flex items-center justify-center ${fitur.iconColor}`} set:html={fitur.icon} />
+                <span class="px-2.5 py-1 rounded-md bg-[#1B1E28]/80 border border-white/10 text-[11px] font-mono text-[#A6AEBF]">
                   {fitur.badge}
                 </span>
               </div>
 
-              <div>
-                <h3 class="text-xl font-black text-[var(--ink)]">
-                  {fitur.title}
-                </h3>
-                <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mt-2 font-medium">
-                  {fitur.description}
-                </p>
-              </div>
+              <h3 class="text-lg font-semibold text-[#F4F5F7] tracking-tight mb-2">
+                {fitur.title}
+              </h3>
+              <p class="text-[13.5px] text-[#A6AEBF] leading-relaxed mb-5">
+                {fitur.description}
+              </p>
 
-              <div class="flex flex-wrap gap-1.5 pt-1">
+              <div class="flex flex-wrap gap-1.5 mb-6">
                 {fitur.highlights.map((tag) => (
-                  <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-white border border-[var(--ink)] text-[var(--ink)]">
-                    ✓ {tag}
+                  <span class="px-2.5 py-1 rounded-md bg-[#1B1E28]/80 border border-white/8 text-[11px] font-mono text-[#F4F5F7]">
+                    {tag}
                   </span>
                 ))}
               </div>
             </div>
 
-            <!-- Action Button -->
-            <div class="mt-6 pt-4 border-t-2 border-[var(--ink)]/20 flex items-center justify-between">
-              <span class="text-xs font-bold text-gray-600 font-mono">Status: Ready</span>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-mono text-[#A6AEBF]">{fitur.id}</span>
               <a
                 href={fitur.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="kura-btn inline-flex items-center gap-2 text-xs"
+                class="pro-btn-primary text-[13px] min-h-[38px] px-4 group"
               >
                 <span>Buka Alat</span>
-                <span>→</span>
+                <span class="m-arrow text-xs">↗</span>
               </a>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>
 
-    <!-- LIVE SERVER STATUS & JAM OPERASIONAL STB -->
-    <section class="kura-card p-6 sm:p-8 bg-[#FFFDF7] space-y-6">
-      <div class="window-bar -mx-6 sm:-mx-8 -mt-6 sm:-mt-8 mb-4 px-4 rounded-t-[14px]">
-        <span class="window-dot bg-[#FF70A6]"></span>
-        <span class="window-dot bg-[#FFD166]"></span>
-        <span class="window-dot bg-[#06D6A0]"></span>
-        <span class="text-[11px] font-mono font-bold text-[var(--ink)] ml-2">stb-server-monitor.log</span>
-      </div>
-
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b-2 border-[var(--ink)]/20">
+    <section class="pro-card p-6 sm:p-8 space-y-6 gs-fitur-reveal">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/10">
         <div>
-          <div class="flex items-center gap-2 text-xs font-mono font-bold text-gray-600 uppercase mb-1">
-            <span>📡</span>
-            <span>STB Server Live Watcher (WIB)</span>
-          </div>
-          <h2 class="text-2xl font-black text-[var(--ink)]">Jadwal Jam Aktif Server</h2>
+          <span class="text-xs font-mono uppercase tracking-wider text-[#38BDF8]">
+            STB Server Monitor (WIB)
+          </span>
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#F4F5F7] mt-1">
+            Jadwal Operasional Server
+          </h2>
         </div>
 
-        <!-- Dynamic Live Badge (Realtime JS) -->
         <div class="flex flex-col sm:items-end gap-1.5">
-          <div id="live-server-status" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black bg-[#D8F3DC] text-[var(--ink)] border-2 border-[var(--ink)] shadow-[2px_2px_0px_var(--ink)]">
+          <div
+            id="live-server-status"
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#2DD4BF]/12 text-[#2DD4BF] border border-[#2DD4BF]/35"
+          >
+            <span id="live-status-dot" class="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]"></span>
             <span id="live-status-text">MENGECEK JADWAL...</span>
           </div>
-          <span id="live-clock-text" class="text-xs font-mono font-bold text-gray-600">Waktu WIB: Memuat...</span>
+          <span id="live-clock-text" class="text-xs font-mono text-[#A6AEBF]">
+            Waktu WIB: Memuat...
+          </span>
         </div>
       </div>
 
-      <!-- 3 Sesi Jam Aktif -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         {operationalSchedules.map((item) => (
-          <div class="bg-white border-2 border-[var(--ink)] rounded-2xl p-5 shadow-[3px_3px_0px_var(--ink)] flex flex-col justify-between">
+          <div class="p-5 rounded-xl bg-[#0D0E12]/65 border border-white/10 flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between mb-3">
-                <span class="text-2xl">{item.icon}</span>
-                <span class={`text-[10px] font-black uppercase px-2.5 py-1 rounded-full border-2 ${item.badgeClass}`}>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-medium text-[#A6AEBF]">{item.sesi}</span>
+                <span class={`text-[10px] font-mono font-medium px-2 py-0.5 rounded border ${item.badgeClass}`}>
                   {item.badge}
                 </span>
               </div>
-              <div class="text-lg font-black text-[var(--ink)] font-mono">
+              <div class="text-base font-semibold font-mono text-[#F4F5F7]">
                 {item.jam}
               </div>
             </div>
-            <p class="text-xs text-gray-700 mt-3 border-t border-dashed border-[var(--ink)]/30 pt-3 font-medium">
+            <p class="text-[12.5px] text-[#A6AEBF] leading-relaxed mt-3 pt-3 border-t border-white/8">
               {item.keterangan}
             </p>
           </div>
         ))}
       </div>
 
-      <!-- Callout Catatan Server -->
-      <div class="bg-[#FFF3C4] border-2 border-[var(--ink)] rounded-2xl p-4 sm:p-5 shadow-[3px_3px_0px_var(--ink)] flex items-start gap-3 text-[var(--ink)]">
-        <span class="text-2xl flex-shrink-0">⚠️</span>
-        <div class="space-y-1 text-xs sm:text-sm">
-          <h3 class="font-black text-[var(--ink)]">Catatan Penting: Jadwal Off Server STB</h3>
-          <p class="text-gray-800 leading-relaxed font-medium">
-            Layanan ini dijalankan dari <strong>Server STB (Set-Top Box) pribadi</strong> via Cloudflare Tunnel. Server beroperasi aktif dan <strong>hanya OFF pada jam 22:00 – 23:00 WIB (10 malam – 11 malam)</strong> untuk pendinginan hardware mesin. Jika server tidak dapat diakses di luar jam tersebut, kemungkinan besar terjadi <strong>pemadaman listrik (mati lampu)</strong> setempat.
-          </p>
-        </div>
+      <div class="p-4 rounded-xl bg-[#1B1E28]/75 border border-white/10 text-[13px] text-[#A6AEBF] leading-relaxed">
+        <strong class="text-[#F4F5F7] font-semibold">Catatan Operasional:</strong> Layanan ini berjalan dari Server STB (Set-Top Box) pribadi via Cloudflare Tunnel dan berhenti sementara setiap pukul <strong class="text-[#FF8F3F]">22:00 – 23:00 WIB</strong> untuk pendinginan perangkat keras.
       </div>
     </section>
 
@@ -242,71 +193,67 @@ const featureList = [
       <div id="container-58d5063210a651be41d61e96c68d6c12"></div>
     </div>
 
-    <!-- PANDUAN PENGGUNAAN -->
-    <section class="kura-card p-6 sm:p-8 bg-[#FFFDF7] space-y-6">
-      <div class="border-b-2 border-[var(--ink)]/20 pb-4">
-        <h2 class="text-2xl font-black text-[var(--ink)]">
-          📖 Panduan Penggunaan Singkat
+    <section class="pt-6 border-t border-white/10 space-y-6 gs-fitur-reveal">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#F4F5F7]">
+          Panduan Penggunaan
         </h2>
-        <p class="text-xs sm:text-sm text-gray-700 mt-1 font-medium">
-          Cara cepat menggunakan utilitas tanpa instalasi software:
+        <p class="text-sm text-[#A6AEBF] mt-1">
+          Langkah ringkas menggunakan utilitas langsung dari browser:
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Fitur 1 -->
-        <div class="bg-white border-2 border-[var(--ink)] rounded-2xl p-5 shadow-[3px_3px_0px_var(--ink)] space-y-3">
-          <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-[#FFD1DC] border border-[var(--ink)] flex items-center justify-center font-black text-xs">01</span>
-            <h3 class="font-black text-[var(--ink)] text-sm sm:text-base">TikTok Downloader</h3>
+        <div class="pro-card p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-[#F4F5F7] text-base">TikTok Downloader</h3>
+            <span class="font-mono text-xs text-[#FF4B4B]">01</span>
           </div>
-          <ol class="text-xs text-gray-700 space-y-2 font-medium list-decimal list-inside">
+          <ol class="text-[13.5px] text-[#A6AEBF] space-y-2 list-decimal list-inside leading-relaxed">
             <li>Salin tautan video dari aplikasi TikTok (Share → Copy Link).</li>
             <li>Buka halaman TikTok Downloader dan tempelkan link pada kolom input.</li>
-            <li>Klik tombol Download untuk menyimpan video jernih tanpa watermark.</li>
+            <li>Pilih opsi unduhan untuk menyimpan video jernih tanpa watermark.</li>
           </ol>
         </div>
 
-        <!-- Fitur 2 -->
-        <div class="bg-white border-2 border-[var(--ink)] rounded-2xl p-5 shadow-[3px_3px_0px_var(--ink)] space-y-3">
-          <div class="flex items-center gap-2">
-            <span class="w-7 h-7 rounded-lg bg-[#D8F3DC] border border-[var(--ink)] flex items-center justify-center font-black text-xs">02</span>
-            <h3 class="font-black text-[var(--ink)] text-sm sm:text-base">Web & Media Converter</h3>
+        <div class="pro-card p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-semibold text-[#F4F5F7] text-base">Web &amp; Media Converter</h3>
+            <span class="font-mono text-xs text-[#38BDF8]">02</span>
           </div>
-          <ol class="text-xs text-gray-700 space-y-2 font-medium list-decimal list-inside">
-            <li>Pilih file dokumen atau gambar yang ingin diubah.</li>
+          <ol class="text-[13.5px] text-[#A6AEBF] space-y-2 list-decimal list-inside leading-relaxed">
+            <li>Pilih file dokumen atau gambar yang ingin dikonversi.</li>
             <li>Tentukan format target output (PDF, DOCX, WebP, JPG, dll).</li>
-            <li>Klik Konversi dan berkas langsung terunduh secara instan dan aman.</li>
+            <li>Jalankan konversi dan unduh berkas hasilnya secara instan.</li>
           </ol>
         </div>
       </div>
     </section>
 
-    <!-- TOMBOL AKSES UTAMA & BACK -->
-    <section class="kura-card p-8 text-center space-y-5 pop-yellow">
-      <div class="max-w-xl mx-auto space-y-2">
-        <h2 class="text-2xl sm:text-3xl font-black text-[var(--ink)]">
-          Mulai Gunakan Fitur Sekarang
+    <section class="rounded-3xl bg-[#14161D]/72 backdrop-blur-md border border-white/14 p-8 sm:p-12 text-center space-y-5 relative overflow-hidden gs-fitur-reveal">
+      <div class="max-w-lg mx-auto space-y-2 relative z-10">
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#F4F5F7]">
+          Akses Portal Web Fitur Utama
         </h2>
-        <p class="text-xs sm:text-sm text-gray-700 font-medium">
-          Akses portal Cloudflare Tunnel langsung dari browsermu.
+        <p class="text-sm text-[#A6AEBF]">
+          Gunakan layanan utilitas langsung melalui endpoint Cloudflare Tunnel aktif.
         </p>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1 relative z-10">
         <a
           href={EXTERNAL_WEB_URL}
           target="_blank"
           rel="noopener noreferrer"
-          class="kura-btn w-full sm:w-auto inline-flex items-center justify-center gap-2.5 text-sm"
+          class="pro-btn-primary px-6 w-full sm:w-auto"
         >
-          <span>Buka Web Fitur Utama</span>
+          <span>Buka fitur.vioazuhri.online</span>
           <span>↗</span>
         </a>
 
         <a
           href="/"
-          class="kura-btn-secondary w-full sm:w-auto inline-flex items-center justify-center text-sm font-bold"
+          class="pro-btn-secondary px-6 w-full sm:w-auto"
         >
           Kembali ke Portofolio
         </a>
@@ -316,39 +263,108 @@ const featureList = [
   </div>
 </Layout>
 
-<!-- Client Script: Live STB Server Status Realtime WIB -->
 <script>
-  function updateServerStatus() {
-    const statusContainer = document.getElementById("live-server-status");
-    const statusText = document.getElementById("live-status-text");
-    const clockText = document.getElementById("live-clock-text");
+  import gsap from "gsap";
+  import { createTimeline, waapi, onScroll } from "animejs";
 
-    if (!statusContainer || !statusText || !clockText) return;
+  function initFiturPage() {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReduced) {
+      gsap.from("header.gs-fitur-reveal, .gs-fitur-card", {
+        y: 14,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.07,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
 
-    // Ambil waktu WIB (UTC+7)
-    const now = new Date();
-    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-    const wibDate = new Date(utc + (3600000 * 7));
+      const fiturObservers: ReturnType<typeof onScroll>[] = [];
+      const isMobile = window.innerWidth < 768;
+      const sx = isMobile ? 70 : 150;
+      const sy = isMobile ? 50 : 85;
+      const vectors = [
+        { x: -sx, y: -sy * 0.5, rot: -7, scale: 0.8 },
+        { x: sx, y: sy * 0.6, rot: 7, scale: 0.8 },
+        { x: 0, y: sy * 1.0, rot: -3, scale: 0.82 },
+      ];
 
-    const hours = wibDate.getHours();
-    const minutes = wibDate.getMinutes();
-    const seconds = wibDate.getSeconds();
+      document.querySelectorAll<HTMLElement>("section.gs-fitur-reveal").forEach((sectionEl) => {
+        const innerCards = sectionEl.querySelectorAll<HTMLElement>(".pro-card");
+        const targets = innerCards.length ? Array.from(innerCards) : [sectionEl];
 
-    const timeString = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')} WIB`;
-    clockText.textContent = `Waktu Sekarang: ${timeString}`;
+        const observer = onScroll({
+          target: sectionEl,
+          enter: "96% start",
+          leave: "min+=54% center",
+          sync: true,
+        });
 
-    // Server OFF hanya jam 22:00 - 23:00 WIB
-    const isOffHour = (hours === 22);
+        const tl = createTimeline({ autoplay: observer });
+        targets.forEach((target, idx) => {
+          const v = vectors[idx % vectors.length];
+          tl.sync(
+            waapi.animate(target, {
+              autoplay: false,
+              persist: true,
+              opacity: [0.18, 1],
+              x: [v.x, 0],
+              y: [v.y, 0],
+              rotate: [v.rot, 0],
+              scale: [v.scale, 1],
+              duration: 700,
+              ease: "outExpo",
+            }),
+            idx * 100
+          );
+        });
+        fiturObservers.push(observer);
+      });
 
-    if (isOffHour) {
-      statusContainer.className = "inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black bg-[#FDE2B8] text-[var(--ink)] border-2 border-[var(--ink)] shadow-[2px_2px_0px_var(--ink)]";
-      statusText.textContent = "SERVER OFF: ISTIRAHAT MESIN (22:00 - 23:00 WIB)";
-    } else {
-      statusContainer.className = "inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black bg-[#D8F3DC] text-[var(--ink)] border-2 border-[var(--ink)] shadow-[2px_2px_0px_var(--ink)]";
-      statusText.textContent = "SERVER ONLINE (SEDANG AKTIF)";
+      window.addEventListener("load", () => {
+        fiturObservers.forEach((o) => o.refresh());
+      });
     }
+
+    function updateServerStatus() {
+      const statusContainer = document.getElementById("live-server-status");
+      const statusDot = document.getElementById("live-status-dot");
+      const statusText = document.getElementById("live-status-text");
+      const clockText = document.getElementById("live-clock-text");
+
+      if (!statusContainer || !statusText || !clockText) return;
+
+      const now = new Date();
+      const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+      const wibDate = new Date(utc + 3600000 * 7);
+
+      const hours = wibDate.getHours();
+      const minutes = wibDate.getMinutes();
+      const seconds = wibDate.getSeconds();
+
+      const timeString = `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")} WIB`;
+      clockText.textContent = `Waktu Sekarang: ${timeString}`;
+
+      const isOffHour = hours === 22;
+
+      if (isOffHour) {
+        statusContainer.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FF8F3F]/12 text-[#FF8F3F] border border-[#FF8F3F]/35";
+        if (statusDot) statusDot.className = "w-1.5 h-1.5 rounded-full bg-[#FF8F3F]";
+        statusText.textContent = "SERVER OFF: ISTIRAHAT MESIN (22:00 - 23:00 WIB)";
+      } else {
+        statusContainer.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#2DD4BF]/12 text-[#2DD4BF] border border-[#2DD4BF]/35";
+        if (statusDot) statusDot.className = "w-1.5 h-1.5 rounded-full bg-[#2DD4BF]";
+        statusText.textContent = "SERVER ONLINE (SEDANG AKTIF)";
+      }
+    }
+
+    updateServerStatus();
+    setInterval(updateServerStatus, 1000);
   }
 
-  updateServerStatus();
-  setInterval(updateServerStatus, 1000);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFiturPage);
+  } else {
+    initFiturPage();
+  }
 </script>

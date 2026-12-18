@@ -1,75 +1,62 @@
 ---
-// Footer.astro — Manga Retro Aesthetic & Black Pixel Cat
+// Footer.astro — Dark Kinetic Engineering Footer over 2D Epilogue Horizon
 ---
 
-<footer class="bg-[#F4F3EF] py-14 text-center border-t-2.5 border-[#111116] mt-20 relative z-10">
-  <div class="manga-sketch-overlay absolute inset-0 pointer-events-none opacity-20"></div>
+<footer class="border-t border-white/10 bg-[#12131C]/78 backdrop-blur-md mt-20 relative z-10">
+  <div class="w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+      <!-- Left: Brand & Identity -->
+      <div class="space-y-2.5 max-w-sm">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-md bg-[#1B1E28] border border-white/15 text-white font-mono text-[11px] font-semibold flex items-center justify-center">
+            VA
+          </span>
+          <span class="font-semibold text-[15px] tracking-tight text-[#F4F5F7]">
+            Vio Azuhri, S.Kom.
+          </span>
+        </div>
+        <p class="text-[13px] text-[#A6AEBF] leading-relaxed">
+          Cross-Platform Software Engineer building mobile apps, web systems, and self-hosted Linux infrastructure from Medan, Indonesia.
+        </p>
+      </div>
 
-  <div class="max-w-2xl mx-auto px-4 relative z-10 space-y-6">
-    <!-- Mini Pixel Cat Stamp -->
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border-2 border-[#111116] bg-[#FFFFFF] shadow-[2px_2px_0px_#111116] text-xs font-mono font-black text-[#111116]">
-      <span>🐱</span>
-      <span>VIO AZUHRI · SOFTWARE ENGINEER</span>
+      <!-- Right: Navigation & Socials -->
+      <div class="flex flex-wrap gap-x-12 gap-y-6 text-[13px]">
+        <div class="space-y-2.5">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-[#A6AEBF]">Pages</p>
+          <ul class="space-y-2 text-[#F4F5F7] font-medium">
+            <li><a href="/#work" class="m-line hover:text-[#FF4B4B] transition-colors">Selected Work</a></li>
+            <li><a href="/fitur" class="m-line hover:text-[#38BDF8] transition-colors">Web Fitur</a></li>
+            <li><a href="/privacy" class="m-line hover:text-[#FF4B4B] transition-colors">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="font-mono text-[11px] uppercase tracking-wider text-[#A6AEBF]">Connect</p>
+          <ul class="space-y-2 text-[#F4F5F7] font-medium">
+            <li>
+              <a href="https://github.com/viiazuh" target="_blank" rel="noopener noreferrer" class="m-line hover:text-[#FF4B4B] transition-colors">
+                GitHub ↗
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/vio-azuhri-b5a25530a" target="_blank" rel="noopener noreferrer" class="m-line hover:text-[#38BDF8] transition-colors">
+                LinkedIn ↗
+              </a>
+            </li>
+            <li>
+              <a href="mailto:sequadtaswan@gmail.com" class="m-line hover:text-[#FF4B4B] transition-colors">
+                Email
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
 
-    <h2 class="text-2xl sm:text-3xl font-black text-[#111116] tracking-tight">
-      Let's Build Something Great Together
-    </h2>
-
-    <p class="text-sm text-[#4A4A5A] max-w-md mx-auto leading-relaxed font-medium">
-      Terbuka untuk kerja sama proyek web, mobile cross-platform, IoT, dan konsultasi software.
-    </p>
-
-    <!-- Social Links with tactile retro buttons -->
-    <div class="flex justify-center gap-3 pt-2">
-      <!-- GitHub -->
-      <a
-        href="https://github.com/viiazuh"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="w-11 h-11 bg-[#FFFFFF] border-2 border-[#111116] shadow-[2.5px_2.5px_0px_#111116] rounded-2xl flex items-center justify-center hover:bg-[#FFE600] hover:-translate-y-0.5 active:translate-y-0 transition-all text-[#111116]"
-        aria-label="GitHub"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-        </svg>
-      </a>
-
-      <!-- LinkedIn -->
-      <a
-        href="https://www.linkedin.com/in/vio-azuhri-b5a25530a"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="w-11 h-11 bg-[#FFFFFF] border-2 border-[#111116] shadow-[2.5px_2.5px_0px_#111116] rounded-2xl flex items-center justify-center hover:bg-[#FFE600] hover:-translate-y-0.5 active:translate-y-0 transition-all text-[#111116]"
-        aria-label="LinkedIn"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-          <rect x="2" y="9" width="4" height="12"></rect>
-          <circle cx="4" cy="4" r="2"></circle>
-        </svg>
-      </a>
-
-      <!-- Email -->
-      <a
-        href="mailto:sequadtaswan@gmail.com"
-        class="w-11 h-11 bg-[#FFFFFF] border-2 border-[#111116] shadow-[2.5px_2.5px_0px_#111116] rounded-2xl flex items-center justify-center hover:bg-[#FFE600] hover:-translate-y-0.5 active:translate-y-0 transition-all text-[#111116]"
-        aria-label="Email"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-          <polyline points="22,6 12,13 2,6"></polyline>
-        </svg>
-      </a>
-    </div>
-
-    <!-- Navigation links -->
-    <div class="flex justify-center items-center gap-4 text-xs font-mono font-bold text-[#4A4A5A] pt-3">
-      <a href="/privacy" class="hover:text-[#111116] hover:underline underline-offset-4 transition-colors">Privacy Policy</a>
-      <span>·</span>
-      <a href="/fitur" class="hover:text-[#111116] hover:underline underline-offset-4 transition-colors">Web Fitur</a>
-      <span>·</span>
-      <a href="/#contact" class="hover:text-[#111116] hover:underline underline-offset-4 transition-colors">Contact</a>
+    <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px] text-[#A6AEBF]">
+      <span>© 2026 Vio Azuhri. Powered by Astro, Anime.js v4 &amp; GSAP.</span>
+      <span class="font-mono">Medan, Sumatera Utara · Indonesia</span>
     </div>
   </div>
 </footer>

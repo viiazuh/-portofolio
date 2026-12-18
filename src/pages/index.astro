@@ -1,150 +1,132 @@
 ---
-// index.astro — Manga Retro Shonen & Compact Portfolio
-import Layout from '../layouts/Layout.astro';
-import CatCarRunner from '../components/CatCarRunner.astro';
+// src/pages/index.astro — Dark Kinetic Engineering UI over Full-Bleed 2D Philosophical Background
+import Layout from "../layouts/Layout.astro";
 
 const experiences = [
   {
-    role: "IT Support & Data Entry",
-    company: "Pustu (Puskesmas Pembantu)",
-    period: "JULI 2026",
-    description: "Pemeliharaan database kesehatan digital untuk metrik tumbuh kembang balita serta penanganan troubleshooting hardware dan software harian.",
-    pop: "pop-mint",
+    role: "Freelance Web Developer",
+    company: "Proyek Mandiri · Medan, Sumatera Utara",
+    period: "Desember 2025 — Oktober 2026",
+    description:
+      "Mengembangkan sistem informasi berbasis web untuk SDN 064958 guna mendukung pengelolaan data sekolah secara digital, serta membangun aplikasi web Sistem Informasi Dusun dan Dashboard Admin untuk digitalisasi pengumuman serta dokumentasi warga di Dusun VII Desa Sei Rotan.",
+    tags: ["Web Development", "Sistem Informasi", "Dashboard Admin"],
+    accentColor: "#FF4B4B",
   },
   {
-    role: "Web Developer",
-    company: "Dusun VII Desa Sei Rotan",
-    period: "DES 2025",
-    description: "Merancang dan membangun Sistem Informasi Desa terintegrasi dengan Firebase real-time database dan Cloudinary media storage.",
-    pop: "pop-peach",
+    role: "Mobile Development (MSIB)",
+    company: "Yayasan Dicoding Indonesia · Studi Independen",
+    period: "September 2023 — Januari 2024",
+    description:
+      "Magang & Studi Independen Bersertifikat (MSIB) dengan Capstone Project membangun aplikasi Android \"Password Strength Analyzer\" yang terintegrasi dengan Machine Learning.",
+    tags: ["Android Development", "Machine Learning", "MSIB Dicoding"],
+    accentColor: "#2DD4BF",
   },
   {
-    role: "Sekretaris & IT Support",
-    company: "BUMDes Sei Rotan",
-    period: "NOV 2025 - 2030",
-    description: "Otomatisasi pembukuan keuangan digital dan laporan operasional unit usaha, serta mengelola pemeliharaan infrastruktur perangkat IT internal.",
-    pop: "pop-yellow",
-  },
-  {
-    role: "Mobile Development Student",
-    company: "MSIB Dicoding Indonesia",
-    period: "2024",
-    description: "Membangun aplikasi Android Password Strength Analyzer terintegrasi Machine Learning (TensorFlow Lite) menggunakan operational workflow Agile.",
-    pop: "pop-sky",
-  },
-  {
-    role: "Teknisi Jaringan (PKL)",
-    company: "IndiHome (PT Telkom Indonesia)",
-    period: "2021",
-    description: "Penyambungan kabel fiber optik (splicing) presisi tinggi dan penanganan masalah jaringan distribusi fisik pada node ODP.",
-    pop: "pop-pink",
-  }
-];
-
-// Services / Tech Stack Data
-const skills = [
-  {
-    title: "Full-Stack Development",
-    description: "Membangun aplikasi web end-to-end mulai dari antarmuka interaktif responsif hingga optimasi query database.",
-    techs: ["React", "Vue.js", "Astro", "Node.js", "Flask", "MySQL", "Firebase", "Supabase"],
-    badge: "Web Solutions",
-    pop: "pop-mint",
-    icon: "💻",
-  },
-  {
-    title: "Mobile Development",
-    description: "Pengembangan aplikasi native dan cross-platform yang mulus dengan performa tinggi untuk Android & iOS.",
-    techs: ["Flutter", "Kotlin", "Dart", "Android Native", "Jetpack"],
-    badge: "iOS & Android",
-    pop: "pop-peach",
-    icon: "📱",
-  },
-  {
-    title: "Deployment & CI/CD",
-    description: "Otomatisasi pipeline kode, containerisasi aman dengan Docker, serta hosting server mandiri via Cloudflare Tunnel.",
-    techs: ["Docker", "GitHub Actions", "GitLab CI/CD", "Linux STB Server", "Cloudflare"],
-    badge: "Cloud & DevOps",
-    pop: "pop-yellow",
-    icon: "⚡",
-  },
-  {
-    title: "Applied AI & ML",
-    description: "Implementasi model Machine Learning ringan (TensorFlow Lite, Scikit-Learn) ke dalam aplikasi web & mobile.",
-    techs: ["Python", "TensorFlow Lite", "Streamlit", "LSTM / GRU", "Computer Vision"],
-    badge: "Machine Learning",
-    pop: "pop-sky",
-    icon: "🧠",
+    role: "Magang / PKL Teknisi Indihome",
+    company: "Teknisi Indihome · Medan, Sumatera Utara",
+    period: "Agustus 2021 — Oktober 2021",
+    description:
+      "Melakukan penyambungan kabel fiber optik (splicing) dengan tingkat presisi tinggi untuk meminimalisir gangguan jaringan, serta troubleshooting gangguan fisik jaringan dan pemeliharaan perangkat ODP (Optical Distribution Point).",
+    tags: ["Fiber Optic Splicing", "Network Troubleshooting", "ODP Maintenance"],
+    accentColor: "#38BDF8",
   },
 ];
 
-// Featured Projects Data
 const projects = [
   {
     title: "Sistem Informasi Dusun VII",
-    description: "Digitalisasi pengumuman warga, administrasi, dan dokumentasi desa Dusun VII Sei Rotan berbasis cloud dengan dashboard interaktif.",
+    description:
+      "Digitalisasi pengumuman warga, administrasi, dan dokumentasi desa Dusun VII Sei Rotan berbasis cloud dengan dashboard interaktif.",
     stack: ["React", "Firebase", "Tailwind CSS", "Vercel"],
     link: "https://github.com/viiazuh/Web-Kadus-VII-Sei-Rotan",
     liveUrl: "https://dusun7-sei-rotan.vercel.app/",
-    category: "Full-Stack Web",
-    highlight: "Live Cloud",
-    pop: "pop-mint",
+    liveLabel: "Kunjungi Web",
+    category: "Web & Cloud",
+    filterKey: "web",
+    year: "Live Cloud",
+    accentClass: "pro-card-mint",
+    badgeClass: "text-[#2DD4BF] border-[#2DD4BF]/30 bg-[#2DD4BF]/10",
+    barColor: "from-[#2DD4BF] to-[#38BDF8]",
   },
   {
     title: "Web Portal Fitur & STB Server",
-    description: "Portal utilitas dan micro-services online pribadi di atas Linux STB Server (TikTok Downloader, Media Converter, STB Watcher WIB).",
+    description:
+      "Portal utilitas dan micro-services online pribadi di atas Linux STB Server (TikTok Downloader, Media Converter, STB Watcher WIB).",
     stack: ["Astro", "Linux STB", "Cloudflare Tunnel", "Node.js"],
     link: "https://github.com/viiazuh",
     liveUrl: "/fitur",
-    category: "Self-Hosted Platform",
-    highlight: "Live Production",
-    pop: "pop-yellow",
+    liveLabel: "Buka Portal",
+    category: "Web & Cloud",
+    filterKey: "web",
+    year: "Production",
+    accentClass: "pro-card-orange",
+    badgeClass: "text-[#FF8F3F] border-[#FF8F3F]/30 bg-[#FF8F3F]/10",
+    barColor: "from-[#FF8F3F] to-[#FF4B4B]",
   },
   {
     title: "ML Prediction Deployment",
-    description: "Platform monitoring deteksi diabetes berbasis Machine Learning yang dideploy menggunakan Flask API dan Docker container.",
+    description:
+      "Platform monitoring deteksi diabetes berbasis Machine Learning yang dideploy menggunakan Flask API dan Docker container.",
     stack: ["Flask", "Docker", "CI/CD", "React"],
     link: "https://github.com/viiazuh/diabetes-app_UTsDevops",
-    category: "ML & DevOps",
-    highlight: "Dockerized",
-    pop: "pop-peach",
+    category: "AI & DevOps",
+    filterKey: "ai",
+    year: "Dockerized",
+    accentClass: "pro-card-cyan",
+    badgeClass: "text-[#38BDF8] border-[#38BDF8]/30 bg-[#38BDF8]/10",
+    barColor: "from-[#38BDF8] to-[#2DD4BF]",
   },
   {
     title: "Mobile E-Wallet",
-    description: "Aplikasi dompet digital dengan antarmuka modern, interaksi transaksi mulus, dan state management Flutter yang optimal.",
+    description:
+      "Aplikasi dompet digital dengan antarmuka modern, interaksi transaksi mulus, dan state management Flutter yang optimal.",
     stack: ["Flutter", "Dart", "State Management"],
     link: "https://github.com/viiazuh/infoin_ewallet",
-    category: "Mobile App",
-    highlight: "Smooth UX",
-    pop: "pop-sky",
+    category: "Mobile",
+    filterKey: "mobile",
+    year: "Cross-Platform",
+    accentClass: "pro-card-coral",
+    badgeClass: "text-[#FF4B4B] border-[#FF4B4B]/30 bg-[#FF4B4B]/10",
+    barColor: "from-[#FF4B4B] to-[#FF8F3F]",
   },
   {
     title: "25 Kisah Nabi Android",
-    description: "Aplikasi Android native yang dirancang untuk edukasi interaktif dengan performa ringan dan offline caching data.",
+    description:
+      "Aplikasi Android native yang dirancang untuk edukasi interaktif dengan performa ringan dan offline caching data.",
     stack: ["Kotlin", "Android Native", "Jetpack"],
     link: "https://github.com/viiazuh/25-prophets",
-    category: "Android Native",
-    highlight: "Offline Ready",
-    pop: "pop-pink",
+    category: "Mobile",
+    filterKey: "mobile",
+    year: "Android Native",
+    accentClass: "pro-card-cyan",
+    badgeClass: "text-[#38BDF8] border-[#38BDF8]/30 bg-[#38BDF8]/10",
+    barColor: "from-[#38BDF8] to-[#3B82F6]",
   },
   {
     title: "Scan Penyakit Padi",
-    description: "Proyek kolaboratif Machine Learning untuk mendeteksi penyakit tanaman padi secara otomatis dengan Streamlit dan Vision model.",
+    description:
+      "Proyek kolaboratif Machine Learning untuk mendeteksi penyakit tanaman padi secara otomatis dengan Streamlit dan Vision model.",
     stack: ["Streamlit", "Python", "Computer Vision"],
     link: "https://github.com/viiazuh/scanpadi",
     category: "AI & ML",
-    highlight: "Vision Model",
-    pop: "pop-purple",
+    filterKey: "ai",
+    year: "Vision Model",
+    accentClass: "pro-card-mint",
+    badgeClass: "text-[#2DD4BF] border-[#2DD4BF]/30 bg-[#2DD4BF]/10",
+    barColor: "from-[#2DD4BF] to-[#10B981]",
   },
 ];
 
-// Tech Stack Categories (Bento Structure ala Reference Image)
 const techBentoCategories = [
   {
     num: "01",
     title: "Software Engineering",
-    description: "End-to-end product development, from the first screen to the database behind it.",
+    description:
+      "End-to-end product development, from the first screen to the database behind it.",
     iconType: "code",
     gridSpan: "md:col-span-1 lg:col-span-3",
+    iconColor: "text-[#FF4B4B] bg-[#FF4B4B]/12 border-[#FF4B4B]/30",
+    hoverCard: "pro-card-coral",
     tags: [
       "Full-Stack Development",
       "Frontend Development",
@@ -159,9 +141,12 @@ const techBentoCategories = [
   {
     num: "02",
     title: "Cloud & Infrastructure",
-    description: "Running production services on infrastructure I deploy and operate myself.",
+    description:
+      "Running production services on infrastructure I deploy and operate myself.",
     iconType: "cloud",
     gridSpan: "md:col-span-1 lg:col-span-3",
+    iconColor: "text-[#38BDF8] bg-[#38BDF8]/12 border-[#38BDF8]/30",
+    hoverCard: "pro-card-cyan",
     tags: [
       "Cloud Computing",
       "DevOps",
@@ -176,9 +161,12 @@ const techBentoCategories = [
   {
     num: "03",
     title: "Mobile & Cross-Platform",
-    description: "High-performance smartphone applications with clean architecture and reactive UI.",
+    description:
+      "High-performance smartphone applications with clean architecture and reactive UI.",
     iconType: "mobile",
     gridSpan: "md:col-span-1 lg:col-span-2",
+    iconColor: "text-[#FF8F3F] bg-[#FF8F3F]/12 border-[#FF8F3F]/30",
+    hoverCard: "pro-card-orange",
     tags: [
       "Flutter & Dart",
       "Kotlin Android Native",
@@ -193,9 +181,12 @@ const techBentoCategories = [
   {
     num: "04",
     title: "Artificial Intelligence",
-    description: "Applied machine learning, with a focus on computer vision and practical inference.",
+    description:
+      "Applied machine learning, with a focus on computer vision and practical inference.",
     iconType: "ai",
     gridSpan: "md:col-span-1 lg:col-span-2",
+    iconColor: "text-[#2DD4BF] bg-[#2DD4BF]/12 border-[#2DD4BF]/30",
+    hoverCard: "pro-card-mint",
     tags: [
       "Machine Learning",
       "Computer Vision",
@@ -210,9 +201,12 @@ const techBentoCategories = [
   {
     num: "05",
     title: "Product Development",
-    description: "Turning community and business needs into maintainable software products people actually use.",
+    description:
+      "Turning community and business needs into maintainable software products people actually use.",
     iconType: "product",
     gridSpan: "md:col-span-1 lg:col-span-2",
+    iconColor: "text-[#DFB56A] bg-[#DFB56A]/12 border-[#DFB56A]/30",
+    hoverCard: "pro-card-orange",
     tags: [
       "Digital Product Development",
       "Sistem Informasi Dusun",
@@ -225,7 +219,6 @@ const techBentoCategories = [
   },
 ];
 
-// Certificates Data
 const certs = [
   { id: 1, title: "Data Science Python", issuer: "SkillPedia", file: "/sertifikat-data-science-python.png", isPdf: false, tag: "Data Science" },
   { id: 2, title: "HTML & CSS", issuer: "SkillPedia", file: "/sertifikat-html-css.png", isPdf: false, tag: "Web Dev" },
@@ -237,491 +230,666 @@ const certs = [
   { id: 8, title: "RedHat Linux Certified", issuer: "Huawei", file: "/redhat.png", isPdf: false, tag: "Linux / DevOps" },
   { id: 9, title: "Kampus Merdeka Certified", issuer: "Huawei", file: "/sertifikat kampus merdeka.pdf", isPdf: true, tag: "Program Merdeka" },
 ];
+
+const pipelineStages = [
+  {
+    id: "client",
+    num: "01",
+    title: "Client & Mobile Architecture",
+    summary: "Antarmuka responsif dan aplikasi mobile lintas platform dengan state management terstruktur.",
+    stack: "Flutter · Kotlin · React · Astro",
+    metricLabel: "Target Platforms",
+    metricValue: "Android · Web · PWA",
+    endpoint: "https://dusun7-sei-rotan.vercel.app/",
+  },
+  {
+    id: "api",
+    num: "02",
+    title: "API, ML & Cloud Data",
+    summary: "Layanan backend REST, sinkronisasi data real-time Firebase, serta inference Machine Learning terintegrasi.",
+    stack: "Flask · Python · TensorFlow · Firebase · MySQL",
+    metricLabel: "Data & Inference",
+    metricValue: "Realtime Sync · REST API",
+    endpoint: "flask-ml-api / firebase-rtdb",
+  },
+  {
+    id: "infra",
+    num: "03",
+    title: "Container & Self-Hosted Edge",
+    summary: "Containerisasi Docker dengan CI/CD otomatis serta deployment mandiri di Linux STB Server via Cloudflare Tunnel.",
+    stack: "Docker · Linux STB · Cloudflare Tunnel · CI/CD",
+    metricLabel: "Active Uptime",
+    metricValue: "23h / day · Cooling 22:00 WIB",
+    endpoint: "https://fitur.vioazuhri.online/",
+  },
+];
 ---
 
-<Layout title="Vio Azuhri — Cross-Platform Developer & Software Engineer">
-  <div class="relative min-h-screen flex flex-col space-y-20 sm:space-y-28 py-6 sm:py-10">
-    
-    <!-- 1. HERO SECTION (ala Kuraimos with ID Card & Black Pixel Cat Mascot) -->
-    <section id="hero" class="relative z-10 pt-4 sm:pt-8 pb-10 flex flex-col justify-center">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
-        <!-- Left Column: Intro, Titles, Bio, Code Window -->
-        <div class="lg:col-span-7 flex flex-col justify-center text-left gs-hero-left">
-          <!-- Status pill -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md border-2 border-[#111116] bg-[#FFFFFF] text-[#111116] font-mono text-xs font-black shadow-[2px_2px_0px_#111116] mb-4 w-fit">
-            <span>OPEN FOR WORK // AVAILABLE FOR HIRE 🐾</span>
-          </div>
+<Layout title="Vio Azuhri, S.Kom. — Kinetic Software Engineer">
+  <div class="pb-12">
 
-          <p class="font-extrabold text-lg sm:text-xl text-[#5F5D75] mb-1">
-            Hello, I'm
-          </p>
+    <!-- ============================================================ -->
+    <!-- 1. HERO SECTION (Clean Intro + Monochrome Avatar Bubble)     -->
+    <!-- ============================================================ -->
+    <section id="hero" class="relative pt-8 sm:pt-14 pb-14 sm:pb-24">
+      <div class="max-w-3xl space-y-5 text-left">
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-3.5 sm:gap-4">
+            <h1
+              id="hero-title"
+              class="text-[clamp(2.1rem,5.2vw,4.35rem)] font-bold tracking-[-0.035em] leading-[1.06] text-[#F4F5F7] drop-shadow-[0_2px_16px_rgba(0,0,0,0.65)]"
+            >
+              <span class="hero-split-text">Vio Azuhri</span><span class="hero-split-deg text-[#CBD5E1] font-semibold">, S.Kom.</span>
+            </h1>
 
-          <!-- Manga Chapter Tag -->
-          <div class="inline-flex items-center gap-2 mb-4">
-            <span class="px-2.5 py-0.5 rounded bg-[#111116] text-[#FFE600] font-mono text-[11px] font-black tracking-widest border border-[#111116]">CHAPTER 01</span>
-            <span class="manga-sound-effect text-xs text-[#FF2E4D] font-black tracking-wider">ドンッ! (DON!)</span>
-          </div>
-
-          <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-[#111116] tracking-tight leading-none mb-3">
-            Vio Azuhri<span class="text-[#FF2E4D]">, S.Kom.</span>
-          </h1>
-
-          <p class="text-sm sm:text-base text-[#4A4A5A] leading-relaxed mb-6 max-w-xl font-medium">
-            Software Engineer asal Medan, Indonesia. Menghidupkan ide menjadi produk digital nyata dengan arsitektur tangguh dan performa responsif.
-          </p>
-
-          <!-- Action buttons with Manga Sound Action -->
-          <div class="flex flex-wrap items-center gap-3 mb-8">
-            <a href="#projects" class="kura-btn">
-              <span>EXPLORE WORKS</span>
-              <span class="text-xs font-mono font-bold">»</span>
-            </a>
-            <a href="/VioAzuhri.pdf" download="CV_Azuzu_FullStack.pdf" class="kura-btn-secondary">
-              <span>Download CV</span>
-            </a>
-            <a href="/fitur" class="kura-btn-secondary bg-[#FFE600] hover:bg-[#fff066]">
-              <span>Portal Fitur</span>
-              <span>⚡</span>
-            </a>
-          </div>
-
-          <!-- Manga-style Code Window (vioazuhri.ts) -->
-          <div class="kura-card max-w-xl overflow-hidden">
-            <div class="window-bar">
-              <span class="window-dots"><i></i><i></i><i></i></span>
-              <span class="window-title">CHAPTER_SCRIPT.TS</span>
-              <span class="window-badge">CODE</span>
-            </div>
-            <pre class="p-4 bg-[#FFFFFF] font-mono text-xs text-[#111116] leading-relaxed overflow-x-auto border-t-2 border-[#111116]/10"><code><span class="text-[#8C8A9E]">// mission: build extraordinary software 🐾</span>
-<span class="text-[#FF2E4D]">const</span> protagonist = &#123;
-  name: <span class="text-[#111116] font-bold">"Vio Azuhri, S.Kom."</span>,
-  class: <span class="text-[#111116] font-bold">"Full-Stack &amp; Mobile Engineer"</span>,
-  base: <span class="text-[#111116] font-bold">"Medan, Indonesia"</span>,
-  weapons: [<span class="text-[#FF2E4D]">"Kotlin"</span>, <span class="text-[#FF2E4D]">"Flutter"</span>, <span class="text-[#FF2E4D]">"React"</span>, <span class="text-[#FF2E4D]">"Docker"</span>, <span class="text-[#FF2E4D]">"Python"</span>],
-  familiar: <span class="text-[#111116] font-bold">"Black Pixel Cat (ゴゴゴ)"</span>,
-  status: <span class="text-[#FF2E4D] font-black">"READY FOR QUEST"</span>,
-&#125;;</code></pre>
-          </div>
-        </div>
-
-        <!-- Right Column: The Manga Character ID Card -->
-        <div class="lg:col-span-5 flex flex-col items-center justify-center relative gs-hero-right">
-          <!-- Manga Sound Effect Label near Card -->
-          <div class="absolute -top-6 -left-4 z-20 pointer-events-none">
-            <span class="manga-sound-effect text-sm font-black text-[#111116] bg-[#FFE600] px-2 py-0.5 rounded border-2 border-[#111116] shadow-[2px_2px_0px_#111116]">
-              ズキューン!
-            </span>
-          </div>
-
-          <!-- ID Card Badge (Manga Character Profile) -->
-          <figure class="id-card w-full max-w-[340px] sm:max-w-[360px] text-[#111116]">
-            <span class="id-hole" aria-hidden="true"></span>
-            
-            <div class="id-photo-frame mb-4 relative">
-              <!-- Screentone stripe overlay watermark -->
-              <img
-                src="/profil.jpeg"
-                alt="Portrait of Vio Azuhri, S.Kom."
-                width="400"
-                height="500"
-                loading="eager"
-                decoding="async"
-              />
-            </div>
-
-            <figcaption class="space-y-1">
-              <div class="flex items-center justify-between">
-                <strong class="text-lg font-black text-[#111116] block uppercase tracking-tight">Vio Azuhri, S.Kom.</strong>
-                <span class="text-[10px] font-mono font-black px-2 py-0.5 rounded border-2 border-[#111116] bg-[#FFE600] text-[#111116]">HERO</span>
+            <!-- Circular Notification Bubble Avatar beside Degree -->
+            <div class="hero-portrait-wrap relative shrink-0" title="@viiazuh · Medan, Indonesia">
+              <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-0.5 bg-[#1B1E28]/95 border border-white/25 shadow-[0_10px_28px_rgba(0,0,0,0.55)]">
+                <div class="w-full h-full rounded-full overflow-hidden bg-[#14161D]">
+                  <img
+                    src="/profil.jpeg"
+                    alt="Portrait of Vio Azuhri, S.Kom."
+                    width="224"
+                    height="224"
+                    loading="eager"
+                    decoding="async"
+                    class="hero-portrait-img w-full h-full object-cover object-top"
+                  />
+                </div>
+                <!-- Subtle monochrome bubble tail dots (message-bubble feel) -->
+                <span
+                  aria-hidden="true"
+                  class="absolute bottom-0 -left-1.5 w-4 h-4 rounded-full bg-[#1B1E28] border border-white/25"
+                ></span>
+                <span
+                  aria-hidden="true"
+                  class="absolute -bottom-2.5 -left-3.5 w-2.5 h-2.5 rounded-full bg-white/30"
+                ></span>
               </div>
-              <p class="text-xs font-bold text-[#4A4A5A]">Cross-Platform Software Engineer</p>
-              <p class="text-xs font-mono font-extrabold text-[#111116] pt-0.5">@viiazuh · Medan, ID 📍</p>
-            </figcaption>
-
-            <!-- ID Card Bio -->
-            <div class="mt-4 pt-3 border-t-2.5 border-dashed border-[#111116]/30 text-xs font-bold text-[#4A4A5A] space-y-1.5">
-              <p class="leading-relaxed">
-                Fokus merancang arsitektur mobile & web modern yang efisien, skalabel, serta ramah pengguna.
-              </p>
             </div>
-          </figure>
+          </div>
+
+          <p class="hero-stagger text-base sm:text-xl font-medium text-[#E2E8F0] tracking-[-0.01em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+            Cross-Platform Mobile &amp; <span class="text-[#38BDF8]">Full-Stack Software Engineer</span>
+          </p>
         </div>
 
-      </div>
-    </section>
-
-    <!-- Cat Car Driving Across Screen (Above Behind the Code) -->
-    <CatCarRunner />
-
-    <!-- 2. ABOUT BENTO SECTION (Manga Comic Panels) -->
-    <section id="about" class="relative pt-4">
-      <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
-        <div class="kura-badge mb-3">
-          <span>VOLUME 01</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-black text-[#111116] tracking-tight uppercase">
-          Behind the Code // プロフィール
-        </h2>
-        <p class="text-sm text-[#4A4A5A] mt-2 font-medium">
-          Membangun solusi digital yang teruji di produksi dengan presisi dan dedikasi.
+        <p class="hero-stagger text-[14.5px] sm:text-[16.5px] text-[#CBD5E1] leading-[1.65] max-w-[54ch] drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
+          Software Engineer asal Medan, Indonesia. Menghidupkan ide menjadi produk digital nyata dengan arsitektur tangguh dan performa responsif.
         </p>
-      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-        <!-- Bento Card 1: Intro (Panel 1) -->
-        <article class="kura-card p-6 md:p-8 md:col-span-2 flex flex-col justify-between">
-          <div class="space-y-3">
-            <span class="kura-badge">PANEL 01 · ORIGIN</span>
-            <h3 class="text-2xl font-black text-[#111116]">
-              Informatics Engineering Graduate &amp; Product Builder
-            </h3>
-            <p class="text-sm text-[#4A4A5A] leading-relaxed font-medium">
-              Saya adalah lulusan Teknik Informatika dengan keahlian utama pada pengembangan aplikasi cross-platform, arsitektur web modern, dan otomatisasi infrastruktur server. Saya menikmati mengubah masalah rumit menjadi aplikasi yang ringkas dan mudah digunakan.
-            </p>
-          </div>
-          <div class="pt-6 flex flex-wrap gap-2">
-            <span class="px-3 py-1 bg-[#F4F3EF] rounded-md border-2 border-[#111116] text-xs font-mono font-bold text-[#111116]">#CleanCode</span>
-            <span class="px-3 py-1 bg-[#F4F3EF] rounded-md border-2 border-[#111116] text-xs font-mono font-bold text-[#111116]">#ProblemSolving</span>
-            <span class="px-3 py-1 bg-[#F4F3EF] rounded-md border-2 border-[#111116] text-xs font-mono font-bold text-[#111116]">#SelfHosting</span>
-          </div>
-        </article>
-
-        <!-- Bento Card 2: Education (Panel 2) -->
-        <article class="kura-card p-6 md:p-8 flex flex-col justify-between bg-[#FFFDEB]">
-          <div class="space-y-3">
-            <span class="kura-badge bg-[#FFE600]">PANEL 02 · DEGREE</span>
-            <h3 class="text-xl font-black text-[#111116]">
-              Sarjana Komputer (S.Kom.)
-            </h3>
-            <p class="text-xs text-[#4A4A5A] leading-relaxed font-medium">
-              Fokus mendalam pada Rekayasa Perangkat Lunak, Jaringan Komputer, dan Model Machine Learning untuk tugas akhir.
-            </p>
-          </div>
-          <div class="pt-4 text-xs font-mono font-black text-[#111116]">
-            📍 Medan, Sumatera Utara
-          </div>
-        </article>
-
-        <!-- Bento Card 3: Self-Hosted Infrastructure (Panel 3) -->
-        <article class="kura-card p-6 md:p-8 flex flex-col justify-between bg-[#F8FAF8]">
-          <div class="space-y-3">
-            <span class="kura-badge bg-[#FFFFFF]">PANEL 03 · LAB</span>
-            <h3 class="text-xl font-black text-[#111116]">
-              Self-Hosted Tools (STB)
-            </h3>
-            <p class="text-xs text-[#4A4A5A] leading-relaxed font-medium">
-              Menjalankan server STB pribadi via Cloudflare Tunnel untuk utilitas online gratis seperti TikTok Downloader &amp; Media Converter.
-            </p>
-          </div>
-          <a href="/fitur" class="inline-flex items-center gap-1 text-xs font-black text-[#111116] hover:text-[#FF2E4D] pt-2 font-mono">
-            <span>BUKA PORTAL FITUR</span>
-            <span>»</span>
+        <!-- Action Row -->
+        <div class="hero-stagger flex flex-wrap items-center justify-start gap-3 pt-1">
+          <a href="#work" class="pro-btn-primary group text-[13.5px] sm:text-[14px]">
+            <span>Explore Work</span>
+            <span class="m-arrow text-xs">→</span>
           </a>
-        </article>
 
-        <!-- Bento Card 4: Philosophy (Panel 4) -->
-        <article class="kura-card p-6 md:p-8 md:col-span-2 flex flex-col justify-between bg-[#F6F4FA]">
-          <div class="space-y-3">
-            <span class="kura-badge bg-[#FFE600]">PANEL 04 · CREED</span>
-            <h3 class="text-xl font-black text-[#111116]">
-              "Simplicity is prerequisite for reliability"
-            </h3>
-            <p class="text-sm text-[#4A4A5A] leading-relaxed font-medium">
-              Mulai dari merancang antarmuka hingga mengonfigurasi Docker container di server, saya selalu memastikan sistem mudah dirawat, andal ketika digunakan pengguna, dan tidak berlebihan.
-            </p>
-          </div>
-          <div class="pt-4 text-xs font-mono font-black text-[#111116]">
-            Vio Azuhri · Software Engineering
-          </div>
-        </article>
+          <a
+            href="/VioAzuhri.pdf"
+            download="CV_Vio_Azuhri.pdf"
+            class="pro-btn-secondary text-[13.5px] sm:text-[14px]"
+          >
+            <span>Download CV</span>
+          </a>
+
+          <a
+            href="/fitur"
+            class="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-[10px] border border-[#38BDF8]/35 bg-[#38BDF8]/12 backdrop-blur-md text-[#38BDF8] text-[13.5px] sm:text-[14px] font-semibold hover:bg-[#38BDF8]/22 transition-colors"
+          >
+            <span>Portal Fitur</span>
+            <span>↗</span>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- 3. EXPERIENCE SECTION (Manga Arc Timeline) -->
-    <section id="experience" class="relative pt-4">
-      <div class="text-center max-w-xl mx-auto mb-10 gs-section-header">
-        <div class="kura-badge mb-3">
-          <span>VOLUME 02</span>
+    <!-- ============================================================ -->
+    <!-- 2. ANIME.JS + SYSTEMS ARCHITECTURE LAB                       -->
+    <!-- ============================================================ -->
+    <section id="pipeline" class="py-12 sm:py-20 border-t border-white/10">
+      <div class="mb-7 sm:mb-10 gs-reveal">
+        <div class="max-w-xl">
+          <span class="inline-block text-xs font-mono uppercase tracking-wider text-[#DFB56A] mb-2">
+            Motion &amp; Systems Architecture
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#F4F5F7]">
+            From interface to self-hosted edge.
+          </h2>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-black text-[#111116] tracking-tight uppercase">
-          Work Arc // 経験
-        </h2>
-        <p class="text-sm text-[#4A4A5A] mt-2 font-medium">
-          Jejak pengalaman kerja nyata di industri dan institusi lokal.
-        </p>
       </div>
 
-      <div class="max-w-4xl mx-auto space-y-5">
-        {experiences.map((item) => (
-          <article class="kura-card p-6 sm:p-7 experience-card bg-[#FFFFFF]">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-              <div>
-                <h3 class="text-xl font-black text-[#111116]">{item.role}</h3>
-                <p class="text-xs font-mono font-black uppercase tracking-wider text-[#4A4A5A] mt-0.5">
-                  {item.company}
-                </p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          {pipelineStages.map((stage, idx) => (
+            <button
+              type="button"
+              data-stage-index={idx}
+              class={`pipeline-step text-left p-4 sm:p-5 rounded-2xl border backdrop-blur-md transition-all duration-200 cursor-pointer ${
+                idx === 0
+                  ? "bg-[#1B1E28]/82 border-[#FF4B4B]/70"
+                  : "bg-[#14161D]/72 border-white/10 hover:border-white/25"
+              }`}
+            >
+              <div class="flex items-center justify-between mb-1.5">
+                <span class={`text-xs font-mono font-medium ${idx === 0 ? "text-[#FF4B4B]" : "text-[#A6AEBF]"}`}>
+                  Stage {stage.num}
+                </span>
+                <span class="text-[11px] font-mono text-[#A6AEBF]">
+                  {idx === 0 ? "Active" : "Inspect"}
+                </span>
               </div>
-              <span class="inline-flex items-center px-3 py-1 rounded-md border-2 border-[#111116] bg-[#FFE600] font-mono text-[11px] font-black text-[#111116] shadow-[2px_2px_0px_#111116] w-fit">
-                {item.period}
+              <h3 class="text-[15px] sm:text-base font-semibold text-[#F4F5F7] tracking-tight">
+                {stage.title}
+              </h3>
+              <p class="text-[12.5px] sm:text-[13px] text-[#A6AEBF] leading-relaxed mt-1.5">
+                {stage.summary}
+              </p>
+            </button>
+          ))}
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="pro-card p-4 sm:p-8 h-full flex flex-col justify-between relative overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 sm:pb-4 border-b border-white/10">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#FF4B4B] shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#DFB56A] shrink-0"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#2DD4BF] shrink-0"></span>
+                <span class="ml-1.5 text-[11px] sm:text-xs font-mono text-[#A6AEBF] truncate">anime-engine // topology.svg</span>
+              </div>
+              <span id="stage-badge" class="text-[10.5px] sm:text-[11px] font-mono font-medium px-2.5 py-0.5 rounded bg-[#38BDF8]/12 border border-[#38BDF8]/30 text-[#38BDF8] shrink-0">
+                STAGE 01 · CLIENT
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-[#4A4A5A] leading-relaxed font-medium">
-              {item.description}
+
+            <div class="my-4 sm:my-6 py-4 sm:py-5 px-2 sm:px-4 rounded-xl bg-[#0D0E12]/65 border border-white/10 relative">
+              <svg
+                id="architecture-svg"
+                viewBox="0 0 600 148"
+                class="w-full h-auto overflow-visible"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  id="conduit-1"
+                  d="M 145 74 C 185 30, 200 30, 238 74"
+                  stroke="rgba(56,189,248,0.38)"
+                  stroke-width="1.8"
+                  stroke-dasharray="4 4"
+                />
+                <path
+                  id="conduit-2"
+                  d="M 362 74 C 402 118, 418 118, 456 74"
+                  stroke="rgba(255,143,63,0.42)"
+                  stroke-width="1.8"
+                  stroke-dasharray="4 4"
+                />
+
+                <circle id="packet-cyan" r="4.5" fill="#38BDF8" />
+                <circle id="packet-red" r="4.5" fill="#FF8F3F" />
+
+                <g id="node-0" class="transition-opacity duration-300">
+                  <rect x="16" y="32" width="128" height="84" rx="12" fill="#14161D" stroke="#FF4B4B" stroke-width="1.8" />
+                  <text x="30" y="56" fill="#DFB56A" font-family="JetBrains Mono, monospace" font-size="9.5">01 · CLIENT</text>
+                  <text x="30" y="78" fill="#F4F5F7" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">Mobile &amp; Web</text>
+                  <text x="30" y="98" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="9.5">Flutter / React</text>
+                </g>
+
+                <g id="node-1" class="transition-opacity duration-300">
+                  <rect x="238" y="32" width="124" height="84" rx="12" fill="#14161D" stroke="rgba(255,255,255,0.16)" stroke-width="1.3" />
+                  <text x="252" y="56" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="9.5">02 · MORPH</text>
+                  <g transform="translate(278, 62)">
+                    <polygon
+                      id="morph-target"
+                      points="22,4 40,14 40,34 22,44 4,34 4,14"
+                      fill="rgba(45,212,191,0.16)"
+                      stroke="#2DD4BF"
+                      stroke-width="1.8"
+                    />
+                  </g>
+                  <polygon id="morph-shape-0" points="6,8 38,8 38,38 6,38 6,23 6,14" class="hidden" />
+                  <polygon id="morph-shape-1" points="22,3 42,14 42,34 22,45 2,34 2,14" class="hidden" />
+                  <polygon id="morph-shape-2" points="22,2 41,24 31,42 13,42 3,24 12,10" class="hidden" />
+                </g>
+
+                <g id="node-2" class="transition-opacity duration-300">
+                  <rect x="456" y="32" width="128" height="84" rx="12" fill="#14161D" stroke="rgba(255,255,255,0.16)" stroke-width="1.3" />
+                  <text x="470" y="56" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="9.5">03 · EDGE</text>
+                  <text x="470" y="78" fill="#F4F5F7" font-family="Plus Jakarta Sans, sans-serif" font-size="13.5" font-weight="600">STB &amp; Docker</text>
+                  <text x="470" y="98" fill="#FF4B4B" font-family="JetBrains Mono, monospace" font-size="9.5">CF Tunnel / Linux</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-3.5 sm:pt-4 border-t border-white/10 text-[12.5px] sm:text-[13px]">
+              <div>
+                <span class="block text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-[#A6AEBF]">Technologies</span>
+                <span id="stage-stack" class="block font-medium text-[#F4F5F7] mt-1">
+                  {pipelineStages[0].stack}
+                </span>
+              </div>
+              <div>
+                <span class="block text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-[#A6AEBF]" id="stage-metric-label">
+                  {pipelineStages[0].metricLabel}
+                </span>
+                <span id="stage-metric-value" class="block font-medium text-[#2DD4BF] mt-1">
+                  {pipelineStages[0].metricValue}
+                </span>
+              </div>
+              <div>
+                <span class="block text-[10.5px] sm:text-[11px] font-mono uppercase tracking-wider text-[#A6AEBF]">Endpoint</span>
+                <span id="stage-endpoint" class="block font-mono text-xs text-[#38BDF8] mt-1 truncate">
+                  {pipelineStages[0].endpoint}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. OVERVIEW & PRINCIPLES (3-Column Clean Grid)               -->
+    <!-- ============================================================ -->
+    <section id="about" class="py-12 sm:py-20 border-t border-white/10 scroll-mt-24">
+      <div class="max-w-2xl mb-8 sm:mb-10 gs-reveal">
+        <span class="inline-block text-xs font-mono uppercase tracking-wider text-[#2DD4BF] mb-2">
+          Background
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#F4F5F7]">
+          Engineering with clarity and reliability.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <article class="pro-card pro-card-coral p-5 sm:p-7 flex flex-col justify-between gs-stagger-card">
+          <div class="space-y-3">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-[#FF4B4B]/12 text-[11px] font-mono text-[#FF4B4B]">01 · Education &amp; Origin</span>
+            <h3 class="text-lg font-semibold text-[#F4F5F7] tracking-tight">
+              Informatics Engineering Graduate
+            </h3>
+            <p class="text-[14px] text-[#A6AEBF] leading-relaxed">
+              Lulusan Sarjana Komputer (S.Kom.) dengan pendalaman pada Rekayasa Perangkat Lunak, arsitektur jaringan komputer, dan Machine Learning terapan.
             </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-white/10 text-xs font-mono text-[#A6AEBF]">
+            Clean Architecture · Problem Solving
+          </div>
+        </article>
+
+        <article class="pro-card pro-card-cyan p-6 sm:p-7 flex flex-col justify-between gs-stagger-card">
+          <div class="space-y-3">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-[#38BDF8]/12 text-[11px] font-mono text-[#38BDF8]">02 · Self-Hosted Lab</span>
+            <h3 class="text-lg font-semibold text-[#F4F5F7] tracking-tight">
+              Personal Linux STB Infrastructure
+            </h3>
+            <p class="text-[14px] text-[#A6AEBF] leading-relaxed">
+              Mengelola server Linux STB pribadi melalui Cloudflare Tunnel untuk menjalankan utilitas publik seperti TikTok Downloader &amp; Web Media Converter.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-white/10">
+            <a href="/fitur" class="m-line text-[13px] font-semibold text-[#38BDF8] group">
+              <span>Buka Portal Web Fitur</span>
+              <span class="m-arrow">→</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="pro-card pro-card-orange p-6 sm:p-7 flex flex-col justify-between gs-stagger-card">
+          <div class="space-y-3">
+            <span class="inline-block px-2.5 py-0.5 rounded bg-[#DFB56A]/15 text-[11px] font-mono text-[#DFB56A]">03 · Engineering Creed</span>
+            <h3 class="text-lg font-semibold text-[#F4F5F7] tracking-tight">
+              “Simplicity is prerequisite for reliability”
+            </h3>
+            <p class="text-[14px] text-[#A6AEBF] leading-relaxed">
+              Seperti pion yang melangkah pasti di atas papan, sistem yang ringkas dan terukur selalu lebih tangguh saat melayani pengguna nyata.
+            </p>
+          </div>
+          <div class="pt-6 mt-6 border-t border-white/10 text-xs font-mono text-[#A6AEBF]">
+            Maintainable by design
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. SELECTED WORK (Anime.js createLayout FLIP Filtering)      -->
+    <!-- ============================================================ -->
+    <section id="work" class="py-12 sm:py-24 border-t border-white/10 scroll-mt-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-10 gs-reveal">
+        <div>
+          <span class="inline-block text-xs font-mono uppercase tracking-wider text-[#FF4B4B] mb-2">
+            Projects
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#F4F5F7]">
+            Selected Work
+          </h2>
+          <p class="text-[14px] sm:text-[15px] text-[#A6AEBF] mt-2">
+            Aplikasi web, mobile, dan deployment sistem yang berjalan di produksi.
+          </p>
+        </div>
+
+        <div class="inline-flex items-center gap-1.5 p-1 rounded-xl bg-[#14161D]/80 backdrop-blur-md border border-white/12 w-full sm:w-fit overflow-x-auto scrollbar-none">
+          {[
+            { key: "all", label: "All Projects" },
+            { key: "web", label: "Web & Cloud" },
+            { key: "mobile", label: "Mobile" },
+            { key: "ai", label: "AI & DevOps" },
+          ].map((tab, idx) => (
+            <button
+              type="button"
+              data-filter={tab.key}
+              class={`work-filter-btn shrink-0 px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-[13px] font-medium whitespace-nowrap transition-all duration-150 cursor-pointer ${
+                idx === 0
+                  ? "active bg-[#FF4B4B] text-white"
+                  : "text-[#A6AEBF] hover:text-[#F4F5F7]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        {projects.map((p) => (
+          <article
+            data-category={p.filterKey}
+            class={`project-card pro-card ${p.accentClass} flex flex-col justify-between overflow-hidden gs-project-card`}
+          >
+            <div>
+              <div class={`h-1 w-full bg-gradient-to-r ${p.barColor}`}></div>
+
+              <div class="px-5 py-3 border-b border-white/8 bg-[#1B1E28]/50 flex items-center justify-between text-[11px] font-mono text-[#A6AEBF]">
+                <span>{p.category}</span>
+                <span class={`px-2 py-0.5 rounded border ${p.badgeClass}`}>
+                  {p.year}
+                </span>
+              </div>
+
+              <div class="p-6">
+                <h3 class="text-lg font-semibold text-[#F4F5F7] tracking-tight mb-2">
+                  {p.title}
+                </h3>
+                <p class="text-[13.5px] text-[#A6AEBF] leading-relaxed mb-5">
+                  {p.description}
+                </p>
+
+                <div class="flex flex-wrap gap-1.5">
+                  {p.stack.map((tech) => (
+                    <span class="px-2.5 py-1 rounded-md bg-[#1B1E28]/80 border border-white/8 text-[11px] font-mono text-[#F4F5F7]">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3 border-t border-white/6 mt-2">
+              {p.liveUrl ? (
+                <div class="flex items-center justify-between w-full gap-3 pt-2">
+                  <a
+                    href={p.liveUrl}
+                    target={p.liveUrl.startsWith("http") ? "_blank" : "_self"}
+                    rel="noopener noreferrer"
+                    class="pro-btn-primary text-[13px] min-h-[38px] px-4 flex-1"
+                  >
+                    <span>{p.liveLabel}</span>
+                    <span class="text-xs">↗</span>
+                  </a>
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pro-btn-secondary text-[13px] min-h-[38px] px-3.5"
+                    title="Lihat Source Code di GitHub"
+                  >
+                    GitHub
+                  </a>
+                </div>
+              ) : (
+                <a
+                  href={p.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="m-line text-[13px] font-semibold text-[#F4F5F7] hover:text-[#38BDF8] pt-2 group w-full justify-between"
+                >
+                  <span>View Repository</span>
+                  <span class="m-arrow">→</span>
+                </a>
+              )}
+            </div>
           </article>
         ))}
       </div>
     </section>
 
-    <!-- 4. COMPACT SHOWCASE HUB (Projects, Certificates, Tech Stack in 1 Clean Tabbed Panel) -->
-    <section id="portfolio-hub" class="relative pt-4 max-w-7xl mx-auto w-full">
-      
-      <!-- Top Manga Pill Segment Switcher (Clean Typography, No Cluttered Icons) -->
-      <div class="flex items-center justify-center mb-8">
-        <div class="inline-flex items-center p-1.5 rounded-2xl bg-[#FFFFFF] border-3 border-[#111116] shadow-[4px_4px_0px_#111116] gap-1 sm:gap-2">
-          
-          <button
-            type="button"
-            data-tab-target="tab-projects"
-            class="hub-tab-btn active inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer text-[#111116] bg-[#FFE600] border-2 border-[#111116] shadow-[2px_2px_0px_#111116]"
-          >
-            <span>Projects</span>
-          </button>
-
-          <button
-            type="button"
-            data-tab-target="tab-certificates"
-            class="hub-tab-btn inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer text-[#111116]/70 hover:text-[#111116] hover:bg-[#F4F3EF] border-2 border-transparent"
-          >
-            <span>Certificates</span>
-          </button>
-
-          <button
-            type="button"
-            data-tab-target="tab-techstack"
-            class="hub-tab-btn inline-flex items-center gap-2 px-6 sm:px-8 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-black transition-all cursor-pointer text-[#111116]/70 hover:text-[#111116] hover:bg-[#F4F3EF] border-2 border-transparent"
-          >
-            <span>Tech Stack</span>
-          </button>
-
-        </div>
+    <!-- ============================================================ -->
+    <!-- 5. TECHNICAL CAPABILITIES (Multi-Accent Bento Grid)          -->
+    <!-- ============================================================ -->
+    <section id="stack" class="py-12 sm:py-24 border-t border-white/10 scroll-mt-24">
+      <div class="max-w-xl mb-8 sm:mb-10 gs-reveal">
+        <span class="inline-block text-xs font-mono uppercase tracking-wider text-[#38BDF8] mb-2">
+          Capabilities
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#F4F5F7]">
+          Tech Stack &amp; Domains
+        </h2>
+        <p class="text-[14px] sm:text-[15px] text-[#A6AEBF] mt-2">
+          Kumpulan disiplin teknik, bahasa pemrograman, dan infrastruktur yang saya kuasai.
+        </p>
       </div>
 
-      <!-- ============================================== -->
-      <!-- TAB 1: PROJECTS CONTENT -->
-      <!-- ============================================== -->
-      <div id="tab-projects" class="hub-tab-panel block transition-all duration-300">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((p) => (
-            <article class="kura-card bg-white overflow-hidden flex flex-col justify-between project-card hover:-translate-y-1 hover:shadow-[6px_6px_0px_#111116] transition-all">
-              <div>
-                <div class="window-bar">
-                  <span class="window-dots"><i></i><i></i><i></i></span>
-                  <span class="window-title">{p.category}</span>
-                  <span class="window-badge">{p.highlight}</span>
-                </div>
-
-                <div class="p-6">
-                  <h3 class="text-xl font-black text-[#111116] mb-2">{p.title}</h3>
-                  <p class="text-xs text-[#4A4A5A] leading-relaxed mb-4 font-medium">
-                    {p.description}
-                  </p>
-
-                  <div class="flex flex-wrap gap-1.5 mb-2">
-                    {p.stack.map((t) => (
-                      <span class="px-2 py-0.5 rounded-md bg-[#F4F3EF] border border-[#111116]/30 text-[10px] font-mono font-bold text-[#111116]">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div class="p-6 pt-0">
-                <div class="flex items-center gap-2 w-full">
-                  {p.liveUrl && (
-                    <a
-                      href={p.liveUrl}
-                      target={p.liveUrl.startsWith('http') ? "_blank" : "_self"}
-                      rel="noopener noreferrer"
-                      class="kura-btn flex-1 text-center justify-center text-xs py-2.5"
-                    >
-                      <span>Kunjungi Web</span>
-                      <span>↗</span>
-                    </a>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5 sm:gap-6">
+        {techBentoCategories.map((cat) => (
+          <article class={`pro-card ${cat.hoverCard} p-5 sm:p-7 flex flex-col justify-between gs-stack-card ${cat.gridSpan}`}>
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class={`w-10 h-10 rounded-xl border flex items-center justify-center ${cat.iconColor}`}>
+                  {cat.iconType === "code" && (
+                    <span class="font-mono font-semibold text-xs">&lt;/&gt;</span>
                   )}
-                  <a
-                    href={p.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class={`kura-btn-secondary ${p.liveUrl ? 'px-4 py-2.5' : 'w-full justify-between'} inline-flex items-center text-xs`}
-                    title="Buka Repository di GitHub"
-                  >
-                    <span>{p.liveUrl ? 'GitHub' : 'Lihat Repository'}</span>
-                    <span>→</span>
-                  </a>
+                  {cat.iconType === "cloud" && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                    </svg>
+                  )}
+                  {cat.iconType === "mobile" && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+                      <path d="M12 18h.01"/>
+                    </svg>
+                  )}
+                  {cat.iconType === "ai" && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect width="16" height="16" x="4" y="4" rx="2"/>
+                      <rect width="6" height="6" x="9" y="9"/>
+                      <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/>
+                    </svg>
+                  )}
+                  {cat.iconType === "product" && (
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m7.5 4.27 9 5.15"/>
+                      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                      <path d="m3.3 7 8.7 5 8.7-5"/>
+                      <path d="M12 22V12"/>
+                    </svg>
+                  )}
                 </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-
-      <!-- ============================================== -->
-      <!-- TAB 2: CERTIFICATES CONTENT -->
-      <!-- ============================================== -->
-      <div id="tab-certificates" class="hub-tab-panel hidden transition-all duration-300">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {certs.map((cert) => (
-            <div
-              class="kura-card bg-white overflow-hidden cursor-pointer cert-card group"
-              data-title={cert.title}
-              data-issuer={cert.issuer}
-              data-file={cert.file}
-              data-is-pdf={cert.isPdf ? 'true' : 'false'}
-            >
-              <div class="window-bar">
-                <span class="window-dots"><i></i><i></i><i></i></span>
-                <span class="window-title">{cert.tag}</span>
-                <span class="window-badge">{cert.issuer}</span>
-              </div>
-
-              {cert.isPdf ? (
-                <div class="aspect-[16/10] bg-[#F4F3EF] flex flex-col items-center justify-center p-6 text-center border-b-2.5 border-[#111116]">
-                  <span class="text-4xl mb-2">📄</span>
-                  <span class="text-xs font-black text-[#111116]">{cert.title}</span>
-                  <span class="text-[10px] font-mono text-[#4A4A5A] mt-1 font-bold">DOKUMEN RESMI PDF</span>
-                </div>
-              ) : (
-                <div class="aspect-[16/10] bg-[#F4F3EF] overflow-hidden border-b-2.5 border-[#111116] relative">
-                  <img
-                    src={cert.file}
-                    alt={cert.title}
-                    loading="lazy"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-              )}
-
-              <div class="p-4 flex items-center justify-between bg-white">
-                <div>
-                  <h4 class="text-xs font-black text-[#111116] line-clamp-1">{cert.title}</h4>
-                  <p class="text-[10px] font-mono text-[#4A4A5A] font-bold">{cert.issuer}</p>
-                </div>
-                <span class="px-3 py-1 rounded-md border-2 border-[#111116] bg-[#FFE600] text-[10px] font-mono font-black text-[#111116] shadow-[1.5px_1.5px_0px_#111116] shrink-0">
-                  Preview
+                <span class="font-mono text-xs text-[#A6AEBF] tabular-nums">
+                  {cat.num}
                 </span>
               </div>
+
+              <h3 class="text-lg sm:text-xl font-semibold text-[#F4F5F7] tracking-tight mb-2">
+                {cat.title}
+              </h3>
+
+              <p class="text-[13.5px] text-[#A6AEBF] leading-relaxed mb-6">
+                {cat.description}
+              </p>
             </div>
-          ))}
-        </div>
+
+            <div class="flex flex-wrap gap-1.5 pt-4 border-t border-white/10">
+              {cat.tags.map((tag) => (
+                <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#0D0E12]/65 border border-white/12 text-[#F4F5F7] hover:border-[#38BDF8]/50 transition-colors">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))}
       </div>
+    </section>
 
-      <!-- ============================================== -->
-      <!-- TAB 3: TECH STACK CONTENT (Bento Reference Style) -->
-      <!-- ============================================== -->
-      <div id="tab-techstack" class="hub-tab-panel hidden transition-all duration-300">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
-          {techBentoCategories.map((cat) => (
-            <article class={`kura-card bg-white p-6 sm:p-8 flex flex-col justify-between hover:-translate-y-1 hover:shadow-[6px_6px_0px_#111116] transition-all ${cat.gridSpan}`}>
-              <div>
-                <!-- Top Row: Minimalist Icon Box & Number -->
-                <div class="flex items-center justify-between mb-5">
-                  <div class="w-10 h-10 rounded-xl border-2 border-[#111116] bg-[#FFE600] shadow-[2px_2px_0px_#111116] flex items-center justify-center">
-                    {cat.iconType === 'code' && (
-                      <span class="font-mono font-black text-xs text-[#111116]">&lt;/&gt;</span>
-                    )}
-                    {cat.iconType === 'cloud' && (
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="text-[#111116]">
-                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
-                      </svg>
-                    )}
-                    {cat.iconType === 'mobile' && (
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="text-[#111116]">
-                        <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
-                        <path d="M12 18h.01"/>
-                      </svg>
-                    )}
-                    {cat.iconType === 'ai' && (
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="text-[#111116]">
-                        <rect width="16" height="16" x="4" y="4" rx="2"/>
-                        <rect width="6" height="6" x="9" y="9"/>
-                        <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3"/>
-                      </svg>
-                    )}
-                    {cat.iconType === 'product' && (
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="text-[#111116]">
-                        <path d="m7.5 4.27 9 5.15"/>
-                        <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
-                        <path d="m3.3 7 8.7 5 8.7-5"/>
-                        <path d="M12 22V12"/>
-                      </svg>
-                    )}
-                  </div>
-                  <span class="font-mono font-black text-sm text-[#111116]/40 tracking-wider">
-                    {cat.num}
-                  </span>
-                </div>
+    <!-- ============================================================ -->
+    <!-- 6. EXPERIENCE (Ruled Index with Focus Row Dim)               -->
+    <!-- ============================================================ -->
+    <section id="experience" class="py-12 sm:py-24 border-t border-white/10 scroll-mt-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4 gs-reveal">
+          <span class="inline-block text-xs font-mono uppercase tracking-wider text-[#FF8F3F] mb-2">
+            Career
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#F4F5F7]">
+            Experience
+          </h2>
+          <p class="text-[14px] sm:text-[15px] text-[#A6AEBF] mt-2 leading-relaxed">
+            Rekam jejak pengalaman di bidang pengembangan web, Android &amp; Machine Learning, serta jaringan infrastruktur.
+          </p>
+        </div>
 
-                <!-- Category Heading -->
-                <h3 class="text-xl sm:text-2xl font-black text-[#111116] mb-2 tracking-tight">
-                  {cat.title}
-                </h3>
-
-                <!-- Description -->
-                <p class="text-xs sm:text-sm text-[#4A4A5A] leading-relaxed mb-6 font-medium">
-                  {cat.description}
+        <div class="lg:col-span-8 m-rows border-t border-white/12">
+          {experiences.map((item) => (
+            <article class="m-row py-7 border-b border-white/12 grid grid-cols-1 sm:grid-cols-12 gap-4 items-start">
+              <div class="sm:col-span-4">
+                <span class="font-mono text-xs font-medium text-[#A6AEBF] tabular-nums">
+                  {item.period}
+                </span>
+                <p class="text-[13px] font-semibold mt-1" style={`color: ${item.accentColor}`}>
+                  {item.company}
                 </p>
               </div>
-
-              <!-- Pill Skill Tags -->
-              <div class="flex flex-wrap gap-2 pt-4 border-t border-[#111116]/10">
-                {cat.tags.map((tag) => (
-                  <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-[#F4F3EF] border border-[#111116]/20 text-[#111116] hover:bg-[#FFE600] hover:border-[#111116] transition-all cursor-default">
-                    {tag}
-                  </span>
-                ))}
+              <div class="sm:col-span-8 space-y-2.5">
+                <h3 class="text-lg font-semibold text-[#F4F5F7] tracking-tight">
+                  {item.role}
+                </h3>
+                <p class="text-[14px] text-[#A6AEBF] leading-relaxed">
+                  {item.description}
+                </p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  {item.tags.map((t) => (
+                    <span class="px-2.5 py-0.5 rounded bg-[#1B1E28]/80 border border-white/10 text-[11px] font-mono text-[#F4F5F7]">
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
             </article>
           ))}
         </div>
       </div>
-
     </section>
 
-    <!-- 5. CONTACT & COLLABORATION SECTION (Kuraimos Style) -->
-    <section id="contact" class="relative pt-4">
-      <div class="max-w-4xl mx-auto kura-card pop-peach p-8 sm:p-12 md:p-16 text-center relative overflow-hidden gs-contact-card">
-        <div class="relative z-10 max-w-2xl mx-auto space-y-6">
-          <div class="kura-badge bg-white inline-flex">
-            <span>🐾</span>
-            <span>Let's Collaborate</span>
-          </div>
+    <!-- ============================================================ -->
+    <!-- 7. VERIFIED CERTIFICATIONS                                   -->
+    <!-- ============================================================ -->
+    <section id="certificates" class="py-12 sm:py-24 border-t border-white/10 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 gs-reveal">
+        <div>
+          <span class="inline-block text-xs font-mono uppercase tracking-wider text-[#2DD4BF] mb-2">
+            Credentials
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#F4F5F7]">
+            Certifications
+          </h2>
+          <p class="text-[14px] sm:text-[15px] text-[#A6AEBF] mt-2">
+            Sertifikasi terverifikasi di bidang pengembangan Android, AI, Linux, dan Web.
+          </p>
+        </div>
+        <span class="text-xs font-mono text-[#A6AEBF]">
+          {certs.length} Credentials · Click to inspect
+        </span>
+      </div>
 
-          <h2 class="text-3xl sm:text-5xl font-black text-[#2B2A3D] tracking-tight leading-tight">
-            Ready to Build Your Next Project?
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {certs.map((cert) => (
+          <button
+            type="button"
+            class="cert-card pro-card pro-card-cyan overflow-hidden text-left cursor-pointer group gs-cert-card"
+            data-title={cert.title}
+            data-issuer={cert.issuer}
+            data-file={cert.file}
+            data-is-pdf={cert.isPdf ? "true" : "false"}
+          >
+            <div class="aspect-[4/3] w-full overflow-hidden bg-[#1B1E28] relative m-zoom border-b border-white/10">
+              {cert.isPdf ? (
+                <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="text-[#38BDF8] mb-2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                  <span class="text-xs font-mono font-medium text-[#F4F5F7]">PDF Document</span>
+                </div>
+              ) : (
+                <img
+                  src={cert.file}
+                  alt={cert.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              )}
+            </div>
+
+            <div class="p-4 sm:p-5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="text-[14px] font-semibold text-[#F4F5F7] truncate group-hover:text-[#38BDF8] transition-colors">
+                  {cert.title}
+                </h3>
+                <p class="text-[12px] text-[#A6AEBF] mt-0.5">
+                  {cert.issuer} · {cert.tag}
+                </p>
+              </div>
+              <span class="text-xs text-[#A6AEBF] group-hover:text-[#F4F5F7] m-arrow shrink-0">→</span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 8. EPILOG & COLLABORATION CTA (over 2D Epilog Horizon)       -->
+    <!-- ============================================================ -->
+    <section id="contact" class="pt-10 pb-8 scroll-mt-28 sm:scroll-mt-32">
+      <div class="rounded-3xl bg-[#14161D]/68 backdrop-blur-md border border-white/15 p-8 sm:p-14 md:p-16 relative overflow-hidden gs-reveal">
+        <div class="relative z-10 max-w-2xl space-y-6">
+          <span class="inline-block text-xs font-mono uppercase tracking-wider text-[#DFB56A]">
+            EPILOG · NEW CHAPTER &amp; INQUIRIES
+          </span>
+
+          <h2 class="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.08] text-[#F4F5F7]">
+            Ready to build the next <span class="text-[#FF4B4B]">chapter</span> together?
           </h2>
 
-          <p class="text-sm sm:text-base text-[#2B2A3D]/80 leading-relaxed">
-            Saya terbuka untuk proyek baru (freelance / full-time), pengembangan aplikasi mobile cross-platform, integrasi sistem, ataupun diskusi teknis. Hubungi saya langsung via email!
+          <p class="text-[15px] sm:text-base text-[#CBD5E1] leading-relaxed max-w-[52ch]">
+            Akhir dari satu proyek selalu menjadi prolog bagi karya baru. Saya terbuka untuk peran penuh waktu, proyek mobile/web freelance, atau konsultasi infrastruktur server.
           </p>
 
-          <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <a
-              href="mailto:sequadtaswan@gmail.com"
-              class="kura-btn text-base px-8 py-4"
-            >
-              <span>EMAIL SAYA SEKARANG</span>
-              <span>🐾</span>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="mailto:sequadtaswan@gmail.com" class="pro-btn-primary px-6">
+              <span>Email Me</span>
+              <span>→</span>
             </a>
+
             <a
               href="https://www.linkedin.com/in/vio-azuhri-b5a25530a"
               target="_blank"
               rel="noopener noreferrer"
-              class="kura-btn-secondary text-base px-7 py-4"
+              class="pro-btn-secondary px-6"
             >
-              <span>LinkedIn Profile</span>
+              <span>LinkedIn</span>
               <span>↗</span>
             </a>
           </div>
@@ -731,148 +899,710 @@ const certs = [
 
   </div>
 
-  <!-- CERTIFICATE PREVIEW MODAL -->
-  <div id="cert-modal" class="fixed inset-0 z-[100] bg-[#2B2A3D]/80 backdrop-blur-sm hidden justify-center items-center p-4">
-    <div class="kura-card bg-white w-full max-w-4xl h-[85vh] flex flex-col relative overflow-hidden shadow-2xl animate-fade-in-up" id="modal-content">
-      <div class="window-bar p-3 px-6">
+  <!-- DARK FROSTED CERTIFICATE LIGHTBOX MODAL -->
+  <div
+    id="cert-modal"
+    class="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md hidden justify-center items-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div
+      id="modal-content"
+      class="bg-[#14161D] rounded-2xl border border-white/15 w-full max-w-4xl h-[85vh] flex flex-col overflow-hidden shadow-2xl"
+    >
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-[#14161D]">
         <div>
-          <h3 id="modal-title" class="text-sm sm:text-base font-black text-[#2B2A3D]"></h3>
-          <p id="modal-issuer" class="text-xs text-[#5F5D75]"></p>
+          <h3 id="modal-title" class="text-base font-semibold text-[#F4F5F7]"></h3>
+          <p id="modal-issuer" class="text-xs text-[#A6AEBF] mt-0.5"></p>
         </div>
-        <button id="modal-close" class="w-8 h-8 rounded-full border-2 border-[#2B2A3D] bg-[#FFE4DC] hover:bg-[#FF8E7A] flex items-center justify-center font-black text-[#2B2A3D] transition-colors" aria-label="Close modal">
+        <button
+          id="modal-close"
+          type="button"
+          class="w-9 h-9 rounded-lg border border-white/15 bg-[#1B1E28] hover:bg-[#FF4B4B] hover:border-[#FF4B4B] flex items-center justify-center text-sm font-medium text-[#F4F5F7] transition-colors cursor-pointer"
+          aria-label="Close modal"
+        >
           ✕
         </button>
       </div>
 
-      <div class="flex-1 bg-[#FAF5EB] overflow-hidden relative flex items-center justify-center p-4">
-        <iframe id="modal-iframe" src="" class="w-full h-full rounded-xl border-2 border-[#2B2A3D] bg-white hidden" title="Certificate PDF"></iframe>
-        <img id="modal-img" src="" alt="" class="max-w-full max-h-full object-contain rounded-xl border-2 border-[#2B2A3D] shadow-md hidden" />
+      <div class="flex-1 bg-[#0D0E12] overflow-hidden relative flex items-center justify-center p-4 sm:p-6">
+        <iframe id="modal-iframe" src="" class="w-full h-full rounded-xl border border-white/10 bg-white hidden" title="Certificate PDF"></iframe>
+        <img id="modal-img" src="" alt="" class="max-w-full max-h-full object-contain rounded-xl border border-white/10 shadow-lg hidden" />
       </div>
 
-      <div class="p-3 px-6 border-t-2 border-[#2B2A3D] bg-white flex justify-end gap-3">
-        <a id="modal-download" href="" download class="kura-btn text-xs py-2 px-5">
-          <span>Unduh Berkas</span>
-          <span>⬇</span>
+      <div class="px-6 py-3.5 border-t border-white/10 bg-[#14161D] flex justify-end">
+        <a id="modal-download" href="" download class="pro-btn-primary text-xs min-h-[38px] px-4">
+          <span>Download File</span>
         </a>
       </div>
     </div>
   </div>
 </Layout>
 
+<script define:vars={{ pipelineStages }}>
+  window.__PIPELINE_STAGES__ = pipelineStages;
+</script>
+
 <script>
-  import gsap from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import Lenis from 'lenis';
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import {
+    animate,
+    createTimeline,
+    waapi,
+    onScroll,
+    stagger,
+    splitText,
+    createLayout,
+    svg,
+  } from "animejs";
 
   gsap.registerPlugin(ScrollTrigger);
 
-  function initPage() {
-    // ── 1. LENIS SMOOTH SCROLL ──────────────────
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      touchMultiplier: 1.5,
+  function initKineticExperience() {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!prefersReduced) {
+      try {
+        const splitMain = splitText(".hero-split-text", { chars: { wrap: "clip" } });
+        const splitDeg = splitText(".hero-split-deg", { chars: { wrap: "clip" } });
+
+        animate([...splitMain.chars, ...splitDeg.chars], {
+          y: ["100%", "0%"],
+          opacity: [0, 1],
+          duration: 720,
+          delay: stagger(28),
+          ease: "outExpo",
+        });
+      } catch {
+        // Fallback silently
+      }
+
+      gsap.from(".hero-stagger", {
+        y: 16,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.07,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
+
+      gsap.from(".hero-portrait-wrap", {
+        scale: 0.45,
+        y: 8,
+        opacity: 0,
+        duration: 0.65,
+        delay: 0.18,
+        ease: "back.out(1.8)",
+        clearProps: "transform,opacity",
+      });
+    }
+
+    const stages = (window as any).__PIPELINE_STAGES__ || [];
+    const stepButtons = document.querySelectorAll<HTMLButtonElement>(".pipeline-step");
+    const stageBadge = document.getElementById("stage-badge");
+    const stageStack = document.getElementById("stage-stack");
+    const stageMetricLabel = document.getElementById("stage-metric-label");
+    const stageMetricValue = document.getElementById("stage-metric-value");
+    const stageEndpoint = document.getElementById("stage-endpoint");
+
+    if (!prefersReduced) {
+      try {
+        animate("#packet-cyan", {
+          ...svg.createMotionPath("#conduit-1"),
+          duration: 1800,
+          loop: true,
+          ease: "inOutSine",
+        });
+
+        animate("#packet-red", {
+          ...svg.createMotionPath("#conduit-2"),
+          duration: 2100,
+          loop: true,
+          ease: "inOutSine",
+        });
+      } catch {
+        // Fallback silently
+      }
+    }
+
+    const scrollObservers: ReturnType<typeof onScroll>[] = [];
+    const scrollTimelines: ReturnType<typeof createTimeline>[] = [];
+    const scrollWaapiAnims: ReturnType<typeof waapi.animate>[] = [];
+    const workObservers: ReturnType<typeof onScroll>[] = [];
+    const workTimelines: ReturnType<typeof createTimeline>[] = [];
+    const workWaapiAnims: ReturnType<typeof waapi.animate>[] = [];
+
+    let activeStage = 0;
+    let autoPlay = !prefersReduced;
+    let cycleTimer: number | undefined;
+
+    function setStage(index: number) {
+      if (!stages[index]) return;
+      activeStage = index;
+      const data = stages[index];
+
+      stepButtons.forEach((btn, i) => {
+        const isCurrent = i === index;
+        btn.classList.toggle("bg-[#1B1E28]/82", isCurrent);
+        btn.classList.toggle("border-[#FF4B4B]/70", isCurrent);
+        btn.classList.toggle("bg-[#14161D]/72", !isCurrent);
+        btn.classList.toggle("border-white/10", !isCurrent);
+
+        const tag = btn.querySelector("span:first-child");
+        const stateText = btn.querySelector("span:last-child");
+        if (tag) {
+          tag.classList.toggle("text-[#FF4B4B]", isCurrent);
+          tag.classList.toggle("text-[#A6AEBF]", !isCurrent);
+        }
+        if (stateText) {
+          stateText.textContent = isCurrent ? "Active" : "Inspect";
+        }
+      });
+
+      const nodeColors = ["#FF4B4B", "#2DD4BF", "#38BDF8"];
+      [0, 1, 2].forEach((n) => {
+        const rect = document.querySelector(`#node-${n} rect`);
+        const g = document.getElementById(`node-${n}`);
+        if (rect && g) {
+          if (n === index) {
+            rect.setAttribute("stroke", nodeColors[n]);
+            rect.setAttribute("stroke-width", "2");
+            g.style.opacity = "1";
+          } else {
+            rect.setAttribute("stroke", "rgba(255,255,255,0.16)");
+            rect.setAttribute("stroke-width", "1.3");
+            g.style.opacity = "0.72";
+          }
+        }
+      });
+
+      if (!prefersReduced) {
+        try {
+          const shapeEl = document.getElementById(`morph-shape-${index}`);
+          const morphTarget = document.getElementById("morph-target");
+          if (shapeEl && morphTarget) {
+            animate(morphTarget, {
+              points: svg.morphTo(shapeEl),
+              duration: 550,
+              ease: "inOutExpo",
+            });
+          }
+        } catch {
+          // Ignore morph fallback
+        }
+      }
+
+      const readoutTargets = [stageBadge, stageStack, stageMetricLabel, stageMetricValue, stageEndpoint].filter(Boolean);
+      if (!prefersReduced) {
+        gsap.fromTo(
+          readoutTargets,
+          { opacity: 0.35, y: 4 },
+          { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }
+        );
+      }
+
+      if (stageBadge) stageBadge.textContent = `STAGE ${data.num} · ${data.id.toUpperCase()}`;
+      if (stageStack) stageStack.textContent = data.stack;
+      if (stageMetricLabel) stageMetricLabel.textContent = data.metricLabel;
+      if (stageMetricValue) stageMetricValue.textContent = data.metricValue;
+      if (stageEndpoint) stageEndpoint.textContent = data.endpoint;
+    }
+
+    stepButtons.forEach((btn, idx) => {
+      btn.addEventListener("click", () => setStage(idx));
     });
 
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
+    function startCycle() {
+      stopCycle();
+      if (!autoPlay) return;
+      cycleTimer = window.setInterval(() => {
+        setStage((activeStage + 1) % stages.length);
+      }, 3600);
+    }
 
-    // ── 2. MODAL LOGIC ───────────────────────────
-    const modal = document.getElementById('cert-modal');
-    const modalTitle = document.getElementById('modal-title');
-    const modalIssuer = document.getElementById('modal-issuer');
-    const modalClose = document.getElementById('modal-close');
-    const modalIframe = document.getElementById('modal-iframe') as HTMLIFrameElement;
-    const modalImg = document.getElementById('modal-img') as HTMLImageElement;
-    const modalDownload = document.getElementById('modal-download') as HTMLAnchorElement;
+    function stopCycle() {
+      if (cycleTimer !== undefined) {
+        clearInterval(cycleTimer);
+        cycleTimer = undefined;
+      }
+    }
 
-    document.querySelectorAll<HTMLElement>('.cert-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        const title = card.dataset.title || '';
-        const issuer = card.dataset.issuer || '';
-        const file = card.dataset.file || '';
-        const isPdf = card.dataset.isPdf === 'true';
+    setStage(0);
+    if (autoPlay) startCycle();
+
+    const buildWorkSync = () => {
+      workWaapiAnims.forEach((a) => a.revert());
+      workWaapiAnims.length = 0;
+      workObservers.forEach((o) => o.revert());
+      workObservers.length = 0;
+      workTimelines.forEach((t) => t.revert());
+      workTimelines.length = 0;
+
+      if (prefersReduced) return;
+
+      const visibleCards = Array.from(
+        document.querySelectorAll<HTMLElement>("#projects-grid .gs-project-card")
+      ).filter((el) => !el.classList.contains("hidden"));
+
+      if (!visibleCards.length) return;
+
+      const isMobile = window.innerWidth < 768;
+
+      if (isMobile) {
+        visibleCards.forEach((card, idx) => {
+          const dir = idx % 2 === 0 ? -1 : 1;
+          const observer = onScroll({
+            target: card,
+            enter: "98% start",
+            leave: "min+=68% end",
+            sync: true,
+          });
+          const tl = createTimeline({ autoplay: observer });
+          const anim = waapi.animate(card, {
+            autoplay: false,
+            persist: true,
+            opacity: [0.22, 1],
+            x: [dir * 26, 0],
+            y: [28, 0],
+            rotate: [dir * 2.5, 0],
+            scale: [0.92, 1],
+            duration: 650,
+            ease: "outExpo",
+          });
+          workWaapiAnims.push(anim);
+          tl.sync(anim, 0);
+          workObservers.push(observer);
+          workTimelines.push(tl);
+        });
+        return;
+      }
+
+      const spreadX = 155;
+      const spreadY = 85;
+      const rowSize = window.innerWidth >= 1024 ? 3 : 2;
+
+      const scatterPatterns = [
+        { x: -spreadX, y: -spreadY * 0.6, rot: -8, scale: 0.78 },
+        { x: 0, y: -spreadY * 1.1, rot: 4, scale: 0.74 },
+        { x: spreadX, y: -spreadY * 0.6, rot: 8, scale: 0.78 },
+        { x: -spreadX * 0.9, y: spreadY * 0.8, rot: -6, scale: 0.8 },
+        { x: 0, y: spreadY * 1.1, rot: -4, scale: 0.75 },
+        { x: spreadX * 0.9, y: spreadY * 0.8, rot: 6, scale: 0.8 },
+      ];
+
+      for (let start = 0; start < visibleCards.length; start += rowSize) {
+        const chunk = visibleCards.slice(start, start + rowSize);
+        const anchor = chunk[0];
+        const observer = onScroll({
+          target: anchor,
+          enter: "98% start",
+          leave: "min+=52% center",
+          sync: true,
+        });
+        const tl = createTimeline({ autoplay: observer });
+
+        chunk.forEach((card, idx) => {
+          const p = scatterPatterns[(start + idx) % scatterPatterns.length];
+          const anim = waapi.animate(card, {
+            autoplay: false,
+            persist: true,
+            opacity: [0.18, 1],
+            x: [p.x, 0],
+            y: [p.y, 0],
+            rotate: [p.rot, 0],
+            scale: [p.scale, 1],
+            duration: 720,
+            ease: "outExpo",
+          });
+          workWaapiAnims.push(anim);
+          tl.sync(anim, idx * 95);
+        });
+
+        workObservers.push(observer);
+        workTimelines.push(tl);
+      }
+    };
+
+    const resetSectionSyncs = () => {
+      scrollWaapiAnims.forEach((a) => a.revert());
+      scrollWaapiAnims.length = 0;
+      scrollObservers.forEach((o) => o.revert());
+      scrollObservers.length = 0;
+      scrollTimelines.forEach((t) => t.revert());
+      scrollTimelines.length = 0;
+    };
+
+    const buildSectionSyncs = () => {
+      resetSectionSyncs();
+      if (prefersReduced) return;
+
+      const isMobile = window.innerWidth < 768;
+      const sx = 155;
+      const sy = 85;
+
+      type ScatterVec = { x: number; y: number; rot: number; scale: number };
+
+      const syncConvergeGroup = (
+        anchorEl: HTMLElement | null,
+        items: HTMLElement[],
+        vectors: ScatterVec[],
+        options?: { enter?: string; leave?: string; staggerMs?: number; duration?: number }
+      ) => {
+        if (!anchorEl || !items.length) return;
+        const observer = onScroll({
+          target: anchorEl,
+          enter: options?.enter ?? "98% start",
+          leave: options?.leave ?? (isMobile ? "min+=68% end" : "min+=52% center"),
+          sync: true,
+        });
+        const tl = createTimeline({ autoplay: observer });
+        const staggerMs = options?.staggerMs ?? 90;
+        const duration = options?.duration ?? 720;
+
+        items.forEach((el, idx) => {
+          const v = vectors[idx % vectors.length];
+          const anim = waapi.animate(el, {
+            autoplay: false,
+            persist: true,
+            opacity: [isMobile ? 0.22 : 0.18, 1],
+            x: [v.x, 0],
+            y: [v.y, 0],
+            rotate: [v.rot, 0],
+            scale: [v.scale, 1],
+            duration,
+            ease: "outExpo",
+          });
+          scrollWaapiAnims.push(anim);
+          tl.sync(anim, idx * staggerMs);
+        });
+
+        scrollObservers.push(observer);
+        scrollTimelines.push(tl);
+      };
+
+      const syncSingleCard = (el: HTMLElement, idx: number, duration = 640) => {
+        const dir = idx % 2 === 0 ? -1 : 1;
+        syncConvergeGroup(
+          el,
+          [el],
+          [{ x: dir * 24, y: 26, rot: dir * 2.2, scale: 0.92 }],
+          { enter: "98% start", leave: "min+=68% end", staggerMs: 0, duration }
+        );
+      };
+
+      // Section headers glide cleanly to center without dim cutoff
+      document.querySelectorAll<HTMLElement>("section:not(#hero) .gs-reveal").forEach((headerEl) => {
+        if (headerEl.closest("#contact")) return;
+        syncConvergeGroup(
+          headerEl,
+          [headerEl],
+          [{ x: isMobile ? -18 : -sx * 0.45, y: isMobile ? 22 : 42, rot: 0, scale: 0.94 }],
+          { enter: "96% start", leave: isMobile ? "min+=72% end" : "min+=62% center", duration: 580 }
+        );
+      });
+
+      // #pipeline: steps & topology card
+      const pipelineGrid = document.querySelector<HTMLElement>("#pipeline .grid");
+      const pipelineSteps = Array.from(document.querySelectorAll<HTMLElement>("#pipeline .pipeline-step"));
+      const pipelineTopo = document.querySelector<HTMLElement>("#pipeline .lg\\:col-span-7 > .pro-card");
+      if (isMobile) {
+        pipelineSteps.forEach((step, idx) => syncSingleCard(step, idx));
+        if (pipelineTopo) syncSingleCard(pipelineTopo, pipelineSteps.length, 680);
+      } else if (pipelineGrid && (pipelineSteps.length || pipelineTopo)) {
+        const pipelineTargets = [...pipelineSteps, ...(pipelineTopo ? [pipelineTopo] : [])];
+        syncConvergeGroup(
+          pipelineGrid,
+          pipelineTargets,
+          [
+            { x: -sx, y: -sy * 0.7, rot: -7, scale: 0.8 },
+            { x: -sx * 1.1, y: 12, rot: 4, scale: 0.82 },
+            { x: -sx, y: sy * 0.8, rot: -6, scale: 0.8 },
+            { x: sx * 1.05, y: 36, rot: 6, scale: 0.82 },
+          ],
+          { staggerMs: 85, duration: 760 }
+        );
+      }
+
+      // #about: mobile per-card smooth convergence vs desktop 3-way convergence
+      const aboutGrid = document.querySelector<HTMLElement>("#about .grid");
+      const aboutCards = Array.from(document.querySelectorAll<HTMLElement>("#about .gs-stagger-card"));
+      if (isMobile) {
+        aboutCards.forEach((card, idx) => syncSingleCard(card, idx));
+      } else {
+        syncConvergeGroup(
+          aboutGrid,
+          aboutCards,
+          [
+            { x: -sx, y: -sy * 0.5, rot: -9, scale: 0.78 },
+            { x: 0, y: -sy * 1.15, rot: 5, scale: 0.74 },
+            { x: sx, y: sy * 0.7, rot: 9, scale: 0.78 },
+          ],
+          { staggerMs: 95 }
+        );
+      }
+
+      // #work: mobile individual cards vs desktop row-batched scatter-to-center
+      buildWorkSync();
+
+      // #stack: mobile individual bento cards vs desktop row collision convergence
+      const stackCards = Array.from(document.querySelectorAll<HTMLElement>("#stack .gs-stack-card"));
+      if (isMobile) {
+        stackCards.forEach((card, idx) => syncSingleCard(card, idx));
+      } else {
+        if (stackCards.length >= 2) {
+          const stackRow1 = stackCards.slice(0, 2);
+          syncConvergeGroup(
+            stackRow1[0],
+            stackRow1,
+            [
+              { x: -sx * 1.1, y: -sy * 0.45, rot: -6, scale: 0.82 },
+              { x: sx * 1.1, y: -sy * 0.45, rot: 6, scale: 0.82 },
+            ],
+            { staggerMs: 90 }
+          );
+        }
+        if (stackCards.length > 2) {
+          const stackRow2 = stackCards.slice(2);
+          syncConvergeGroup(
+            stackRow2[0],
+            stackRow2,
+            [
+              { x: -sx, y: sy * 0.8, rot: -8, scale: 0.78 },
+              { x: 0, y: sy * 1.2, rot: 4, scale: 0.74 },
+              { x: sx, y: sy * 0.8, rot: 8, scale: 0.78 },
+            ],
+            { staggerMs: 95 }
+          );
+        }
+      }
+
+      // #experience: IT career rows
+      const expContainer = document.querySelector<HTMLElement>("#experience .m-rows");
+      const expRows = Array.from(document.querySelectorAll<HTMLElement>("#experience .m-row"));
+      if (isMobile) {
+        expRows.forEach((row, idx) => syncSingleCard(row, idx));
+      } else {
+        syncConvergeGroup(
+          expContainer,
+          expRows,
+          [
+            { x: -sx * 0.9, y: -36, rot: -4, scale: 0.86 },
+            { x: sx * 0.95, y: 20, rot: 4, scale: 0.86 },
+            { x: -sx * 0.85, y: 76, rot: -3, scale: 0.86 },
+          ],
+          { staggerMs: 110 }
+        );
+      }
+
+      // #certificates: mobile 1-by-1 vs tablet/desktop row chunks
+      const certCards = Array.from(document.querySelectorAll<HTMLElement>("#certificates .gs-cert-card"));
+      if (isMobile) {
+        certCards.forEach((card, idx) => syncSingleCard(card, idx));
+      } else {
+        const certRowSize = window.innerWidth >= 1024 ? 3 : 2;
+        const certVectors: ScatterVec[] = [
+          { x: -sx * 0.95, y: -sy * 0.5, rot: -8, scale: 0.78 },
+          { x: 0, y: -sy, rot: 5, scale: 0.75 },
+          { x: sx * 0.95, y: -sy * 0.5, rot: 8, scale: 0.78 },
+          { x: -sx * 0.9, y: sy * 0.7, rot: -7, scale: 0.8 },
+          { x: 0, y: sy * 1.05, rot: -4, scale: 0.76 },
+          { x: sx * 0.9, y: sy * 0.7, rot: 7, scale: 0.8 },
+        ];
+        for (let i = 0; i < certCards.length; i += certRowSize) {
+          const chunk = certCards.slice(i, i + certRowSize);
+          syncConvergeGroup(
+            chunk[0],
+            chunk,
+            chunk.map((_, idx) => certVectors[(i + idx) % certVectors.length]),
+            { staggerMs: 85 }
+          );
+        }
+      }
+
+      // #contact: Epilog container
+      const contactBox = document.querySelector<HTMLElement>("#contact .gs-reveal");
+      if (contactBox) {
+        if (isMobile) {
+          syncConvergeGroup(
+            contactBox,
+            [contactBox],
+            [{ x: 0, y: 28, rot: 0, scale: 0.93 }],
+            { enter: "96% start", leave: "min+=70% end", staggerMs: 0 }
+          );
+        } else {
+          const contactParts = [
+            contactBox,
+            ...Array.from(contactBox.querySelectorAll<HTMLElement>("h2, p, .flex")),
+          ];
+          syncConvergeGroup(
+            contactBox,
+            contactParts,
+            [
+              { x: 0, y: sy * 0.9, rot: -2, scale: 0.86 },
+              { x: sx * 0.75, y: -24, rot: 3, scale: 0.9 },
+              { x: -sx * 0.75, y: 24, rot: -2, scale: 0.92 },
+              { x: 0, y: sy * 0.6, rot: 0, scale: 0.88 },
+            ],
+            { enter: "96% start", leave: "min+=58% center", staggerMs: 75 }
+          );
+        }
+      }
+    };
+
+    if (!prefersReduced) {
+      buildSectionSyncs();
+
+      let wasMobile = window.innerWidth < 768;
+      let resizeTimer: number | undefined;
+      window.addEventListener("resize", () => {
+        window.clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => {
+          const nowMobile = window.innerWidth < 768;
+          if (nowMobile !== wasMobile) {
+            wasMobile = nowMobile;
+            buildSectionSyncs();
+          } else {
+            scrollObservers.forEach((obs) => obs.refresh());
+            workObservers.forEach((obs) => obs.refresh());
+          }
+        }, 160);
+      });
+
+      window.addEventListener("load", () => {
+        scrollObservers.forEach((obs) => obs.refresh());
+        workObservers.forEach((obs) => obs.refresh());
+      });
+    }
+
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>(".work-filter-btn");
+    const projectCards = document.querySelectorAll<HTMLElement>(".project-card");
+    const gridRoot = document.getElementById("projects-grid");
+    let projectsLayout: ReturnType<typeof createLayout> | null = null;
+
+    if (gridRoot && !prefersReduced) {
+      try {
+        projectsLayout = createLayout(gridRoot, {
+          duration: 420,
+          ease: "outExpo",
+        });
+      } catch {
+        projectsLayout = null;
+      }
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter || "all";
+
+        filterBtns.forEach((b) => {
+          b.classList.remove("active", "bg-[#FF4B4B]", "text-white");
+          b.classList.add("text-[#A6AEBF]");
+        });
+        btn.classList.add("active", "bg-[#FF4B4B]", "text-white");
+        btn.classList.remove("text-[#A6AEBF]");
+
+        const applyFilter = () => {
+          projectCards.forEach((card) => {
+            const match = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("hidden", !match);
+          });
+        };
+
+        const resetBeforeFilter = () => {
+          workWaapiAnims.forEach((a) => a.revert());
+          workWaapiAnims.length = 0;
+          workObservers.forEach((o) => o.revert());
+          workObservers.length = 0;
+          workTimelines.forEach((t) => t.revert());
+          workTimelines.length = 0;
+        };
+
+        resetBeforeFilter();
+
+        if (projectsLayout) {
+          projectsLayout.update(applyFilter);
+        } else {
+          applyFilter();
+        }
+
+        ScrollTrigger.refresh();
+        window.setTimeout(() => {
+          buildWorkSync();
+          scrollObservers.forEach((obs) => obs.refresh());
+        }, 440);
+      });
+    });
+
+    const modal = document.getElementById("cert-modal");
+    const modalContent = document.getElementById("modal-content");
+    const modalTitle = document.getElementById("modal-title");
+    const modalIssuer = document.getElementById("modal-issuer");
+    const modalClose = document.getElementById("modal-close");
+    const modalIframe = document.getElementById("modal-iframe") as HTMLIFrameElement | null;
+    const modalImg = document.getElementById("modal-img") as HTMLImageElement | null;
+    const modalDownload = document.getElementById("modal-download") as HTMLAnchorElement | null;
+
+    document.querySelectorAll<HTMLElement>(".cert-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const title = card.dataset.title || "";
+        const issuer = card.dataset.issuer || "";
+        const file = card.dataset.file || "";
+        const isPdf = card.dataset.isPdf === "true";
 
         if (modalTitle) modalTitle.textContent = title;
-        if (modalIssuer) modalIssuer.textContent = issuer;
+        if (modalIssuer) modalIssuer.textContent = `Issued by ${issuer}`;
         if (modalDownload) modalDownload.href = file;
 
         if (isPdf) {
           if (modalIframe) {
             modalIframe.src = file;
-            modalIframe.classList.remove('hidden');
+            modalIframe.classList.remove("hidden");
           }
-          modalImg?.classList.add('hidden');
+          modalImg?.classList.add("hidden");
         } else {
           if (modalImg) {
             modalImg.src = file;
             modalImg.alt = title;
-            modalImg.classList.remove('hidden');
+            modalImg.classList.remove("hidden");
           }
-          modalIframe?.classList.add('hidden');
+          modalIframe?.classList.add("hidden");
         }
 
-        modal?.classList.remove('hidden');
-        modal?.classList.add('flex');
-        document.body.style.overflow = 'hidden';
+        modal?.classList.remove("hidden");
+        modal?.classList.add("flex");
+        document.body.style.overflow = "hidden";
+
+        if (!prefersReduced && modalContent) {
+          gsap.fromTo(
+            modalContent,
+            { opacity: 0, y: 14, scale: 0.98 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power2.out" }
+          );
+        }
       });
     });
 
     function closeModal() {
-      modal?.classList.add('hidden');
-      modal?.classList.remove('flex');
-      if (modalIframe) modalIframe.src = '';
-      document.body.style.overflow = '';
+      modal?.classList.add("hidden");
+      modal?.classList.remove("flex");
+      if (modalIframe) modalIframe.src = "";
+      document.body.style.overflow = "";
     }
 
-    modalClose?.addEventListener('click', closeModal);
-    modal?.addEventListener('click', (e) => {
+    modalClose?.addEventListener("click", closeModal);
+    modal?.addEventListener("click", (e) => {
       if (e.target === modal) closeModal();
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
-
-    // ── 3. COMPACT SHOWCASE HUB TAB SWITCHING ────
-    const tabButtons = document.querySelectorAll<HTMLButtonElement>('.hub-tab-btn');
-    const tabPanels = document.querySelectorAll<HTMLElement>('.hub-tab-panel');
-
-    tabButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-tab-target');
-        if (!targetId) return;
-
-        // Reset all buttons style to inactive
-        tabButtons.forEach((b) => {
-          b.classList.remove('active', 'bg-[#FFE600]', 'border-[#111116]', 'shadow-[2px_2px_0px_#111116]');
-          b.classList.add('text-[#111116]/70', 'hover:text-[#111116]', 'hover:bg-[#F4F3EF]', 'border-transparent');
-        });
-
-        // Set clicked button to active
-        btn.classList.add('active', 'bg-[#FFE600]', 'border-[#111116]', 'shadow-[2px_2px_0px_#111116]');
-        btn.classList.remove('text-[#111116]/70', 'hover:bg-[#F4F3EF]', 'border-transparent');
-
-        // Toggle Panels
-        tabPanels.forEach((panel) => {
-          if (panel.id === targetId) {
-            panel.classList.remove('hidden');
-            panel.classList.add('block');
-          } else {
-            panel.classList.add('hidden');
-            panel.classList.remove('block');
-          }
-        });
-
-        // Refresh GSAP ScrollTrigger to recalculate page height
-        ScrollTrigger.refresh();
-      });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initPage);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initKineticExperience);
   } else {
-    initPage();
+    initKineticExperience();
   }
 </script>

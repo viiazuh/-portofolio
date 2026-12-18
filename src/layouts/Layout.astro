@@ -1,7 +1,8 @@
 ---
-// Layout.astro - Shared layout with Kuraimos Retro Playful & Pixel Cat Aesthetic
+// Layout.astro — Dark Kinetic Engineering UI over Full-Bleed 2D Philosophical Background
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import PhilosophyBackdrop from "../components/PhilosophyBackdrop.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -11,233 +12,68 @@ interface Props {
 }
 
 const {
-  title = "Vio Azuhri | Cross-Platform Developer",
-  description = "Portfolio of Vio Azuhri — Cross-Platform Developer specializing in Kotlin, Flutter, React, Vue, and modern architectures.",
-  noLoader = false,
+  title = "Vio Azuhri, S.Kom. — Software Engineer",
+  description = "Portfolio of Vio Azuhri — Cross-Platform Software Engineer specializing in Flutter, Kotlin, React, Docker, and interactive web engineering.",
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth dark">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/x-icon" href="/foto.svg" />
     <link rel="icon" href="/foto.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <title>{title}</title>
 
-    <!-- Warm Google Fonts (Plus Jakarta Sans + JetBrains Mono) -->
+    <!-- Editorial & Telemetry Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F4F3EF] text-[#111116] antialiased selection:bg-[#FFE600] selection:text-[#111116] overflow-x-hidden min-h-screen relative font-sans">
-    <!-- Subtle Retro Dotted Manga Screentone Texture -->
-    <div class="bg-dots fixed inset-0 pointer-events-none -z-10"></div>
+  <body class="text-[#F4F5F7] antialiased min-h-screen relative">
+    <!-- Full-Screen 2D Philosophical Background (Prolog: Pawn & King Mirror -> Perjalanan -> Epilog Horizon) -->
+    <PhilosophyBackdrop />
 
-    <!-- Scroll Progress Bar -->
-    <div id="scroll-progress"></div>
-
-    {!noLoader && (
-      <div
-        id="loader"
-        class="fixed inset-0 z-[9999] bg-[#F4F3EF] flex flex-col items-center justify-center overflow-hidden"
-      >
-        <div class="bg-dots absolute inset-0 pointer-events-none"></div>
-
-        <div class="loader-content flex flex-col items-center relative z-10 px-4">
-          <!-- Epic Manga Battle Cat (Sorcerer Cat Stance with Aura & Energy Orb) -->
-          <div class="relative mb-5 w-36 h-36 flex items-center justify-center">
-            
-            <!-- Rotating Battle Kanji / Aura Background -->
-            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div class="w-32 h-32 rounded-full border-2 border-dashed border-[#111116]/30 animate-spin-slow"></div>
-              <span class="absolute -top-3 -right-2 manga-sound-effect text-xs text-[#FF2E4D] font-black bg-[#FFE600] px-1.5 py-0.5 rounded border border-[#111116] shadow-[2px_2px_0px_#111116]">
-                領域展開!
-              </span>
-            </div>
-
-            <!-- SVG Manga Battle Cat Mascot (Gojo Blindfold/Sorcerer Inspired Cat) -->
-            <svg
-              viewBox="0 0 100 100"
-              class="w-full h-full overflow-visible drop-shadow-[4px_4px_0px_rgba(17,17,22,0.3)]"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <!-- Swirling Sorcerer Aura Sparks -->
-              <circle cx="50" cy="50" r="44" stroke="#111116" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.4" />
-              <path d="M 12 50 Q 20 20 50 12 Q 80 20 88 50 Q 80 80 50 88 Q 20 80 12 50 Z" stroke="#FF2E4D" stroke-width="1.2" fill="none" opacity="0.35" />
-
-              <!-- Cat Tail with Battle Bandage -->
-              <path
-                d="M 28 68 Q 12 62 10 46 Q 8 36 16 30"
-                stroke="#111116"
-                stroke-width="5"
-                stroke-linecap="round"
-                fill="none"
-                class="cat-tail-anim"
-              />
-              <line x1="10" y1="48" x2="16" y2="46" stroke="#FFFFFF" stroke-width="2.5" />
-              <line x1="11" y1="42" x2="17" y2="40" stroke="#FFFFFF" stroke-width="2.5" />
-
-              <!-- Cat Body in Jujutsu Sorcerer Dark Robe / Uniform -->
-              <rect x="26" y="52" width="48" height="30" rx="8" fill="#111116" stroke="#111116" stroke-width="2" />
-              <path d="M 38 52 L 50 68 L 62 52" stroke="#FFFFFF" stroke-width="2" fill="none" />
-              <rect x="47" y="58" width="6" height="20" fill="#FF2E4D" />
-
-              <!-- Cat Battle Paws (Performing Hand Sign / Stance) -->
-              <rect x="22" y="66" width="10" height="12" rx="4" fill="#FFFFFF" stroke="#111116" stroke-width="2" />
-              <rect x="68" y="66" width="10" height="12" rx="4" fill="#FFFFFF" stroke="#111116" stroke-width="2" />
-              <line x1="25" y1="72" x2="25" y2="76" stroke="#111116" stroke-width="1.2" />
-              <line x1="28" y1="72" x2="28" y2="76" stroke="#111116" stroke-width="1.2" />
-              <line x1="71" y1="72" x2="71" y2="76" stroke="#111116" stroke-width="1.2" />
-              <line x1="74" y1="72" x2="74" y2="76" stroke="#111116" stroke-width="1.2" />
-
-              <!-- Floating Cursed Energy Orb between paws (Manga Hollow Orb) -->
-              <circle cx="50" cy="74" r="7" fill="#111116" stroke="#FFE600" stroke-width="2" />
-              <circle cx="50" cy="74" r="4" fill="#FF2E4D" />
-              <circle cx="49" cy="73" r="1.5" fill="#FFFFFF" />
-
-              <!-- Cat Head (Charcoal black ninja/sorcerer cat) -->
-              <rect x="22" y="22" width="56" height="34" rx="8" fill="#111116" stroke="#111116" stroke-width="2" />
-
-              <!-- Ninja Pointy Cat Ears -->
-              <polygon points="24,24 38,24 24,6" fill="#111116" stroke="#111116" stroke-width="2" stroke-linejoin="round" />
-              <polygon points="27,22 34,22 26,11" fill="#FF2E4D" />
-              <polygon points="62,24 76,24 76,6" fill="#111116" stroke="#111116" stroke-width="2" stroke-linejoin="round" />
-              <polygon points="65,22 72,22 74,11" fill="#FF2E4D" />
-
-              <!-- Manga Hero Headband / Blindfold (Lifted slightly ala Gojo to reveal glowing Six-Eyes cat pupil) -->
-              <rect x="20" y="28" width="60" height="12" rx="3" fill="#1E1E28" stroke="#111116" stroke-width="2" />
-              <line x1="22" y1="34" x2="78" y2="34" stroke="#FF2E4D" stroke-width="1.5" />
-
-              <!-- Glowing Battle Eye (Intense Cyan/Gold Six-Eyes glowing through mask) -->
-              <g class="cat-eye-blink">
-                <!-- Left Eye -->
-                <circle cx="36" cy="34" r="5" fill="#00F0FF" stroke="#111116" stroke-width="1" />
-                <circle cx="36" cy="34" r="2.5" fill="#FFFFFF" />
-                <circle cx="37" cy="33" r="1" fill="#111116" />
-
-                <!-- Right Eye (Winking or Focused Battle Stare) -->
-                <circle cx="64" cy="34" r="5" fill="#FFE600" stroke="#111116" stroke-width="1" />
-                <circle cx="64" cy="34" r="2.5" fill="#111116" />
-                <circle cx="63" cy="33" r="1" fill="#FFFFFF" />
-              </g>
-
-              <!-- Cute Anime Whiskers & Nose -->
-              <polygon points="48,46 52,46 50,48" fill="#FF2E4D" />
-              <line x1="8" y1="42" x2="20" y2="44" stroke="#111116" stroke-width="2" stroke-linecap="round" />
-              <line x1="10" y1="48" x2="20" y2="47" stroke="#111116" stroke-width="2" stroke-linecap="round" />
-              <line x1="80" y1="44" x2="92" y2="42" stroke="#111116" stroke-width="2" stroke-linecap="round" />
-              <line x1="80" y1="47" x2="90" y2="48" stroke="#111116" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </div>
-
-          <!-- Typography Manga Sound Tag -->
-          <div class="mb-4 text-center">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border-2 border-[#111116] bg-[#FFE600] text-[#111116] font-mono text-xs font-black shadow-[2.5px_2.5px_0px_#111116]">
-              <span>⚔️</span>
-              <span>MEMUAT DUNIA MANGA...</span>
-            </span>
-          </div>
-
-          <!-- Manga Comic Action Progress Bar -->
-          <div class="loader-bar-wrap w-56 sm:w-64 h-3.5 bg-[#FFFFFF] border-2.5 border-[#111116] rounded-md p-0.5 shadow-[3px_3px_0px_#111116] relative overflow-hidden">
-            <div
-              class="loader-bar h-full bg-[#111116] rounded-sm w-0 transition-all"
-            ></div>
-          </div>
-
-          <!-- Percentage (Manga chapter count) -->
-          <div class="loader-percentage font-mono text-xs font-black text-[#111116] mt-3 tracking-widest flex items-center gap-1.5">
-            <span id="perc-text">0%</span>
-          </div>
-        </div>
-      </div>
-    )}
+    <!-- Top Hairline Reading Progress -->
+    <div id="scroll-progress" aria-hidden="true"></div>
 
     <Navbar />
-    <main
-      class="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10"
-      id="main-content"
-    >
+
+    <main id="main-content" class="w-full max-w-[1240px] mx-auto px-5 sm:px-8 relative z-10">
       <slot />
     </main>
+
     <Footer />
 
-    <!-- Core GSAP & Scroll Setup -->
     <script>
       import gsap from "gsap";
       import { ScrollTrigger } from "gsap/ScrollTrigger";
+      import Lenis from "lenis";
+
       gsap.registerPlugin(ScrollTrigger);
 
-      document.addEventListener("DOMContentLoaded", () => {
-        const loader = document.getElementById("loader");
-        const loaderBar = document.querySelector(".loader-bar");
-        const percText = document.getElementById("perc-text");
-        const mainContent = document.getElementById("main-content");
+      function initCoreMotion() {
+        const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const progressBar = document.getElementById("scroll-progress");
 
-        if (loader && loaderBar && percText) {
-          document.body.style.overflow = "hidden";
-          gsap.set(mainContent, { opacity: 0, y: 15 });
-
-          const tl = gsap.timeline({
-            onComplete: () => {
-              document.body.style.overflow = "";
-              loader.style.display = "none";
-              ScrollTrigger.refresh();
-              window.dispatchEvent(new Event("loaderComplete"));
-            },
+        if (!prefersReduced) {
+          const lenis = new Lenis({
+            duration: 1.05,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            touchMultiplier: 1.4,
           });
 
-          tl.to(loaderBar, {
-            width: "100%",
-            duration: 1.4,
-            ease: "power2.inOut",
-            onUpdate: function () {
-              const progress = Math.round(this.progress() * 100);
-              percText.textContent = progress + "%";
-            },
-          })
-            .to(
-              ".loader-content",
-              {
-                scale: 0.94,
-                opacity: 0,
-                duration: 0.35,
-                ease: "power2.in",
-              },
-              "-=0.15",
-            )
-            .to(loader, {
-              yPercent: -100,
-              duration: 0.7,
-              ease: "expo.inOut",
-            })
-            .to(
-              mainContent,
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.7,
-                ease: "power2.out",
-                clearProps: "transform",
-              },
-              "-=0.4",
-            );
-        } else {
-          document.body.style.overflow = "";
-          ScrollTrigger.refresh();
-          window.dispatchEvent(new Event("loaderComplete"));
+          lenis.on("scroll", ScrollTrigger.update);
+          gsap.ticker.add((time) => lenis.raf(time * 1000));
+          gsap.ticker.lagSmoothing(0);
         }
 
-        // Scroll Progress Bar
-        const progressBar = document.getElementById("scroll-progress");
         if (progressBar) {
           gsap.to(progressBar, {
             scaleX: 1,
@@ -246,11 +82,17 @@ const {
               trigger: document.body,
               start: "top top",
               end: "bottom bottom",
-              scrub: 0.2,
+              scrub: 0.15,
             },
           });
         }
-      });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initCoreMotion);
+      } else {
+        initCoreMotion();
+      }
     </script>
   </body>
 </html>

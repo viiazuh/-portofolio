@@ -1,0 +1,441 @@
+---
+// src/components/PhilosophyBackdrop.astro
+// Full-viewport 2D Philosophical Sketch Background (Fixed behind all page content)
+// Replaces flat black background with a rich, atmospheric twilight-to-dawn 2D world:
+//   - Chapter 1 (Prolog): Twilight window, black cat, Pawn gazing into Mirror seeing a Crowned King
+//   - Chapter 2 (Journey): Architectural 2D Compass of Focus & Hourglass of Iteration
+//   - Chapter 3 (Epilog): Open Dawn Horizon Archway with Crowned Piece & Cat facing a new life/chapter
+// Plus cursor-tracking radial spotlight & floating 2D canvas dust particles.
+---
+
+<div
+  id="philosophy-backdrop"
+  class="fixed inset-0 -z-10 overflow-hidden pointer-events-none select-none bg-[#12131C]"
+  aria-hidden="true"
+>
+  <!-- Rich Atmospheric Ambient Base (Midnight Indigo-Slate & Warm Dusk, never flat #000) -->
+  <div
+    class="absolute inset-0"
+    style="background: radial-gradient(circle 900px at 14% 24%, rgba(255, 143, 63, 0.13), transparent 68%), radial-gradient(circle 850px at 84% 72%, rgba(56, 189, 248, 0.10), transparent 70%), linear-gradient(170deg, #161824 0%, #14151F 52%, #1D181B 100%);"
+  ></div>
+
+  <!-- Subtle CAD Coordinate & Sketch Lines -->
+  <div
+    class="absolute inset-0 opacity-45"
+    style="background-image: linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 72px 72px;"
+  ></div>
+
+  <!-- ================================================================ -->
+  <!-- SCENE LAYER 1: PROLOG (Visible at Top / Hero)                    -->
+  <!-- Twilight Studio Window + Cat + Chess Pawn Looking at King Mirror -->
+  <!-- ================================================================ -->
+  <svg
+    id="bg-chapter-prolog"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="xMidYMid slice"
+    class="absolute inset-0 w-full h-full transition-opacity duration-500"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <linearGradient id="bg-win-sky" x1="120" y1="80" x2="120" y2="380" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#313C5E" />
+        <stop offset="52%" stop-color="#8B5A69" />
+        <stop offset="100%" stop-color="#E6A962" />
+      </linearGradient>
+      <radialGradient id="bg-win-glow" cx="50%" cy="55%" r="55%">
+        <stop offset="0%" stop-color="#E6A962" stop-opacity="0.28" />
+        <stop offset="100%" stop-color="#E6A962" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="bg-mirror-glow" cx="50%" cy="48%" r="56%">
+        <stop offset="0%" stop-color="#DFB56A" stop-opacity="0.34" />
+        <stop offset="65%" stop-color="#3B3126" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#15161F" stop-opacity="0.85" />
+      </radialGradient>
+      <linearGradient id="bg-gold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFE4A0" />
+        <stop offset="55%" stop-color="#DFB56A" />
+        <stop offset="100%" stop-color="#9B6C24" />
+      </linearGradient>
+      <linearGradient id="bg-pawn-stone" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#D7D2C8" />
+        <stop offset="55%" stop-color="#8D877D" />
+        <stop offset="100%" stop-color="#3D3A36" />
+      </linearGradient>
+      <clipPath id="bg-mirror-clip">
+        <path d="M 800 500 C 800 426, 944 426, 944 500 L 944 736 L 800 736 Z" />
+      </clipPath>
+    </defs>
+
+    <!-- Floor & Perspective Horizon -->
+    <rect x="0" y="720" width="1440" height="180" fill="#101118" fill-opacity="0.72" />
+    <line x1="0" y1="720" x2="1440" y2="720" stroke="#DFB56A" stroke-opacity="0.16" stroke-width="1.2" />
+
+    <!-- Subtle Perspective Chessboard Floor Lines -->
+    <g stroke="#F4F5F7" stroke-opacity="0.06" stroke-width="1">
+      <line x1="280" y1="720" x2="80" y2="900" />
+      <line x1="460" y1="720" x2="340" y2="900" />
+      <line x1="640" y1="720" x2="600" y2="900" />
+      <line x1="820" y1="720" x2="860" y2="900" />
+      <line x1="1000" y1="720" x2="1140" y2="900" />
+      <line x1="1180" y1="720" x2="1380" y2="900" />
+      <line x1="140" y1="785" x2="1300" y2="785" />
+      <line x1="60" y1="842" x2="1380" y2="842" />
+    </g>
+
+    <!-- Left Twilight Studio Window (Inspired by atmospheric room lighting) -->
+    <g opacity="0.82">
+      <circle cx="135" cy="240" r="240" fill="url(#bg-win-glow)" />
+      <!-- Window Frame -->
+      <rect x="46" y="102" width="176" height="270" rx="88" fill="#0F1017" stroke="#5A544C" stroke-width="4" />
+      <rect x="54" y="110" width="160" height="254" rx="80" fill="url(#bg-win-sky)" />
+      <!-- Sunset / Dawn Sun inside Window -->
+      <circle cx="134" cy="285" r="28" fill="#FFF3D6" opacity="0.9" />
+      <rect x="54" y="294" width="160" height="70" fill="#1C1E2B" opacity="0.58" />
+      <!-- Halftone Stars & Dots -->
+      <circle cx="96" cy="170" r="1.6" fill="#FFF3D6" opacity="0.7" />
+      <circle cx="168" cy="154" r="1.4" fill="#FFF3D6" opacity="0.6" />
+      <circle cx="148" cy="202" r="1.2" fill="#FFF3D6" opacity="0.55" />
+      <!-- Mullions -->
+      <line x1="134" y1="110" x2="134" y2="364" stroke="#1E1C22" stroke-width="4" />
+      <line x1="54" y1="238" x2="214" y2="238" stroke="#1E1C22" stroke-width="4" />
+      <!-- Window Sill + Calm Black Cat Silhouette -->
+      <rect x="34" y="366" width="200" height="12" rx="4" fill="#2A2623" stroke="#5A544C" stroke-width="1.5" />
+      <g transform="translate(152, 314)">
+        <path d="M 10 48 Q -6 42 -2 28" stroke="#111218" stroke-width="4" stroke-linecap="round" fill="none" />
+        <path d="M 10 52 C 10 38, 13 28, 19 26 C 25 28, 28 38, 28 52 Z" fill="#111218" stroke="#5A544C" stroke-width="0.9" />
+        <circle cx="19" cy="20" r="8.5" fill="#111218" stroke="#5A544C" stroke-width="0.9" />
+        <polygon points="11,16 14,7 18,14" fill="#111218" stroke="#5A544C" stroke-width="0.8" />
+        <polygon points="20,14 24,7 27,16" fill="#111218" stroke="#5A544C" stroke-width="0.8" />
+        <circle cx="16" cy="19.5" r="1.3" fill="#DFB56A" />
+        <circle cx="22" cy="19.5" r="1.3" fill="#DFB56A" />
+      </g>
+    </g>
+
+    <!-- CENTER-LOWER PHILOSOPHICAL COMPOSITION: PAWN & KING MIRROR -->
+    <g opacity="0.88">
+      <!-- Mirror Stand & Brass Arch -->
+      <ellipse cx="872" cy="792" rx="92" ry="11" fill="#090A0E" opacity="0.7" />
+      <path d="M 792 742 L 782 792 M 952 742 L 962 792" stroke="#7A5B32" stroke-width="7" stroke-linecap="round" />
+      <line x1="786" y1="772" x2="958" y2="772" stroke="#5E4524" stroke-width="5" />
+
+      <path
+        class="bg-sketch-stroke"
+        d="M 786 496 C 786 410, 958 410, 958 496 L 958 748 L 786 748 Z"
+        fill="#211C17"
+        stroke="url(#bg-gold)"
+        stroke-width="3.5"
+      />
+      <path d="M 800 500 C 800 426, 944 426, 944 500 L 944 736 L 800 736 Z" fill="url(#bg-mirror-glow)" stroke="#9B6C24" stroke-width="1.5" />
+
+      <!-- Crowned King Reflection inside Mirror -->
+      <g clip-path="url(#bg-mirror-clip)">
+        <circle id="bg-king-aura" cx="872" cy="596" r="78" fill="#DFB56A" opacity="0.2" />
+        <!-- Rays -->
+        <g stroke="#FFE4A0" stroke-opacity="0.32" stroke-width="1.2">
+          <line x1="872" y1="470" x2="872" y2="504" />
+          <line x1="818" y1="494" x2="838" y2="520" />
+          <line x1="926" y1="494" x2="906" y2="520" />
+        </g>
+        <!-- King Cross + Crown -->
+        <path d="M 872 508 V 526 M 864 516 H 880" stroke="#FFE4A0" stroke-width="2.8" stroke-linecap="round" />
+        <path d="M 848 544 L 854 526 L 864 536 L 872 522 L 880 536 L 890 526 L 896 544 Z" fill="url(#bg-gold)" stroke="#FFF3D6" stroke-width="1.2" stroke-linejoin="round" />
+        <ellipse cx="872" cy="558" rx="19" ry="15" fill="url(#bg-gold)" opacity="0.94" />
+        <rect x="844" y="574" width="56" height="8" rx="4" fill="#DFB56A" />
+        <path d="M 852 582 C 845 626, 834 668, 822 708 L 922 708 C 910 668, 899 626, 892 582 Z" fill="url(#bg-gold)" opacity="0.88" />
+        <rect x="814" y="708" width="116" height="16" rx="4" fill="#B37E2E" />
+        <!-- Glass Reflection Sheen -->
+        <polygon points="798,480 842,438 874,438 798,554" fill="#FFFFFF" opacity="0.09" />
+      </g>
+
+      <!-- Humble Chess Pawn Gazing at the Mirror -->
+      <g transform="translate(565, 520)">
+        <ellipse cx="55" cy="264" rx="52" ry="8" fill="#08090C" opacity="0.72" />
+        <path d="M 16 260 C 16 250, 26 244, 55 244 C 84 244, 94 250, 94 260 Z" fill="url(#bg-pawn-stone)" stroke="#141311" stroke-width="1.8" />
+        <rect x="24" y="236" width="62" height="9" rx="4" fill="#B4ADA0" stroke="#141311" stroke-width="1.5" />
+        <path d="M 39 152 C 37 188, 29 218, 25 236 L 85 236 C 81 218, 73 188, 71 152 Z" fill="url(#bg-pawn-stone)" stroke="#141311" stroke-width="1.8" />
+        <rect x="33" y="142" width="44" height="10" rx="5" fill="#D7D2C8" stroke="#141311" stroke-width="1.5" />
+        <circle cx="55" cy="118" r="24" fill="url(#bg-pawn-stone)" stroke="#141311" stroke-width="1.8" />
+        <!-- Golden Rim Light Reflected from Mirror -->
+        <path d="M 73 102 C 79 112, 79 124, 73 134" stroke="#FFE4A0" stroke-width="2" stroke-linecap="round" opacity="0.75" />
+      </g>
+
+      <!-- Philosophical Gaze Arc -->
+      <path
+        class="bg-sketch-stroke"
+        d="M 656 626 Q 730 594 812 586"
+        stroke="#DFB56A"
+        stroke-width="1.5"
+        stroke-dasharray="5 5"
+        opacity="0.72"
+      />
+      <circle cx="812" cy="586" r="3.2" fill="#DFB56A" opacity="0.85" />
+
+      <!-- Archival Sketch Margin Callout -->
+      <text x="615" y="838" fill="#98A0B3" fill-opacity="0.65" font-family="JetBrains Mono, monospace" font-size="11">
+        PROLOG // PION MENATAP CERMIN SANG RAJA
+      </text>
+    </g>
+  </svg>
+
+  <!-- ================================================================ -->
+  <!-- SCENE LAYER 2: PERJALANAN & FILOSOFI (Mid-Scroll)                -->
+  <!-- Architectural Compass + Hourglass + Trajectory Blueprint         -->
+  <!-- ================================================================ -->
+  <svg
+    id="bg-chapter-journey"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="xMidYMid slice"
+    class="absolute inset-0 w-full h-full opacity-0 transition-opacity duration-500"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <!-- Giant Subtle Architectural Compass (Left-Center) -->
+    <g transform="translate(240, 440)" opacity="0.34">
+      <circle cx="0" cy="0" r="190" stroke="#38BDF8" stroke-width="1" stroke-dasharray="6 8" />
+      <circle cx="0" cy="0" r="142" stroke="#DFB56A" stroke-width="1.4" />
+      <circle cx="0" cy="0" r="108" stroke="#F4F5F7" stroke-opacity="0.22" stroke-width="1" />
+      <g id="bg-compass-needle">
+        <polygon points="0,-116 14,0 0,18 -14,0" fill="#FF4B4B" fill-opacity="0.75" />
+        <polygon points="0,116 14,0 0,-18 -14,0" fill="#F4F5F7" fill-opacity="0.45" />
+        <circle cx="0" cy="0" r="7" fill="#DFB56A" />
+      </g>
+    </g>
+
+    <!-- Philosophical Hourglass Sketch (Right) -->
+    <g transform="translate(1160, 420)" opacity="0.36">
+      <rect x="-78" y="-128" width="156" height="12" rx="4" fill="#DFB56A" />
+      <rect x="-78" y="116" width="156" height="12" rx="4" fill="#DFB56A" />
+      <line x1="-64" y1="-116" x2="-64" y2="116" stroke="#98A0B3" stroke-width="2" />
+      <line x1="64" y1="-116" x2="64" y2="116" stroke="#98A0B3" stroke-width="2" />
+      <path d="M -52 -116 C -52 -46, -8 -16, -8 0 C -8 16, -52 46, -52 116 H 52 C 52 46, 8 16, 8 0 C 8 -16, 52 -46, 52 -116 Z" stroke="#F4F5F7" stroke-opacity="0.5" stroke-width="2" />
+      <polygon points="-38,-68 38,-68 0,-10" fill="#DFB56A" fill-opacity="0.5" />
+      <path d="M -42 114 Q 0 60 42 114 Z" fill="#DFB56A" fill-opacity="0.65" />
+    </g>
+
+    <!-- Diagonal Ascending Trajectory Arc -->
+    <path d="M 140 760 Q 720 500 1300 220" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 8" />
+    <text x="720" y="838" text-anchor="middle" fill="#98A0B3" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="11">
+      BABAK PERJALANAN // KOMPAS FOKUS &amp; JAM PASIR ITERASI
+    </text>
+  </svg>
+
+  <!-- ================================================================ -->
+  <!-- SCENE LAYER 3: EPILOG (Bottom of Page)                           -->
+  <!-- Open Archway to New Dawn Horizon with Crowned King & Cat         -->
+  <!-- ================================================================ -->
+  <svg
+    id="bg-chapter-epilog"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="xMidYMid slice"
+    class="absolute inset-0 w-full h-full opacity-0 transition-opacity duration-500"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <defs>
+      <linearGradient id="bg-epilog-sky" x1="720" y1="140" x2="720" y2="680" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#1E2638" />
+        <stop offset="50%" stop-color="#8B5343" />
+        <stop offset="100%" stop-color="#F2C88B" />
+      </linearGradient>
+      <radialGradient id="bg-epilog-dawn" cx="50%" cy="76%" r="54%">
+        <stop offset="0%" stop-color="#FFF2CC" stop-opacity="0.68" />
+        <stop offset="50%" stop-color="#FF8F3F" stop-opacity="0.22" />
+        <stop offset="100%" stop-color="#FF8F3F" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <!-- Dawn Horizon Archway -->
+    <g opacity="0.8">
+      <path d="M 460 720 L 460 360 C 460 150, 980 150, 980 360 L 980 720 Z" fill="url(#bg-epilog-sky)" fill-opacity="0.72" />
+      <circle cx="720" cy="590" r="260" fill="url(#bg-epilog-dawn)" />
+      <circle cx="720" cy="656" r="64" fill="#FFF3D6" opacity="0.85" />
+      <path d="M 460 648 Q 590 580 715 642 Q 840 578 980 644 L 980 720 L 460 720 Z" fill="#1C191A" opacity="0.75" />
+      <path d="M 460 720 L 460 360 C 460 150, 980 150, 980 360 L 980 720" stroke="#DFB56A" stroke-opacity="0.55" stroke-width="3" />
+    </g>
+
+    <!-- Path leading from foreground toward horizon -->
+    <rect x="0" y="720" width="1440" height="180" fill="#101118" fill-opacity="0.82" />
+    <polygon points="340,900 460,720 980,720 1100,900" fill="#2A2421" opacity="0.7" />
+    <polygon points="570,900 660,720 780,720 870,900" fill="#DFB56A" opacity="0.12" />
+
+    <!-- Crowned Piece + Black Cat Facing the New Horizon -->
+    <g transform="translate(680, 622)" opacity="0.9">
+      <ellipse cx="24" cy="98" rx="22" ry="5" fill="#08090C" opacity="0.6" />
+      <path d="M 12 96 L 17 58 L 31 58 L 36 96 Z" fill="#131215" stroke="#DFB56A" stroke-width="1.3" />
+      <ellipse cx="24" cy="52" rx="11" ry="8" fill="#131215" stroke="#DFB56A" stroke-width="1.3" />
+      <path d="M 16 44 L 18 35 L 24 40 L 30 35 L 32 44 Z" fill="#DFB56A" />
+
+      <ellipse cx="64" cy="98" rx="14" ry="4" fill="#08090C" opacity="0.55" />
+      <path d="M 56 96 C 56 82, 59 72, 64 70 C 69 72, 72 82, 72 96 Z" fill="#131215" stroke="#8C7E6A" stroke-width="1" />
+      <circle cx="64" cy="64" r="7.5" fill="#131215" stroke="#8C7E6A" stroke-width="1" />
+      <polygon points="57,60 59,51 63,58" fill="#131215" stroke="#8C7E6A" stroke-width="0.9" />
+      <polygon points="65,58 69,51 71,60" fill="#131215" stroke="#8C7E6A" stroke-width="0.9" />
+      <path d="M 70 90 Q 84 82 81 70" stroke="#131215" stroke-width="3" stroke-linecap="round" fill="none" />
+    </g>
+
+    <text x="720" y="838" text-anchor="middle" fill="#DFB56A" fill-opacity="0.72" font-family="JetBrains Mono, monospace" font-size="11">
+      EPILOG // AKHIR SATU BAB ADALAH PROLOG KEHIDUPAN BARU
+    </text>
+  </svg>
+
+  <!-- Cursor-Following Warm Atmospheric Spotlight (like sadchili's lighting) -->
+  <div
+    id="backdrop-spotlight"
+    class="absolute inset-0 transition-opacity duration-300"
+    style="background: radial-gradient(circle 420px at 50% 42%, rgba(223, 181, 106, 0.08), rgba(10, 11, 16, 0.42) 78%);"
+  ></div>
+
+  <!-- Floating 2D Dust / Star Motes Canvas -->
+  <canvas
+    id="backdrop-particles-canvas"
+    class="absolute inset-0 w-full h-full"
+  ></canvas>
+</div>
+
+<script>
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { animate, stagger, svg } from "animejs";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  function initPhilosophyBackdrop() {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const spotlight = document.getElementById("backdrop-spotlight");
+    const canvas = document.getElementById("backdrop-particles-canvas") as HTMLCanvasElement | null;
+
+    const prologSvg = document.getElementById("bg-chapter-prolog");
+    const journeySvg = document.getElementById("bg-chapter-journey");
+    const epilogSvg = document.getElementById("bg-chapter-epilog");
+    const compassNeedle = document.getElementById("bg-compass-needle");
+
+    // 1. Anime.js Sketch Line Draw & King Reflection Glow
+    if (!prefersReduced) {
+      try {
+        const strokes = svg.createDrawable(".bg-sketch-stroke");
+        animate(strokes, {
+          draw: "0 1",
+          duration: 1600,
+          delay: stagger(180, { start: 150 }),
+          ease: "outExpo",
+        });
+
+        animate("#bg-king-aura", {
+          scale: [0.92, 1.12],
+          opacity: [0.16, 0.3],
+          duration: 3200,
+          loop: true,
+          alternate: true,
+          ease: "inOutSine",
+        });
+      } catch {
+        // Fallback silently
+      }
+    }
+
+    // 2. Scroll-Driven Crossfade Between 2D Philosophical Background Chapters
+    function syncBackgroundByScroll(progress: number) {
+      if (!prologSvg || !journeySvg || !epilogSvg) return;
+
+      // Prolog visible 0 -> 0.42
+      const prologOpacity = Math.max(0, Math.min(1, 1 - (progress - 0.14) / 0.28));
+      // Journey visible 0.20 -> 0.78 (peak ~0.5)
+      const journeyIn = Math.max(0, Math.min(1, (progress - 0.18) / 0.18));
+      const journeyOut = Math.max(0, Math.min(1, 1 - (progress - 0.56) / 0.2));
+      const journeyOpacity = Math.min(journeyIn, journeyOut);
+      // Epilog visible 0.60 -> 1.0
+      const epilogOpacity = Math.max(0, Math.min(1, (progress - 0.58) / 0.25));
+
+      prologSvg.style.opacity = String(prologOpacity);
+      journeySvg.style.opacity = String(journeyOpacity);
+      epilogSvg.style.opacity = String(epilogOpacity);
+
+      if (compassNeedle) {
+        compassNeedle.style.transform = `rotate(${progress * 240}deg)`;
+      }
+    }
+
+    ScrollTrigger.create({
+      trigger: document.body,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: (self) => syncBackgroundByScroll(self.progress),
+    });
+    syncBackgroundByScroll(0);
+
+    // 3. Mouse-Following Warm Spotlight (sadchili atmospheric effect)
+    window.addEventListener(
+      "mousemove",
+      (e) => {
+        if (!spotlight) return;
+        const xPct = (e.clientX / window.innerWidth) * 100;
+        const yPct = (e.clientY / window.innerHeight) * 100;
+        spotlight.style.background = `radial-gradient(circle 460px at ${xPct.toFixed(1)}% ${yPct.toFixed(1)}%, rgba(223, 181, 106, 0.11), rgba(10, 11, 16, 0.42) 78%)`;
+      },
+      { passive: true }
+    );
+
+    // 4. Floating 2D Dust / Chalk Motes Canvas
+    if (canvas && !prefersReduced) {
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        let w = 0;
+        let h = 0;
+        const motes = Array.from({ length: 42 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 0.8 + Math.random() * 1.5,
+          vy: -0.00014 - Math.random() * 0.00025,
+          vx: (Math.random() - 0.5) * 0.00014,
+          alpha: 0.18 + Math.random() * 0.45,
+          warm: Math.random() > 0.38,
+        }));
+
+        const resize = () => {
+          w = window.innerWidth;
+          h = window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+
+        resize();
+        window.addEventListener("resize", resize);
+
+        let rafId = 0;
+        const draw = () => {
+          ctx.clearRect(0, 0, w, h);
+          for (const m of motes) {
+            m.y += m.vy;
+            m.x += m.vx;
+            if (m.y < -0.03) m.y = 1.03;
+            if (m.x < -0.03) m.x = 1.03;
+            if (m.x > 1.03) m.x = -0.03;
+
+            ctx.beginPath();
+            ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = m.warm
+              ? `rgba(223, 181, 106, ${m.alpha})`
+              : `rgba(216, 224, 240, ${m.alpha * 0.65})`;
+            ctx.fill();
+          }
+          rafId = requestAnimationFrame(draw);
+        };
+        draw();
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) cancelAnimationFrame(rafId);
+          else draw();
+        });
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPhilosophyBackdrop);
+  } else {
+    initPhilosophyBackdrop();
+  }
+</script>

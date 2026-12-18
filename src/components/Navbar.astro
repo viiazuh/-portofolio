@@ -1,135 +1,113 @@
 ---
-// Navbar.astro — Sticky Retro Playful Navigation with Pixel Cat Brand
+// Navbar.astro — Dark Kinetic Engineering Navigation
 const navLinks = [
-  { id: "hero", label: "Home", href: "/#hero" },
   { id: "about", label: "About", href: "/#about" },
+  { id: "pipeline", label: "Motion Lab", href: "/#pipeline" },
+  { id: "work", label: "Work", href: "/#work" },
+  { id: "stack", label: "Stack", href: "/#stack" },
   { id: "experience", label: "Experience", href: "/#experience" },
-  { id: "portfolio-hub", label: "Showcase", href: "/#portfolio-hub" },
-  { id: "contact", label: "Contact", href: "/#contact" },
 ];
 ---
 
-<header class="sticky top-0 z-50 w-full bg-[#F4F3EF]/95 backdrop-blur-md border-b-3 border-[#111116] transition-all">
-  <div class="w-full max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 flex justify-between items-center h-20">
-    <!-- Logo with Mini Pixel Black Cat Face & Manga Chapter Badge -->
-    <a href="/#hero" class="flex items-center gap-3 no-underline group">
-      <div class="w-11 h-11 rounded-lg bg-[#FFE600] border-2.5 border-[#111116] shadow-[3px_3px_0px_#111116] flex items-center justify-center group-hover:scale-105 group-hover:-translate-y-0.5 transition-all">
-        <!-- Mini Pixel Cat SVG Face -->
-        <svg viewBox="0 0 32 32" class="w-7 h-7 pixel-art" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Ears -->
-          <polygon points="6,12 12,12 6,4" fill="#111116" />
-          <polygon points="7,11 10,11 7,7" fill="#FF2E4D" />
-          <polygon points="20,12 26,12 26,4" fill="#111116" />
-          <polygon points="22,11 25,11 25,7" fill="#FF2E4D" />
-          <!-- Head -->
-          <rect x="5" y="10" width="22" height="16" rx="2" fill="#111116" />
-          <!-- Golden eyes -->
-          <rect x="8" y="14" width="5" height="4" rx="1" fill="#FFE600" />
-          <rect x="10" y="15" width="2" height="3" fill="#111116" />
-          <rect x="19" y="14" width="5" height="4" rx="1" fill="#FFE600" />
-          <rect x="20" y="15" width="2" height="3" fill="#111116" />
-          <!-- Pink nose -->
-          <polygon points="15,20 17,20 16,21" fill="#FF2E4D" />
-        </svg>
+<header class="sticky top-0 z-50 w-full bg-[#12131C]/75 backdrop-blur-md border-b border-white/10">
+  <div class="w-full max-w-[1240px] mx-auto px-5 sm:px-8 flex justify-between items-center h-16 sm:h-[68px]">
+    <!-- Skip Link -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#FF4B4B] focus:text-white focus:text-sm focus:font-medium"
+    >
+      Skip to content
+    </a>
+
+    <!-- Brand Identity (Vector Kinetic Mark) -->
+    <a href="/#hero" rel="home" class="flex items-center gap-3 no-underline group">
+      <div class="w-8 h-8 rounded-lg bg-[#1B1E28]/90 border border-white/15 text-white flex items-center justify-center font-mono text-xs font-semibold tracking-tight group-hover:border-[#FF4B4B] group-hover:text-[#FF4B4B] transition-colors duration-200">
+        VA
       </div>
-      <div class="flex flex-col leading-none">
-        <span class="font-black text-sm sm:text-base tracking-tight text-[#111116] group-hover:text-[#FF2E4D] transition-colors uppercase font-mono">
+      <div class="flex flex-col leading-tight">
+        <span class="font-semibold text-[15px] tracking-tight text-[#F4F5F7]">
           Vio Azuhri
         </span>
-        <span class="font-mono text-[10px] font-bold text-[#4A4A5A] mt-0.5">
-          第1話 · Developer Manga
+        <span class="text-[11px] font-mono text-[#A6AEBF] hidden sm:block">
+          v4 // kinetic.dev
         </span>
       </div>
     </a>
 
-    <!-- Desktop Nav Links (Manga Comic Strip Frame) -->
-    <nav
-      id="desktop-nav"
-      class="hidden lg:flex items-center gap-1 bg-[#FFFFFF] p-1.5 rounded-lg border-2.5 border-[#111116] shadow-[3px_3px_0px_#111116]"
-    >
+    <!-- Desktop Navigation -->
+    <nav id="desktop-nav" aria-label="Main navigation" class="hidden lg:flex items-center gap-7">
       {navLinks.map((link) => (
         <a
           href={link.href}
           data-section={link.id}
-          class="nav-link px-3.5 py-1.5 rounded-md text-xs font-black tracking-wider uppercase font-mono text-[#111116] transition-all duration-150 hover:bg-[#FFE600] hover:text-[#111116]"
+          class="nav-link relative py-1.5 text-[14px] font-medium text-[#A6AEBF] hover:text-[#F4F5F7] transition-colors duration-150"
         >
-          {link.label}
+          <span>{link.label}</span>
+          <span class="nav-indicator absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#FF4B4B] scale-x-0 origin-left transition-transform duration-200"></span>
         </a>
       ))}
     </nav>
 
-    <!-- Quick Actions -->
-    <div class="hidden sm:flex items-center gap-3">
+    <!-- Desktop Actions -->
+    <div class="hidden sm:flex items-center gap-5">
       <a
         href="/fitur"
-        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border-2.5 border-[#111116] bg-[#FFE600] text-[#111116] font-mono font-black text-xs shadow-[3px_3px_0px_#111116] hover:bg-[#fff066] hover:-translate-y-0.5 active:translate-y-0 transition-all group"
+        class="m-line text-[14px] font-medium text-[#A6AEBF] hover:text-[#38BDF8] transition-colors"
       >
-        <span>FITUR // ツール</span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          class="group-hover:translate-x-0.5 transition-transform"
-        >
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
+        <span>Web Fitur</span>
+        <span class="text-xs opacity-70">↗</span>
       </a>
 
       <a
         href="/#contact"
-        class="kura-btn"
+        class="pro-btn-primary text-[13px] px-4 min-h-[38px]"
       >
-        <span>LET'S TALK</span>
-        <span class="text-xs">🐾</span>
+        <span>Get in touch</span>
       </a>
     </div>
 
-    <!-- Mobile Menu Toggle Button -->
-    <div class="lg:hidden flex items-center gap-2">
+    <!-- Mobile Actions & Toggle -->
+    <div class="lg:hidden flex items-center gap-2.5">
       <a
         href="/fitur"
-        class="sm:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full border-2 border-[#2B2A3D] bg-[#D9F8EA] text-[#2B2A3D] font-extrabold text-xs shadow-[1.5px_1.5px_0px_#2B2A3D]"
+        class="sm:hidden inline-flex items-center px-3 min-h-[38px] rounded-lg border border-white/15 bg-[#14161D]/85 text-[13px] font-medium text-[#F4F5F7]"
       >
-        <span>Fitur</span>
+        Web Fitur
       </a>
 
       <button
         id="menu-toggle"
-        class="p-2.5 bg-[#FFFFFF] border-2 border-[#2B2A3D] rounded-2xl text-[#2B2A3D] shadow-[2.5px_2.5px_0px_#2B2A3D] hover:bg-[#FFE4DC] transition-colors"
-        aria-label="Toggle menu"
+        type="button"
+        class="w-11 h-11 rounded-lg border border-white/15 bg-[#14161D]/85 text-[#F4F5F7] flex items-center justify-center hover:bg-[#1B1E28] transition-colors"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
       >
         <svg
           id="icon-menu"
           xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2.5"
+          stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
         >
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
         </svg>
         <svg
           id="icon-close"
           class="hidden"
           xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
+          width="18"
+          height="18"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="2.5"
+          stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
         >
@@ -140,41 +118,34 @@ const navLinks = [
     </div>
   </div>
 
-  <!-- Mobile Dropdown Menu -->
+  <!-- Mobile Drawer Menu -->
   <div
     id="nav-menu"
-    class="hidden lg:hidden absolute top-full left-0 right-0 z-50 bg-[#FBF6EC] border-b-2 border-[#2B2A3D] shadow-xl px-5 py-5 flex-col gap-2 transition-all"
+    class="hidden lg:hidden absolute top-full left-0 right-0 z-50 bg-[#14161D]/95 backdrop-blur-md border-b border-white/12 shadow-2xl px-5 py-6 flex-col gap-1"
   >
-    <div class="bg-dots absolute inset-0 pointer-events-none opacity-10"></div>
-    <div class="relative z-10 flex flex-col gap-1.5">
+    <div class="flex flex-col gap-1 max-w-[1240px] mx-auto w-full">
       {navLinks.map((link) => (
         <a
           href={link.href}
           data-section={link.id}
-          class="nav-link block py-2.5 px-4 rounded-xl text-sm font-extrabold text-[#2B2A3D] hover:bg-[#FFF0C2] border-2 border-transparent hover:border-[#2B2A3D] transition-all"
+          class="nav-link flex items-center justify-between min-h-[48px] px-3 rounded-lg text-[15px] font-medium text-[#F4F5F7] hover:bg-[#1B1E28] transition-colors"
         >
-          {link.label}
+          <span>{link.label}</span>
+          <span class="text-xs text-[#A6AEBF]">→</span>
         </a>
       ))}
       <a
         href="/fitur"
-        class="flex items-center justify-between py-2.5 px-4 rounded-xl text-sm font-extrabold text-[#2B2A3D] bg-[#D9F8EA] border-2 border-[#2B2A3D] shadow-[2px_2px_0px_#2B2A3D] mt-1"
+        class="flex items-center justify-between min-h-[48px] px-3 rounded-lg text-[15px] font-medium text-[#38BDF8] hover:bg-[#1B1E28] transition-colors"
       >
-        <div class="flex items-center gap-2">
-          <span>🐾</span>
-          <span>Web Fitur Tools</span>
-        </div>
-        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"></polyline>
-        </svg>
+        <span>Web Fitur Utilities</span>
+        <span class="text-xs">↗</span>
       </a>
-      <a
-        href="/#contact"
-        class="kura-btn w-full mt-2"
-      >
-        <span>LET'S TALK</span>
-        <span>🐾</span>
-      </a>
+      <div class="pt-3 mt-2 border-t border-white/10">
+        <a href="/#contact" class="pro-btn-primary w-full justify-center">
+          Get in touch
+        </a>
+      </div>
     </div>
   </div>
 </header>
@@ -193,20 +164,15 @@ const navLinks = [
       menu?.classList.toggle("flex", !isOpen);
       iconMenu?.classList.toggle("hidden", !isOpen);
       iconClose?.classList.toggle("hidden", isOpen);
+      toggleBtn.setAttribute("aria-expanded", String(!isOpen));
     });
 
-    // Smooth Scroll on anchor click
     navLinks.forEach((link) => {
       link.addEventListener("click", (e) => {
         const href = link.getAttribute("href");
         if (href && href.includes("#")) {
           const targetId = href.split("#")[1];
-          let targetEl = document.getElementById(targetId);
-
-          if (window.innerWidth < 768 && (targetId === "projects" || targetId === "certificates" || targetId === "services")) {
-            const showcaseEl = document.getElementById("portfolio-showcase");
-            if (showcaseEl) targetEl = showcaseEl;
-          }
+          const targetEl = document.getElementById(targetId);
 
           if (targetEl && window.location.pathname === "/") {
             e.preventDefault();
@@ -214,25 +180,18 @@ const navLinks = [
             menu?.classList.remove("flex");
             iconMenu?.classList.remove("hidden");
             iconClose?.classList.add("hidden");
+            toggleBtn?.setAttribute("aria-expanded", "false");
 
-            const navHeight = 85;
-            const elementPosition = targetEl.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - navHeight;
-
-            window.scrollTo({
-              top: offsetPosition,
-              behavior: "smooth",
-            });
-
+            const navHeight = 72;
+            const top = targetEl.getBoundingClientRect().top + window.scrollY - navHeight;
+            window.scrollTo({ top, behavior: "smooth" });
             history.pushState(null, "", `#${targetId}`);
-            window.dispatchEvent(new Event("hashchange"));
           }
         }
       });
     });
 
-    // ScrollSpy active link highlighting
-    const sections = ["hero", "about", "experience", "services", "projects", "certificates", "contact"];
+    const sections = ["hero", "about", "pipeline", "work", "stack", "experience", "contact"];
     const sectionEls = sections
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -250,11 +209,18 @@ const navLinks = [
       });
 
       navLinks.forEach((link) => {
-        const sec = link.dataset.section;
-        if (sec === currentSectionId) {
-          link.classList.add("bg-[#FFE4DC]", "border-2", "border-[#2B2A3D]", "shadow-[1.5px_1.5px_0px_#2B2A3D]");
+        const indicator = link.querySelector<HTMLElement>(".nav-indicator");
+        const isActive = link.dataset.section === currentSectionId;
+        if (isActive) {
+          link.classList.add("text-[#F4F5F7]");
+          link.classList.remove("text-[#A6AEBF]");
+          indicator?.classList.add("scale-x-100");
+          indicator?.classList.remove("scale-x-0");
         } else {
-          link.classList.remove("bg-[#FFE4DC]", "border-2", "border-[#2B2A3D]", "shadow-[1.5px_1.5px_0px_#2B2A3D]");
+          link.classList.remove("text-[#F4F5F7]");
+          link.classList.add("text-[#A6AEBF]");
+          indicator?.classList.remove("scale-x-100");
+          indicator?.classList.add("scale-x-0");
         }
       });
     }
@@ -268,5 +234,4 @@ const navLinks = [
   } else {
     setupNavigation();
   }
-  document.addEventListener("astro:page-load", setupNavigation);
 </script>
