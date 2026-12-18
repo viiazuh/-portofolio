@@ -90,7 +90,7 @@ html.lenis body {
   left: 0;
   right: 0;
   height: 2.5px;
-  background: linear-gradient(90deg, var(--accent), var(--gold), var(--mint), var(--cyan));
+  background: #E2E8F0;
   transform-origin: left center;
   transform: scaleX(0);
   z-index: 9998;
