@@ -269,77 +269,234 @@ const pipelineStages = [
   <div class="pb-12">
 
     <!-- ============================================================ -->
-    <!-- 1. HERO SECTION (Clean Intro + Monochrome Avatar Bubble)     -->
+    <!-- 1. HERO SECTION (Clean Intro + Avatar Bubble + 2D Chess Lab) -->
     <!-- ============================================================ -->
     <section id="hero" class="relative pt-8 sm:pt-14 pb-14 sm:pb-24">
-      <div class="max-w-3xl space-y-5 text-left">
-        <div class="space-y-2.5">
-          <div class="flex flex-wrap items-center gap-3.5 sm:gap-4">
-            <h1
-              id="hero-title"
-              class="text-[clamp(2.1rem,5.2vw,4.35rem)] font-bold tracking-[-0.035em] leading-[1.06] text-[#F4F5F7] drop-shadow-[0_2px_16px_rgba(0,0,0,0.65)]"
-            >
-              <span class="hero-split-text">Vio Azuhri</span><span class="hero-split-deg text-[#CBD5E1] font-semibold">, S.Kom.</span>
-            </h1>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+        <!-- Left Column: Title, Enlarged Avatar Bubble, Role & CTAs -->
+        <div class="lg:col-span-7 space-y-5 text-left">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-3.5 sm:gap-4">
+              <h1
+                id="hero-title"
+                class="text-[clamp(2.1rem,5vw,4.1rem)] font-bold tracking-[-0.035em] leading-[1.06] text-[#F4F5F7] drop-shadow-[0_2px_16px_rgba(0,0,0,0.65)]"
+              >
+                <span class="hero-split-text">Vio Azuhri</span><span class="hero-split-deg text-[#CBD5E1] font-semibold">, S.Kom.</span>
+              </h1>
 
-            <!-- Circular Notification Bubble Avatar beside Degree -->
-            <div class="hero-portrait-wrap relative shrink-0" title="@viiazuh · Medan, Indonesia">
-              <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full p-0.5 bg-[#1B1E28]/95 border border-white/25 shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
-                <div class="w-full h-full rounded-full overflow-hidden bg-[#14161D]">
-                  <img
-                    src="/profil-avatar.jpg"
-                    alt="Portrait of Vio Azuhri, S.Kom."
-                    width="512"
-                    height="512"
-                    loading="eager"
-                    decoding="async"
-                    class="hero-portrait-img w-full h-full object-cover object-center"
-                  />
+              <!-- Circular Notification Bubble Avatar beside Degree -->
+              <div class="hero-portrait-wrap relative shrink-0" title="@viiazuh · Medan, Indonesia">
+                <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-0.5 bg-[#1B1E28]/95 border border-white/25 shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
+                  <div class="w-full h-full rounded-full overflow-hidden bg-[#14161D]">
+                    <img
+                      src="/profil-avatar.jpg"
+                      alt="Portrait of Vio Azuhri, S.Kom."
+                      width="512"
+                      height="512"
+                      loading="eager"
+                      decoding="async"
+                      class="hero-portrait-img w-full h-full object-cover object-center"
+                    />
+                  </div>
+                  <!-- Subtle monochrome bubble tail dots (message-bubble feel) -->
+                  <span
+                    aria-hidden="true"
+                    class="absolute bottom-0.5 -left-1.5 w-4 h-4 rounded-full bg-[#1B1E28] border border-white/25"
+                  ></span>
+                  <span
+                    aria-hidden="true"
+                    class="absolute -bottom-2.5 -left-3.5 w-2.5 h-2.5 rounded-full bg-white/30"
+                  ></span>
                 </div>
-                <!-- Subtle monochrome bubble tail dots (message-bubble feel) -->
-                <span
-                  aria-hidden="true"
-                  class="absolute bottom-0.5 -left-1.5 w-4 h-4 rounded-full bg-[#1B1E28] border border-white/25"
-                ></span>
-                <span
-                  aria-hidden="true"
-                  class="absolute -bottom-2.5 -left-3.5 w-2.5 h-2.5 rounded-full bg-white/30"
-                ></span>
               </div>
             </div>
+
+            <p class="hero-stagger text-base sm:text-xl font-medium text-[#E2E8F0] tracking-[-0.01em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+              Cross-Platform Mobile &amp; <span class="text-[#38BDF8]">Full-Stack Software Engineer</span>
+            </p>
           </div>
 
-          <p class="hero-stagger text-base sm:text-xl font-medium text-[#E2E8F0] tracking-[-0.01em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
-            Cross-Platform Mobile &amp; <span class="text-[#38BDF8]">Full-Stack Software Engineer</span>
+          <p class="hero-stagger text-[14.5px] sm:text-[16.5px] text-[#CBD5E1] leading-[1.65] max-w-[52ch] drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
+            Software Engineer asal Medan, Indonesia. Menghidupkan ide menjadi produk digital nyata dengan arsitektur tangguh dan performa responsif.
           </p>
+
+          <!-- Action Row -->
+          <div class="hero-stagger flex flex-wrap items-center justify-start gap-3 pt-1">
+            <a href="#work" class="pro-btn-primary group text-[13.5px] sm:text-[14px]">
+              <span>Explore Work</span>
+              <span class="m-arrow text-xs">→</span>
+            </a>
+
+            <a
+              href="/VioAzuhri.pdf"
+              download="CV_Vio_Azuhri.pdf"
+              class="pro-btn-secondary text-[13.5px] sm:text-[14px]"
+            >
+              <span>Download CV</span>
+            </a>
+
+            <a
+              href="/fitur"
+              class="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-[10px] border border-[#38BDF8]/35 bg-[#38BDF8]/12 backdrop-blur-md text-[#38BDF8] text-[13.5px] sm:text-[14px] font-semibold hover:bg-[#38BDF8]/22 transition-colors"
+            >
+              <span>Portal Fitur</span>
+              <span>↗</span>
+            </a>
+          </div>
         </div>
 
-        <p class="hero-stagger text-[14.5px] sm:text-[16.5px] text-[#CBD5E1] leading-[1.65] max-w-[54ch] drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
-          Software Engineer asal Medan, Indonesia. Menghidupkan ide menjadi produk digital nyata dengan arsitektur tangguh dan performa responsif.
-        </p>
+        <!-- Right Column: 2D Chessboard + Live Code Execution Engine -->
+        <div class="lg:col-span-5 w-full flex justify-center lg:justify-end">
+          <div class="hero-chess-card w-full max-w-[380px] rounded-2xl bg-[#14161D]/80 backdrop-blur-md border border-white/14 p-3.5 sm:p-4 shadow-[0_20px_50px_rgba(0,0,0,0.55)] space-y-3">
+            <!-- Header Bar -->
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+              <div class="flex items-center gap-2 text-[11px] font-mono text-[#A6AEBF]">
+                <span class="w-2 h-2 rounded-full bg-[#DFB56A]"></span>
+                <span class="text-[#F4F5F7]">chess.engine</span>
+                <span class="text-white/30">// 2D</span>
+              </div>
+              <span
+                id="chess-move-badge"
+                class="text-[10.5px] font-mono font-medium px-2 py-0.5 rounded bg-[#1B1E28] border border-white/15 text-[#DFB56A] tabular-nums"
+              >
+                READY
+              </span>
+            </div>
 
-        <!-- Action Row -->
-        <div class="hero-stagger flex flex-wrap items-center justify-start gap-3 pt-1">
-          <a href="#work" class="pro-btn-primary group text-[13.5px] sm:text-[14px]">
-            <span>Explore Work</span>
-            <span class="m-arrow text-xs">→</span>
-          </a>
+            <!-- Tiny Running Code Strip (executes right before each chess move) -->
+            <div class="rounded-xl bg-[#0D0E12]/90 border border-white/10 px-3 py-2 font-mono text-[10.5px] sm:text-[11px] leading-snug space-y-1 min-h-[50px]">
+              <div id="chess-code-prev" class="text-[#A6AEBF]/60 truncate">
+                // waiting next instruction...
+              </div>
+              <div class="text-[#F4F5F7] flex items-center truncate">
+                <span class="text-[#DFB56A] mr-1.5 shrink-0">&gt;</span>
+                <span id="chess-code-live" class="truncate">boot.chess("2d");</span>
+                <span class="inline-block w-1.5 h-3 bg-[#DFB56A] ml-1 shrink-0 animate-pulse"></span>
+              </div>
+            </div>
 
-          <a
-            href="/VioAzuhri.pdf"
-            download="CV_Vio_Azuhri.pdf"
-            class="pro-btn-secondary text-[13.5px] sm:text-[14px]"
-          >
-            <span>Download CV</span>
-          </a>
+            <!-- Crisp 2D 8x8 SVG Chessboard -->
+            <div class="rounded-xl overflow-hidden border border-white/12 bg-[#10131C] p-1.5">
+              <svg
+                id="hero-chess-svg"
+                viewBox="0 0 320 320"
+                class="w-full h-auto block rounded-lg"
+                xmlns="http://www.w3.org/2000/svg"
+                role="img"
+                aria-label="2D Chessboard driven by live code instructions"
+              >
+                <!-- 8x8 Squares (40x40 each) -->
+                {Array.from({ length: 64 }, (_, idx) => {
+                  const row = Math.floor(idx / 8);
+                  const col = idx % 8;
+                  const isLight = (row + col) % 2 === 0;
+                  const files = ["a", "b", "c", "d", "e", "f", "g", "h"];
+                  return (
+                    <g>
+                      <rect
+                        x={col * 40}
+                        y={row * 40}
+                        width="40"
+                        height="40"
+                        fill={isLight ? "#202536" : "#131621"}
+                      />
+                      {col === 0 && (
+                        <text
+                          x={col * 40 + 3}
+                          y={row * 40 + 10}
+                          font-size="7.5"
+                          font-family="JetBrains Mono, monospace"
+                          fill="rgba(255,255,255,0.22)"
+                        >
+                          {8 - row}
+                        </text>
+                      )}
+                      {row === 7 && (
+                        <text
+                          x={col * 40 + 32}
+                          y={row * 40 + 36}
+                          font-size="7.5"
+                          font-family="JetBrains Mono, monospace"
+                          fill="rgba(255,255,255,0.22)"
+                        >
+                          {files[col]}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
 
-          <a
-            href="/fitur"
-            class="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-[10px] border border-[#38BDF8]/35 bg-[#38BDF8]/12 backdrop-blur-md text-[#38BDF8] text-[13.5px] sm:text-[14px] font-semibold hover:bg-[#38BDF8]/22 transition-colors"
-          >
-            <span>Portal Fitur</span>
-            <span>↗</span>
-          </a>
+                <!-- Active Move Square Highlights + Vector Path -->
+                <rect id="chess-from-hl" x="0" y="0" width="40" height="40" fill="rgba(223,181,106,0.16)" stroke="#DFB56A" stroke-opacity="0.45" stroke-width="1" opacity="0" />
+                <rect id="chess-to-hl" x="0" y="0" width="40" height="40" fill="rgba(223,181,106,0.24)" stroke="#DFB56A" stroke-opacity="0.85" stroke-width="1.2" opacity="0" />
+                <line id="chess-move-line" x1="0" y1="0" x2="0" y2="0" stroke="#DFB56A" stroke-width="1.4" stroke-dasharray="3 3" opacity="0" />
+
+                <!-- ====== DARK PIECES (TOP) ====== -->
+                <!-- Dark Rook a8 (0,0) -->
+                <g id="bp-a8" transform="translate(0, 0)">
+                  <path d="M12 31h16v-3H12v3Zm2-4h12l-1-11H15l-1 11Zm-1-12h14v-4h-3v2h-2v-2h-4v2h-2v-2h-3v4Z" fill="#5E6882" stroke="#0B0D14" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+                <!-- Dark Knight b8 (1,0) -->
+                <g id="bp-b8" transform="translate(40, 0)">
+                  <path d="M12 31h16v-3H12v3Zm2-4h12c0-7-2-12-7-15l-1-3-3 3c-3 2-5 5-4 8l4-1-2 4c0 2 1 3 1 4Z" fill="#5E6882" stroke="#0B0D14" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+                <!-- Dark King e8 (4,0) -->
+                <g id="bp-e8" transform="translate(160, 0)">
+                  <path d="M20 7v4m-2-2h4M13 31h14v-3H13v3Zm1-4h12l1.5-9c-2.5-3-5.5-2.5-7.5 0-2-2.5-5-3-7.5 0L14 27Z" fill="#5E6882" stroke="#0B0D14" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+                <!-- Dark Pawn c7 (2,1) -->
+                <g id="bp-c7" transform="translate(80, 40)">
+                  <circle cx="20" cy="14" r="4.5" fill="#5E6882" stroke="#0B0D14" stroke-width="1.2" />
+                  <path d="M13 31h14v-2.8H13V31Zm2-3.8h10l-2-8.2h-6l-2 8.2Z" fill="#5E6882" stroke="#0B0D14" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+                <!-- Dark Pawn d7 (3,1) -->
+                <g id="bp-d7" transform="translate(120, 40)">
+                  <circle cx="20" cy="14" r="4.5" fill="#5E6882" stroke="#0B0D14" stroke-width="1.2" />
+                  <path d="M13 31h14v-2.8H13V31Zm2-3.8h10l-2-8.2h-6l-2 8.2Z" fill="#5E6882" stroke="#0B0D14" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+                <!-- Dark Pawn e7 (4,1) -->
+                <g id="bp-e7" transform="translate(160, 40)">
+                  <circle cx="20" cy="14" r="4.5" fill="#5E6882" stroke="#0B0D14" stroke-width="1.2" />
+                  <path d="M13 31h14v-2.8H13V31Zm2-3.8h10l-2-8.2h-6l-2 8.2Z" fill="#5E6882" stroke="#0B0D14" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+
+                <!-- ====== WHITE PIECES (BOTTOM) ====== -->
+                <!-- White Pawn d2 (3,6) -->
+                <g id="wp-d2" transform="translate(120, 240)">
+                  <circle cx="20" cy="14" r="4.5" fill="#E8ECF4" stroke="#0B0D14" stroke-width="1.2" />
+                  <path d="M13 31h14v-2.8H13V31Zm2-3.8h10l-2-8.2h-6l-2 8.2Z" fill="#E8ECF4" stroke="#0B0D14" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+                <!-- White Pawn e2 (4,6) -->
+                <g id="wp-e2" transform="translate(160, 240)">
+                  <circle cx="20" cy="14" r="4.5" fill="#E8ECF4" stroke="#0B0D14" stroke-width="1.2" />
+                  <path d="M13 31h14v-2.8H13V31Zm2-3.8h10l-2-8.2h-6l-2 8.2Z" fill="#E8ECF4" stroke="#0B0D14" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+                <!-- White Pawn f2 (5,6) -->
+                <g id="wp-f2" transform="translate(200, 240)">
+                  <circle cx="20" cy="14" r="4.5" fill="#E8ECF4" stroke="#0B0D14" stroke-width="1.2" />
+                  <path d="M13 31h14v-2.8H13V31Zm2-3.8h10l-2-8.2h-6l-2 8.2Z" fill="#E8ECF4" stroke="#0B0D14" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+                <!-- White King e1 (4,7) -->
+                <g id="wp-e1" transform="translate(160, 280)">
+                  <path d="M20 7v4m-2-2h4M13 31h14v-3H13v3Zm1-4h12l1.5-9c-2.5-3-5.5-2.5-7.5 0-2-2.5-5-3-7.5 0L14 27Z" fill="#E8ECF4" stroke="#0B0D14" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+                <!-- White Bishop f1 (5,7) -->
+                <g id="wp-f1" transform="translate(200, 280)">
+                  <circle cx="20" cy="10" r="2" fill="#E8ECF4" stroke="#0B0D14" stroke-width="1" />
+                  <path d="M13 31h14v-2.8H13V31Zm2-3.8h10l-.8-5.5c2-3 1.5-7-4.2-9.7-5.7 2.7-6.2 6.7-4.2 9.7L15 27.2Z" fill="#E8ECF4" stroke="#0B0D14" stroke-width="1.2" stroke-linejoin="round" />
+                  <line x1="18" y1="16" x2="22" y2="20" stroke="#0B0D14" stroke-width="1.3" stroke-linecap="round" />
+                </g>
+                <!-- White Knight g1 (6,7) -->
+                <g id="wp-g1" transform="translate(240, 280)">
+                  <path d="M12 31h16v-3H12v3Zm2-4h12c0-7-2-12-7-15l-1-3-3 3c-3 2-5 5-4 8l4-1-2 4c0 2 1 3 1 4Z" fill="#E8ECF4" stroke="#0B0D14" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+                <!-- White Rook a1 (0,7) -->
+                <g id="wp-a1" transform="translate(0, 280)">
+                  <path d="M12 31h16v-3H12v3Zm2-4h12l-1-11H15l-1 11Zm-1-12h14v-4h-3v2h-2v-2h-4v2h-2v-2h-3v4Z" fill="#E8ECF4" stroke="#0B0D14" stroke-width="1.2" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -996,6 +1153,175 @@ const pipelineStages = [
         delay: 0.18,
         ease: "back.out(1.8)",
         clearProps: "transform,opacity",
+      });
+
+      gsap.from(".hero-chess-card", {
+        y: 20,
+        scale: 0.96,
+        opacity: 0,
+        duration: 0.75,
+        delay: 0.22,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
+    }
+
+    // ============================================================
+    // 2D Chessboard: Code types & executes FIRST, then piece moves!
+    // ============================================================
+    const codeLiveEl = document.getElementById("chess-code-live");
+    const codePrevEl = document.getElementById("chess-code-prev");
+    const moveBadgeEl = document.getElementById("chess-move-badge");
+    const fromHlEl = document.getElementById("chess-from-hl");
+    const toHlEl = document.getElementById("chess-to-hl");
+    const moveLineEl = document.getElementById("chess-move-line");
+
+    if (codeLiveEl && document.getElementById("hero-chess-svg")) {
+      type ChessPieceId =
+        | "wp-e2" | "bp-c7" | "wp-g1" | "bp-d7" | "wp-f1" | "bp-b8" | "wp-d2";
+
+      type ChessStep = {
+        code: string;
+        badge: string;
+        piece: ChessPieceId;
+        from: [number, number];
+        to: [number, number];
+      };
+
+      const startPositions: Record<ChessPieceId, [number, number]> = {
+        "wp-d2": [3, 6],
+        "wp-e2": [4, 6],
+        "wp-g1": [6, 7],
+        "wp-f1": [5, 7],
+        "bp-c7": [2, 1],
+        "bp-d7": [3, 1],
+        "bp-b8": [1, 0],
+      };
+
+      const sequence: ChessStep[] = [
+        { code: 'pawn.move("e2 -> e4");', badge: "1. e4", piece: "wp-e2", from: [4, 6], to: [4, 4] },
+        { code: 'guard.reply("c7 -> c5");', badge: "1... c5", piece: "bp-c7", from: [2, 1], to: [2, 3] },
+        { code: 'knight.hop("g1 -> f3");', badge: "2. Nf3", piece: "wp-g1", from: [6, 7], to: [5, 5] },
+        { code: 'guard.push("d7 -> d6");', badge: "2... d6", piece: "bp-d7", from: [3, 1], to: [3, 2] },
+        { code: 'bishop.route("f1 -> c4");', badge: "3. Bc4", piece: "wp-f1", from: [5, 7], to: [2, 4] },
+        { code: 'knight.develop("b8 -> c6");', badge: "3... Nc6", piece: "bp-b8", from: [1, 0], to: [2, 2] },
+        { code: 'pawn.advance("d2 -> d4");', badge: "4. d4", piece: "wp-d2", from: [3, 6], to: [3, 4] },
+        { code: 'pawn.push("e4 -> e5");', badge: "5. e5", piece: "wp-e2", from: [4, 4], to: [4, 3] },
+      ];
+
+      let cancelled = false;
+      const sleep = (ms: number) => new Promise<void>((res) => window.setTimeout(res, ms));
+
+      const setPieceImmediate = (id: string, col: number, row: number) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute("transform", `translate(${col * 40}, ${row * 40})`);
+      };
+
+      const resetBoardImmediate = () => {
+        (Object.keys(startPositions) as ChessPieceId[]).forEach((id) => {
+          const [c, r] = startPositions[id];
+          setPieceImmediate(id, c, r);
+        });
+        fromHlEl?.setAttribute("opacity", "0");
+        toHlEl?.setAttribute("opacity", "0");
+        moveLineEl?.setAttribute("opacity", "0");
+      };
+
+      const runChessCycle = async () => {
+        if (prefersReduced) {
+          codeLiveEl.textContent = 'pawn.move("e2 -> e4");';
+          if (codePrevEl) codePrevEl.textContent = "// chess engine ready";
+          if (moveBadgeEl) moveBadgeEl.textContent = "1. e4";
+          setPieceImmediate("wp-e2", 4, 4);
+          return;
+        }
+
+        let lastExecuted = "// chess.engine initialized";
+
+        while (!cancelled) {
+          resetBoardImmediate();
+
+          for (const step of sequence) {
+            if (cancelled) return;
+            if (codePrevEl) codePrevEl.textContent = lastExecuted;
+            if (moveBadgeEl) moveBadgeEl.textContent = "EXEC";
+
+            // 1. Type running code character by character FIRST
+            codeLiveEl.textContent = "";
+            for (let i = 1; i <= step.code.length; i++) {
+              if (cancelled) return;
+              codeLiveEl.textContent = step.code.slice(0, i);
+              await sleep(34);
+            }
+
+            // Brief pause so user reads the instruction before piece moves
+            await sleep(220);
+            if (cancelled) return;
+
+            // 2. Highlight origin & target squares, then move the piece!
+            const [fc, fr] = step.from;
+            const [tc, tr] = step.to;
+
+            fromHlEl?.setAttribute("x", String(fc * 40));
+            fromHlEl?.setAttribute("y", String(fr * 40));
+            fromHlEl?.setAttribute("opacity", "1");
+
+            toHlEl?.setAttribute("x", String(tc * 40));
+            toHlEl?.setAttribute("y", String(tr * 40));
+            toHlEl?.setAttribute("opacity", "1");
+
+            if (moveLineEl) {
+              moveLineEl.setAttribute("x1", String(fc * 40 + 20));
+              moveLineEl.setAttribute("y1", String(fr * 40 + 20));
+              moveLineEl.setAttribute("x2", String(tc * 40 + 20));
+              moveLineEl.setAttribute("y2", String(tr * 40 + 20));
+              moveLineEl.setAttribute("opacity", "0.75");
+            }
+
+            if (moveBadgeEl) moveBadgeEl.textContent = step.badge;
+
+            const pieceEl = document.getElementById(step.piece);
+            if (pieceEl) {
+              const proxy = { x: fc * 40, y: fr * 40 };
+              await new Promise<void>((resolve) => {
+                animate(proxy, {
+                  x: tc * 40,
+                  y: tr * 40,
+                  duration: 500,
+                  ease: "outExpo",
+                  onUpdate: () => {
+                    pieceEl.setAttribute("transform", `translate(${proxy.x.toFixed(1)}, ${proxy.y.toFixed(1)})`);
+                  },
+                  onComplete: () => {
+                    pieceEl.setAttribute("transform", `translate(${tc * 40}, ${tr * 40})`);
+                    resolve();
+                  },
+                });
+              });
+            }
+
+            lastExecuted = `✓ ${step.code}`;
+            await sleep(750);
+          }
+
+          // Code runs reset instruction before clearing back to opening position
+          if (codePrevEl) codePrevEl.textContent = lastExecuted;
+          const resetCmd = "board.reset(); // loop";
+          codeLiveEl.textContent = "";
+          for (let i = 1; i <= resetCmd.length; i++) {
+            if (cancelled) return;
+            codeLiveEl.textContent = resetCmd.slice(0, i);
+            await sleep(32);
+          }
+          if (moveBadgeEl) moveBadgeEl.textContent = "RESET";
+          await sleep(850);
+          lastExecuted = `✓ ${resetCmd}`;
+        }
+      };
+
+      runChessCycle();
+      window.addEventListener("pagehide", () => {
+        cancelled = true;
       });
     }
 

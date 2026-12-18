@@ -114,10 +114,21 @@ html.lenis body {
   box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
 }
 
-.pro-card-coral:hover { border-color: rgba(255, 75, 75, 0.45); }
-.pro-card-cyan:hover { border-color: rgba(56, 189, 248, 0.45); }
-.pro-card-mint:hover { border-color: rgba(45, 212, 191, 0.45); }
-.pro-card-orange:hover { border-color: rgba(255, 143, 63, 0.45); }
+.pro-card-coral:hover {
+  border-color: rgba(255, 75, 75, 0.45);
+}
+
+.pro-card-cyan:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.pro-card-mint:hover {
+  border-color: rgba(45, 212, 191, 0.45);
+}
+
+.pro-card-orange:hover {
+  border-color: rgba(255, 143, 63, 0.45);
+}
 
 .pro-btn-primary {
   display: inline-flex;
@@ -216,7 +227,7 @@ html.lenis body {
 
 /* Smooth focus row dim (Taste Skill .m-rows) */
 @media (hover: hover) {
-  .m-rows:hover > .m-row:not(:hover) {
+  .m-rows:hover>.m-row:not(:hover) {
     opacity: 0.45;
   }
 }
@@ -236,7 +247,10 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -247,6 +261,7 @@ html.lenis body {
   .scrollbar-none::-webkit-scrollbar {
     display: none;
   }
+
   .scrollbar-none {
     -ms-overflow-style: none;
     scrollbar-width: none;
